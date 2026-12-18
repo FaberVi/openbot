@@ -158,8 +158,4 @@ export const messages = defineMessages("account", {
   "account.usage.empty": "No usage to show",
   "account.usage.providers": "Provider usage",
   "account.usage.value.loading": "Loading…",
-  "account.usage.value.unavailable": "Unavailable",
-  "account.usage.value.notReported": "Not reported",
-  "account.usage.providerNotReported": "No usage reading",
-  "account.usage.row.loading": "{name}, loading",
 });

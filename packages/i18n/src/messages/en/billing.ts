@@ -462,15 +462,4 @@ export const messages = defineMessages("billing", {
   "billing.credits.explainer.next": "Next",
   "billing.credits.explainer.gotIt": "Got it",
   "billing.credits.explainer.place": "OpenBot",
-  "billing.lifecycle.whenDelete": "When should this server be deleted?",
-  "billing.lifecycle.atPeriodEnd": "At period end · {date}",
-  "billing.lifecycle.immediately": "Immediately",
-  "billing.lifecycle.noRefund": "No refund for unused time",
-  "billing.lifecycle.deleteNow": "Delete now",
-  "billing.lifecycle.deleteDescription":
-    "Permanently delete this server, its agents, conversations and files. Your subscription ends now. You cannot undo this.",
-  "billing.lifecycle.deleted": "{name} was deleted. Its subscription has ended.",
-  "billing.order.server.speed": "{speed}× speed",
-  "billing.credits.personal": "Personal",
-  "billing.credits.menu": "Credit actions for {server}",
 });
