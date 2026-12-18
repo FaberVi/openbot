@@ -104,5 +104,4 @@ export const messages = defineMessages("usage", {
   "usage.savings.planPrice": "{plan} · {price}/mo",
   "usage.savings.planSelect": "{provider} plan",
   "usage.savings.hide": "Hide savings",
-  "usage.chart.costLabel": "Daily estimated cost in USD by provider",
 });

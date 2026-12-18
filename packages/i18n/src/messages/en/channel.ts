@@ -158,5 +158,4 @@ export const messages = defineMessages("channel", {
   "channel.error.update": "The channel could not be updated.",
   "channel.error.loadOlder": "Could not load earlier messages.",
   "channel.error.delete": "Could not delete this channel.",
-  "channel.stoppedTask.reassign": "Reassign",
 });

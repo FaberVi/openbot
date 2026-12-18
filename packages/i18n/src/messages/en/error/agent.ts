@@ -254,6 +254,4 @@ export const messages = defineMessages("error.agent", {
     "The agent used invalid browser arguments. It will correct the call and continue.",
   "error.agent.browserArgumentsHintUrlWithoutTab":
     "To open a new page, call open with url only. To load a URL in an existing tab, call list_tabs, then navigate with tabId and url. ",
-  "error.agent.agentImportUnavailable": "Agent import is not available on this host.",
-  "error.agent.agentImportDeclined": "The user declined the agent import. Nothing was imported.",
 });

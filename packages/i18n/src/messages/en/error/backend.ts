@@ -640,14 +640,4 @@ export const messages = defineMessages("error.backend", {
   "error.backend.remoteAgentBridgeSameServer": "A server cannot link to itself.",
   "error.backend.remoteAgentBridgeRevoked": "This server link was removed.",
   "error.backend.remoteAgentBridgeFileTooLarge": "A file is over the attachment limit. Nothing was sent.",
-  "error.backend.remoteAgentBridgeUnsupported": "Update OpenBot on this server to link another server.",
-  "error.backend.remoteAgentBridgeTailscaleMissing": "Install Tailscale on this computer and sign in, then try again.",
-  "error.backend.remoteAgentBridgeTailscaleOffline": "Tailscale is not connected on this computer.",
-  "error.backend.remoteAgentBridgeReachFailed": "Could not prepare the linked-server address on Tailscale. Try again.",
-  "error.backend.mcpOAuthRenewalFailed":
-    "OpenBot could not renew the sign-in to this MCP server now. The sign-in is kept, and the next request tries again. If this error continues, the user can sign out of the server in OpenBot and sign in again.",
-  "error.backend.mcpHtmlLogin":
-    "This server returned a web login page. Add an Authorization header in Server settings, MCP, with the value Bearer and your token. Do not use the Sign in card.",
-  "error.backend.mcpHtmlLoginRejected":
-    "This server returned a web login page. The Authorization header was not accepted. In Server settings, MCP, set the value to Bearer and your token.",
 });

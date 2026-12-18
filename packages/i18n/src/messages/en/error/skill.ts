@@ -73,5 +73,4 @@ export const messages = defineMessages("error.skill", {
   "error.skill.githubTooLarge": "OpenBot cannot read all files of {repository}. The repository is too large.",
   "error.skill.githubHostTooOld": "Update this server to add skills from GitHub.",
   "error.skill.publishGithub": "{name} comes from GitHub. You can publish only the skills that you made.",
-  "error.skill.unmanagedExists": "An unmanaged skill already exists at {path}.",
 });
