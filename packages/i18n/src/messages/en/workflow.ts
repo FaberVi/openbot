@@ -786,9 +786,4 @@ export const messages = defineMessages("workflow", {
   "workflow.page.failed": "OpenBot could not do this. Try again.",
   "workflow.page.needsNewerApp": "This workflow has steps from a newer OpenBot. Update OpenBot to change it.",
   "workflow.page.manageOnly": "To change this workflow, you need “Can manage” on each of its agents.",
-  "workflow.canvas.empty.title": "Start with a trigger",
-  "workflow.canvas.empty.add": "Add trigger",
-  "workflow.canvas.run.latest": "Latest results",
-  "workflow.canvas.run.meta": "{time} · {outcome}",
-  "workflow.canvas.run.failedAfter": "Failed after {duration}",
 });

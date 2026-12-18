@@ -1229,7 +1229,4 @@ export const messages = defineMessages("settings", {
     "Google changes its policy for these apps on {date}. On that date, the free calls and the prices can change.",
   "settings.updates.track.title": "Update track",
   "settings.updates.track.description": "Stable receives tested OpenBot releases.",
-  "settings.updates.track.stable": "Stable",
-  "settings.voice.language.modelDetects":
-    "Parakeet finds the spoken language itself. To set a language, use Whisper, Cohere or ElevenLabs.",
 });
