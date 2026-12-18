@@ -473,6 +473,4 @@ export const messages = defineMessages("billing", {
   "billing.order.server.speed": "{speed}× speed",
   "billing.credits.personal": "Personal",
   "billing.credits.menu": "Credit actions for {server}",
-  "billing.credits.moveIn": "Move my credits here",
-  "billing.credits.moveOut": "Move to my credits",
 });
