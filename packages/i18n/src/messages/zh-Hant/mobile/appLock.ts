@@ -48,5 +48,4 @@ export const messages = {
     "這會移除應用鎖，並在這台手機上登出。你可透過掃描桌面版 OpenBot 生成的新QR 碼重新連線。",
   "mobile.appLock.lock.delete": "刪除數字",
   "mobile.appLock.lock.progress": { other: "已輸入 {count}/4 位" },
-  "mobile.appLock.lock.signedOut": "PIN 錯誤次數過多，OpenBot 已在這台手機上登出。",
 } as const satisfies PartialTranslation<typeof source>;

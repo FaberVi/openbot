@@ -35,6 +35,4 @@ export const messages = {
   "error.billing.notStripePage": "Die Abrechnungsseite ist keine Stripe-Seite.",
   "error.billing.customServerOfferMissing": "Für diesen Server gibt es keinen Tarif zum Bezahlen.",
   "error.billing.checkoutUnavailable": "Die Zahlung kann gerade nicht starten. Versuche es in einer Minute erneut.",
-  "error.billing.vatIdUnverified":
-    "Das EU-Mehrwertsteuersystem kann die USt-IdNr. gerade nicht prüfen. Versuche es später erneut oder fahre ohne USt-IdNr. fort.",
 } as const satisfies PartialTranslation<typeof source>;

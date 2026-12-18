@@ -66,5 +66,4 @@ export const messages = {
   "error.skill.githubTooLarge": "لا يستطيع OpenBot قراءة كل ملفات {repository}. المستودع كبير جدًا.",
   "error.skill.githubHostTooOld": "حدّث هذا الخادم لإضافة مهارات من GitHub.",
   "error.skill.publishGithub": "{name} من GitHub. يمكنك نشر المهارات التي أنشأتها فقط.",
-  "error.skill.unmanagedExists": "توجد مهارة غير مُدارة بالفعل في {path}.",
 } as const satisfies PartialTranslation<typeof source>;

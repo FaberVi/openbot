@@ -33,6 +33,4 @@ export const messages = {
   "error.billing.notStripePage": "La página de facturación no es una página de Stripe.",
   "error.billing.customServerOfferMissing": "Este servidor no tiene un plan que pagar.",
   "error.billing.checkoutUnavailable": "El pago no puede empezar ahora. Inténtalo de nuevo en un minuto.",
-  "error.billing.vatIdUnverified":
-    "El sistema de IVA de la UE no puede comprobar el NIF-IVA ahora. Inténtalo más tarde o continúa sin NIF-IVA.",
 } as const satisfies PartialTranslation<typeof source>;

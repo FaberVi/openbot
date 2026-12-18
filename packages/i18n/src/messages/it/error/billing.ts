@@ -34,6 +34,4 @@ export const messages = {
   "error.billing.notStripePage": "La pagina di fatturazione non è una pagina Stripe.",
   "error.billing.customServerOfferMissing": "Questo server non ha un piano da pagare.",
   "error.billing.checkoutUnavailable": "Il pagamento non può iniziare ora. Riprova tra un minuto.",
-  "error.billing.vatIdUnverified":
-    "Il sistema IVA dell’UE non può verificare la partita IVA ora. Riprova più tardi o continua senza partita IVA.",
 } as const satisfies PartialTranslation<typeof source>;

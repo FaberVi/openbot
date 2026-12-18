@@ -76,5 +76,4 @@ export const messages = {
     "OpenBot は {repository} のすべてのファイルを読み取れません。リポジトリが大きすぎます。",
   "error.skill.githubHostTooOld": "GitHub からスキルを追加するには、このサーバーを更新してください。",
   "error.skill.publishGithub": "{name} は GitHub のスキルです。公開できるのは自分で作成したスキルだけです。",
-  "error.skill.unmanagedExists": "管理されていないスキルが {path} にすでに存在します。",
 } as const satisfies PartialTranslation<typeof source>;

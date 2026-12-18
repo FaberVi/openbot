@@ -89,5 +89,4 @@ export const messages = {
     many: "أُدخل {count} من 4 أرقام",
     other: "أُدخل {count} من 4 أرقام",
   },
-  "mobile.appLock.lock.signedOut": "رموز PIN غير صحيحة كثيرة جدًا. سجّل OpenBot خروجك على هذا الهاتف.",
 } as const satisfies PartialTranslation<typeof source>;

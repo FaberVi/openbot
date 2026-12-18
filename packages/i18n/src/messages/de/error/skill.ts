@@ -81,5 +81,4 @@ export const messages = {
   "error.skill.githubHostTooOld": "Aktualisiere diesen Server, um Fähigkeiten von GitHub hinzuzufügen.",
   "error.skill.publishGithub":
     "{name} stammt von GitHub. Du kannst nur Fähigkeiten veröffentlichen, die du selbst erstellt hast.",
-  "error.skill.unmanagedExists": "Unter {path} existiert bereits eine nicht verwaltete Fähigkeit.",
 } as const satisfies PartialTranslation<typeof source>;

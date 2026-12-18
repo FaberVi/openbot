@@ -71,5 +71,4 @@ export const messages = {
   "error.skill.githubTooLarge": "OpenBot이 {repository}의 모든 파일을 읽을 수 없습니다. 저장소가 너무 큽니다.",
   "error.skill.githubHostTooOld": "GitHub에서 스킬을 추가하려면 이 서버를 업데이트해 주세요.",
   "error.skill.publishGithub": "{name}은(는) GitHub에서 가져온 스킬이에요. 직접 만든 스킬만 게시할 수 있어요.",
-  "error.skill.unmanagedExists": "{path}에 관리되지 않는 스킬이 이미 있어요.",
 } as const satisfies PartialTranslation<typeof source>;

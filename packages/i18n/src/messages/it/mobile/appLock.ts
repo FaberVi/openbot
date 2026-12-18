@@ -60,5 +60,4 @@ export const messages = {
     one: "{count} cifra su 4 inserita",
     other: "{count} cifre su 4 inserite",
   },
-  "mobile.appLock.lock.signedOut": "Troppi PIN errati. OpenBot ti ha disconnesso su questo telefono.",
 } as const satisfies PartialTranslation<typeof source>;

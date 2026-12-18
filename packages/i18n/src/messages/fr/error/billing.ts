@@ -37,6 +37,4 @@ export const messages = {
   "error.billing.notStripePage": "La page de facturation n’est pas une page Stripe.",
   "error.billing.customServerOfferMissing": "Ce serveur n’a aucune offre à payer.",
   "error.billing.checkoutUnavailable": "Le paiement ne peut pas démarrer maintenant. Réessayez dans une minute.",
-  "error.billing.vatIdUnverified":
-    "Le système de TVA de l’UE ne peut pas vérifier le numéro de TVA pour l’instant. Réessayez plus tard ou continuez sans numéro de TVA.",
 } as const satisfies PartialTranslation<typeof source>;

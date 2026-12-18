@@ -32,6 +32,4 @@ export const messages = {
   "error.billing.notStripePage": "De factureringspagina is geen Stripe-pagina.",
   "error.billing.customServerOfferMissing": "Deze server heeft geen abonnement om te betalen.",
   "error.billing.checkoutUnavailable": "De betaling kan nu niet starten. Probeer het over een minuut opnieuw.",
-  "error.billing.vatIdUnverified":
-    "Het btw-systeem van de EU kan het btw-nummer nu niet controleren. Probeer het later opnieuw of ga verder zonder btw-nummer.",
 } as const satisfies PartialTranslation<typeof source>;

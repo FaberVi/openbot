@@ -72,5 +72,4 @@ export const messages = {
   "error.skill.githubTooLarge": "OpenBot nie może odczytać wszystkich plików {repository}. Repozytorium jest za duże.",
   "error.skill.githubHostTooOld": "Zaktualizuj ten serwer, aby dodawać umiejętności z GitHub.",
   "error.skill.publishGithub": "{name} pochodzi z GitHub. Możesz publikować tylko umiejętności, które utworzysz.",
-  "error.skill.unmanagedExists": "Niezarządzana umiejętność już istnieje w {path}.",
 } as const satisfies PartialTranslation<typeof source>;

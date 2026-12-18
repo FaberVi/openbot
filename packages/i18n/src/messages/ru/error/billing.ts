@@ -33,6 +33,4 @@ export const messages = {
   "error.billing.notStripePage": "Страница оплаты не принадлежит Stripe.",
   "error.billing.customServerOfferMissing": "У этого сервера нет тарифа для оплаты.",
   "error.billing.checkoutUnavailable": "Сейчас нельзя начать оплату. Повторите через минуту.",
-  "error.billing.vatIdUnverified":
-    "Система НДС ЕС сейчас не может проверить номер НДС. Повторите попытку позже или продолжите без номера НДС.",
 } as const satisfies PartialTranslation<typeof source>;

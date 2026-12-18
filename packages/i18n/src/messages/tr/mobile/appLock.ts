@@ -61,5 +61,4 @@ export const messages = {
     one: "4 rakamdan {count} tanesi girildi",
     other: "4 rakamdan {count} tanesi girildi",
   },
-  "mobile.appLock.lock.signedOut": "Çok fazla yanlış PIN girildi. OpenBot bu telefondaki oturumunuzu kapattı.",
 } as const satisfies PartialTranslation<typeof source>;

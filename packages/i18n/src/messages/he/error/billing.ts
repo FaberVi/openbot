@@ -30,6 +30,4 @@ export const messages = {
   "error.billing.notStripePage": "דף החיוב אינו דף של Stripe.",
   "error.billing.customServerOfferMissing": "לשרת הזה אין תוכנית לתשלום.",
   "error.billing.checkoutUnavailable": "אי אפשר להתחיל את התשלום עכשיו. נסו שוב בעוד דקה.",
-  "error.billing.vatIdUnverified":
-    "מערכת המע״מ של האיחוד האירופי לא יכולה לבדוק את מספר המע״מ כרגע. יש לנסות שוב מאוחר יותר, או להמשיך בלי מספר מע״מ.",
 } as const satisfies PartialTranslation<typeof source>;

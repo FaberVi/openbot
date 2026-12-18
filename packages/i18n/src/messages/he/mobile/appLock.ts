@@ -63,5 +63,4 @@ export const messages = {
     two: "הוזנו שתי ספרות מתוך 4",
     other: "הוזנו {count} ספרות מתוך 4",
   },
-  "mobile.appLock.lock.signedOut": "יותר מדי קודי PIN שגויים. OpenBot ניתק אותך בטלפון הזה.",
 } as const satisfies PartialTranslation<typeof source>;

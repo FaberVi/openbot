@@ -65,5 +65,4 @@ export const messages = {
   "error.skill.githubTooLarge": "OpenBot 無法讀取 {repository} 的所有檔案。儲存庫太大。",
   "error.skill.githubHostTooOld": "請更新此伺服器，以便從 GitHub 新增技能。",
   "error.skill.publishGithub": "{name} 來自 GitHub。你只能發布自己建立的技能。",
-  "error.skill.unmanagedExists": "{path} 處已存在一個未受管理的技能。",
 } as const satisfies PartialTranslation<typeof source>;

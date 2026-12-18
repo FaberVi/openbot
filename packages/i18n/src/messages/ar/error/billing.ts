@@ -29,6 +29,4 @@ export const messages = {
   "error.billing.notStripePage": "صفحة الفوترة ليست صفحة Stripe.",
   "error.billing.customServerOfferMissing": "لا توجد خطة للدفع لهذا الخادم.",
   "error.billing.checkoutUnavailable": "لا يمكن بدء الدفع الآن. حاول مرة أخرى بعد دقيقة.",
-  "error.billing.vatIdUnverified":
-    "لا يستطيع نظام ضريبة القيمة المضافة في الاتحاد الأوروبي التحقق من الرقم الآن. أعد المحاولة لاحقًا أو تابع بدون رقم ضريبي.",
 } as const satisfies PartialTranslation<typeof source>;

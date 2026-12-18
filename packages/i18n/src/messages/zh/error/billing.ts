@@ -28,5 +28,4 @@ export const messages = {
   "error.billing.notStripePage": "该账单页面不是 Stripe 页面。",
   "error.billing.customServerOfferMissing": "此服务器没有可付款的方案。",
   "error.billing.checkoutUnavailable": "现在无法开始付款。请一分钟后重试。",
-  "error.billing.vatIdUnverified": "欧盟增值税系统现在无法核验增值税号。请稍后重试，或不填增值税号继续。",
 } as const satisfies PartialTranslation<typeof source>;

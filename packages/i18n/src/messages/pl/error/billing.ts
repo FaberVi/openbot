@@ -33,6 +33,4 @@ export const messages = {
   "error.billing.notStripePage": "Strona rozliczeń nie jest stroną Stripe.",
   "error.billing.customServerOfferMissing": "Ten serwer nie ma planu do opłacenia.",
   "error.billing.checkoutUnavailable": "Nie można teraz rozpocząć płatności. Spróbuj ponownie za minutę.",
-  "error.billing.vatIdUnverified":
-    "System VAT UE nie może teraz sprawdzić numeru VAT. Spróbuj później lub kontynuuj bez numeru VAT.",
 } as const satisfies PartialTranslation<typeof source>;
