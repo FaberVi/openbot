@@ -92,5 +92,4 @@ export const messages = defineMessages("mobile.app", {
   "mobile.app.rate.feedbackThanks": "Thanks — we read every message.",
   "mobile.app.rate.openFailed": "Could not open the page.",
   "mobile.app.notification.unreadable": "You have a new notification. Open OpenBot to see it.",
-  "mobile.app.update.readyTitle": "A new OpenBot is ready",
 });

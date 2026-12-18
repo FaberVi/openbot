@@ -992,13 +992,8 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.credits.steps.title": "How credits work",
   "mobile.settings.credits.steps.move": "Move credits to a server",
   "mobile.settings.credits.steps.moveDetail": "The agents on that server can then use them",
-  "mobile.settings.credits.steps.use": "Agents make pictures and videos",
-  "mobile.settings.credits.steps.useDetail": "Each one shows here",
-  "mobile.settings.agents.title": "Agents",
   "mobile.settings.agents.serversFooter":
     "Choose a server. Only the servers where you are an owner or admin show here.",
   "mobile.settings.agents.defaultsFooter": "Agents follow these defaults, unless you change them for an agent.",
   "mobile.settings.agents.value": "Default: {value}",
-  "mobile.settings.shortcuts.footer":
-    "Send Message in the Shortcuts app sends to this agent. The app does not open. Open Agent opens its chat.",
 });

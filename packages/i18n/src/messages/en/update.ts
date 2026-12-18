@@ -78,5 +78,4 @@ export const messages = defineMessages("update", {
   "update.required.download": "Download OpenBot",
   "update.required.continue": "Continue without updating",
   "update.required.failed": "The update did not finish.",
-  "update.provider.downloadFailed": "{name} download failed",
 });

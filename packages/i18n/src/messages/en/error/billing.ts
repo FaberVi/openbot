@@ -62,6 +62,4 @@ export const messages = defineMessages("error.billing", {
   "error.billing.notStripePage": "The billing page is not a Stripe page.",
   "error.billing.customServerOfferMissing": "This server has no plan to pay for.",
   "error.billing.checkoutUnavailable": "Payment cannot start now. Try again in a minute.",
-  "error.billing.vatIdUnverified":
-    "The EU VAT system cannot check the VAT ID now. Try again later, or continue without a VAT ID.",
 });

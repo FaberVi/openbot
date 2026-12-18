@@ -633,11 +633,4 @@ export const messages = defineMessages("error.backend", {
   "error.backend.webhookDomainNotForwarded":
     "{domain} does not send webhook requests unchanged to hooks.openbot.run. Check the proxy, then try again.",
   "error.backend.dashboardPageChanged": "The Dashboard page changed. Review it and try again.",
-  "error.backend.channelTaskFailed": "The agent could not complete this task.",
-  "error.backend.remoteAgentBridgePeerDown": "The linked server did not answer. Try again when it is on.",
-  "error.backend.remoteAgentBridgeInviteExpired": "This link code has expired. Create a new one.",
-  "error.backend.remoteAgentBridgeInviteUsed": "This link code is no longer valid.",
-  "error.backend.remoteAgentBridgeSameServer": "A server cannot link to itself.",
-  "error.backend.remoteAgentBridgeRevoked": "This server link was removed.",
-  "error.backend.remoteAgentBridgeFileTooLarge": "A file is over the attachment limit. Nothing was sent.",
 });
