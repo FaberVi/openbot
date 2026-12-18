@@ -41,7 +41,6 @@ export const messages = {
   "error.skill.publishNeedsRepair": "توجد تغييرات محلية في {name} أو يحتاج إلى إصلاح قبل النشر.",
   "error.skill.publishUntracked": "تم تثبيت {name} قبل تتبّع النسخ الدقيقة. حدّثه أو أصلحه قبل النشر.",
   "error.skill.tooManySkills": "يمكن أن يكون للوكيل {limit} مهارة كحد أقصى.",
-  "error.skill.unmanagedExists": "توجد مهارة غير مُدارة بالفعل في {path}.",
   "error.skill.ownSkillExists":
     "لدى هذا الوكيل بالفعل مهارة خاصة به باسم {slug}. اطلب من الوكيل إعادة تسمية تلك المهارة أو حذفها، ثم أضف هذه المهارة مرة أخرى.",
   "error.skill.managedSlug": "يمنح OpenBot كل وكيل مهارة {slug} خاصة به. أعطِ هذه المهارة اسمًا مختلفًا.",
@@ -67,4 +66,5 @@ export const messages = {
   "error.skill.githubTooLarge": "لا يستطيع OpenBot قراءة كل ملفات {repository}. المستودع كبير جدًا.",
   "error.skill.githubHostTooOld": "حدّث هذا الخادم لإضافة مهارات من GitHub.",
   "error.skill.publishGithub": "{name} من GitHub. يمكنك نشر المهارات التي أنشأتها فقط.",
+  "error.skill.unmanagedExists": "توجد مهارة غير مُدارة بالفعل في {path}.",
 } as const satisfies PartialTranslation<typeof source>;

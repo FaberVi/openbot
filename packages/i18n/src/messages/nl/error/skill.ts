@@ -44,7 +44,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} is geïnstalleerd vóór het bijhouden van exacte versies. Werk de vaardigheid bij of herstel haar voordat je publiceert.",
   "error.skill.tooManySkills": "Een agent kan maximaal {limit} vaardigheden hebben.",
-  "error.skill.unmanagedExists": "Er bestaat al een niet-beheerde vaardigheid op {path}.",
   "error.skill.ownSkillExists":
     "Deze agent heeft al een eigen vaardigheid met de naam {slug}. Vraag de agent om die vaardigheid te hernoemen of te verwijderen en voeg deze vaardigheid daarna opnieuw toe.",
   "error.skill.managedSlug":
@@ -76,4 +75,5 @@ export const messages = {
   "error.skill.githubHostTooOld": "Werk deze server bij om vaardigheden van GitHub toe te voegen.",
   "error.skill.publishGithub":
     "{name} komt van GitHub. Je kunt alleen vaardigheden publiceren die je zelf hebt gemaakt.",
+  "error.skill.unmanagedExists": "Er bestaat al een niet-beheerde vaardigheid op {path}.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -42,7 +42,6 @@ export const messages = {
   "error.skill.publishNeedsRepair": "ב-{name} יש שינויים מקומיים או שהוא דורש תיקון לפני הפרסום.",
   "error.skill.publishUntracked": "{name} הותקן לפני מעקב אחר גרסה מדויקת. יש לעדכן או לתקן אותו לפני הפרסום.",
   "error.skill.tooManySkills": "לסוכן יכולות להיות עד {limit} מיומנויות.",
-  "error.skill.unmanagedExists": "כבר קיימת מיומנות לא מנוהלת ב-{path}.",
   "error.skill.ownSkillExists":
     "לסוכן הזה כבר יש מיומנות משלו בשם {slug}. יש לבקש מהסוכן לשנות את שם המיומנות הזו או למחוק אותה, ואז להוסיף את המיומנות הזו שוב.",
   "error.skill.managedSlug": "OpenBot נותן לכל סוכן מיומנות {slug} משלו. יש לתת למיומנות הזו שם אחר.",
@@ -69,4 +68,5 @@ export const messages = {
   "error.skill.githubTooLarge": "OpenBot לא יכול לקרוא את כל הקבצים של {repository}. המאגר גדול מדי.",
   "error.skill.githubHostTooOld": "יש לעדכן את השרת הזה כדי להוסיף מיומנויות מ-GitHub.",
   "error.skill.publishGithub": "{name} מגיעה מ-GitHub. אפשר לפרסם רק מיומנויות שיצרת.",
+  "error.skill.unmanagedExists": "כבר קיימת מיומנות לא מנוהלת ב-{path}.",
 } as const satisfies PartialTranslation<typeof source>;

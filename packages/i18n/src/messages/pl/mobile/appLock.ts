@@ -73,7 +73,6 @@ export const messages = {
   "mobile.appLock.lock.signOutTitle": "Wylogować się z OpenBot?",
   "mobile.appLock.lock.signOutBody":
     "Spowoduje to usunięcie blokady aplikacji i wylogowanie na tym telefonie. Połącz się ponownie, skanując nowy kod z OpenBot na komputerze.",
-  "mobile.appLock.lock.signedOut": "Zbyt wiele nieprawidłowych PIN-ów. OpenBot wylogował cię na tym telefonie.",
   "mobile.appLock.lock.delete": "Usuń cyfrę",
   "mobile.appLock.lock.progress": {
     one: "Wpisano {count} z 4 cyfr",
@@ -81,4 +80,5 @@ export const messages = {
     many: "Wpisano {count} z 4 cyfr",
     other: "Wpisano {count} z 4 cyfr",
   },
+  "mobile.appLock.lock.signedOut": "Zbyt wiele nieprawidłowych PIN-ów. OpenBot wylogował cię na tym telefonie.",
 } as const satisfies PartialTranslation<typeof source>;

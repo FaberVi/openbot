@@ -791,10 +791,4 @@ export const messages = defineMessages("workflow", {
   "workflow.canvas.run.latest": "Latest results",
   "workflow.canvas.run.meta": "{time} · {outcome}",
   "workflow.canvas.run.failedAfter": "Failed after {duration}",
-  "workflow.canvas.run.stoppedAfter": "Stopped after {duration}",
-  "workflow.canvas.run.progress": "Run progress",
-  "workflow.canvas.run.done": "{done}/{total}",
-  "workflow.canvas.run.open": { one: "{count} run open", other: "{count} runs open" },
-  "workflow.canvas.run.openList": "Open runs",
-  "workflow.canvas.none.open": "Open {name}",
 });

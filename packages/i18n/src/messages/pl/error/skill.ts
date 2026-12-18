@@ -44,7 +44,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} zainstalowano przed śledzeniem dokładnych wersji. Zaktualizuj lub napraw tę umiejętność przed publikacją.",
   "error.skill.tooManySkills": "Agent może mieć maksymalnie {limit} umiejętności.",
-  "error.skill.unmanagedExists": "Niezarządzana umiejętność już istnieje w {path}.",
   "error.skill.ownSkillExists":
     "Ten agent ma już własną umiejętność o nazwie {slug}. Poproś agenta o zmianę nazwy lub usunięcie tej umiejętności, a potem dodaj tę umiejętność ponownie.",
   "error.skill.managedSlug":
@@ -73,4 +72,5 @@ export const messages = {
   "error.skill.githubTooLarge": "OpenBot nie może odczytać wszystkich plików {repository}. Repozytorium jest za duże.",
   "error.skill.githubHostTooOld": "Zaktualizuj ten serwer, aby dodawać umiejętności z GitHub.",
   "error.skill.publishGithub": "{name} pochodzi z GitHub. Możesz publikować tylko umiejętności, które utworzysz.",
+  "error.skill.unmanagedExists": "Niezarządzana umiejętność już istnieje w {path}.",
 } as const satisfies PartialTranslation<typeof source>;

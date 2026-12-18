@@ -44,7 +44,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} kesin sürüm takibinden önce kurulmuş. Yayımlamadan önce güncelleyin veya onarın.",
   "error.skill.tooManySkills": "Bir ajan en fazla {limit} beceriye sahip olabilir.",
-  "error.skill.unmanagedExists": "{path} konumunda zaten yönetilmeyen bir beceri mevcut.",
   "error.skill.managedSlug": "OpenBot her ajana kendi {slug} becerisini verir. Bu beceriye başka bir ad verin.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md 64 KB'tan daha büyük. Yayımlamadan önce kısaltın.",
   "error.skill.localNoRevisions": "Yerel becerinin yayımlanmış revizyonu yok.",
@@ -70,4 +69,5 @@ export const messages = {
   "error.skill.githubHostTooOld": "GitHub'dan beceri eklemek için bu sunucuyu güncelleyin.",
   "error.skill.publishGithub":
     "{name} GitHub'dan geliyor. Yalnızca kendi oluşturduğunuz becerileri yayımlayabilirsiniz.",
+  "error.skill.unmanagedExists": "{path} konumunda zaten yönetilmeyen bir beceri mevcut.",
 } as const satisfies PartialTranslation<typeof source>;

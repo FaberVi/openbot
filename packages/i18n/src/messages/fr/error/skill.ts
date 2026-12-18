@@ -48,7 +48,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} a été installée avant le suivi exact des versions. Mettez-la à jour ou réparez-la avant la publication.",
   "error.skill.tooManySkills": "Un agent peut avoir jusqu’à {limit} compétences.",
-  "error.skill.unmanagedExists": "Une compétence non gérée existe déjà à l’emplacement {path}.",
   "error.skill.ownSkillExists":
     "Cet agent a déjà sa propre compétence nommée {slug}. Demandez à l’agent de renommer ou de supprimer cette compétence, puis ajoutez de nouveau cette compétence.",
   "error.skill.managedSlug":
@@ -81,4 +80,5 @@ export const messages = {
   "error.skill.githubHostTooOld": "Mettez à jour ce serveur pour ajouter des compétences depuis GitHub.",
   "error.skill.publishGithub":
     "{name} vient de GitHub. Vous pouvez publier uniquement les compétences que vous avez créées.",
+  "error.skill.unmanagedExists": "Une compétence non gérée existe déjà à l’emplacement {path}.",
 } as const satisfies PartialTranslation<typeof source>;

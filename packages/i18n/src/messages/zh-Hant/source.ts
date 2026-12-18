@@ -8,7 +8,6 @@ import { messages as errorBilling } from "./error/billing";
 import { messages as errorComputerUse } from "./error/computerUse";
 import { messages as errorConnector } from "./error/connector";
 import { messages as errorCrm } from "./error/crm";
-import { messages as errorEmail } from "./error/email";
 import { messages as errorHost } from "./error/host";
 import { messages as errorImport } from "./error/import";
 import { messages as errorKind } from "./error/kind";
@@ -32,7 +31,6 @@ import { messages as statusHost } from "./status/host";
 import { messages as statusMessaging } from "./status/messaging";
 import { messages as statusProvider } from "./status/provider";
 import { messages as statusRemote } from "./status/remote";
-import { messages as statusSite } from "./status/site";
 import { messages as statusUpdate } from "./status/update";
 
 export const source = {
@@ -49,7 +47,6 @@ export const source = {
   ...errorVoice,
   ...errorWorkflow,
   ...errorCrm,
-  ...errorEmail,
   ...errorBackend,
   ...errorSkill,
   ...errorMarketplace,
@@ -70,5 +67,4 @@ export const source = {
   ...statusProvider,
   ...statusComputerUse,
   ...statusUpdate,
-  ...statusSite,
 } as const;

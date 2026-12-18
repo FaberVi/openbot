@@ -44,7 +44,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} se instaló antes del seguimiento de versiones exactas. Actualízala o repárala antes de publicar.",
   "error.skill.tooManySkills": "Un agente puede tener hasta {limit} habilidades.",
-  "error.skill.unmanagedExists": "Ya existe una habilidad no gestionada en {path}.",
   "error.skill.ownSkillExists":
     "Este agente ya tiene su propia habilidad llamada {slug}. Pide al agente que cambie el nombre de esa habilidad o la elimine y vuelve a añadir esta habilidad.",
   "error.skill.managedSlug": "OpenBot da a cada agente su propia habilidad {slug}. Ponle otro nombre a esta habilidad.",
@@ -74,4 +73,5 @@ export const messages = {
     "OpenBot no puede leer todos los archivos de {repository}. El repositorio es demasiado grande.",
   "error.skill.githubHostTooOld": "Actualiza este servidor para añadir habilidades desde GitHub.",
   "error.skill.publishGithub": "{name} viene de GitHub. Solo puedes publicar las habilidades que creaste tú.",
+  "error.skill.unmanagedExists": "Ya existe una habilidad no gestionada en {path}.",
 } as const satisfies PartialTranslation<typeof source>;

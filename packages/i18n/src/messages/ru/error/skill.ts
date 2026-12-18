@@ -45,7 +45,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} установлен до появления отслеживания точных версий. Обновите или исправьте его, прежде чем публиковать.",
   "error.skill.tooManySkills": "У агента может быть не более {limit} навыков.",
-  "error.skill.unmanagedExists": "Неуправляемый навык уже существует по пути {path}.",
   "error.skill.managedSlug": "OpenBot даёт каждому агенту свой навык {slug}. Дайте этому навыку другое имя.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md больше 64 КБ. Сократите его, прежде чем публиковать.",
   "error.skill.localNoRevisions": "У локального навыка нет опубликованных ревизий.",
@@ -70,4 +69,5 @@ export const messages = {
   "error.skill.githubTooLarge": "OpenBot не может прочитать все файлы {repository}. Репозиторий слишком большой.",
   "error.skill.githubHostTooOld": "Обновите этот сервер, чтобы добавлять навыки из GitHub.",
   "error.skill.publishGithub": "{name} взят из GitHub. Публиковать можно только навыки, которые вы создали.",
+  "error.skill.unmanagedExists": "Неуправляемый навык уже существует по пути {path}.",
 } as const satisfies PartialTranslation<typeof source>;

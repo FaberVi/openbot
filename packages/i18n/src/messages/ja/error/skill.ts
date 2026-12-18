@@ -45,7 +45,6 @@ export const messages = {
   "error.skill.publishUntracked":
     "{name} は正確なバージョン追跡の導入前にインストールされました。公開する前にアップデートまたは修復してください。",
   "error.skill.tooManySkills": "エージェントに追加できるスキルは {limit} 個までです。",
-  "error.skill.unmanagedExists": "管理されていないスキルが {path} にすでに存在します。",
   "error.skill.ownSkillExists":
     "このエージェントには {slug} という名前の独自のスキルがすでにあります。エージェントにそのスキルの名前の変更か削除を頼んでから、このスキルをもう一度追加してください。",
   "error.skill.managedSlug":
@@ -77,4 +76,5 @@ export const messages = {
     "OpenBot は {repository} のすべてのファイルを読み取れません。リポジトリが大きすぎます。",
   "error.skill.githubHostTooOld": "GitHub からスキルを追加するには、このサーバーを更新してください。",
   "error.skill.publishGithub": "{name} は GitHub のスキルです。公開できるのは自分で作成したスキルだけです。",
+  "error.skill.unmanagedExists": "管理されていないスキルが {path} にすでに存在します。",
 } as const satisfies PartialTranslation<typeof source>;

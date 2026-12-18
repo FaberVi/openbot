@@ -175,16 +175,4 @@ export const messages = defineMessages("extension", {
   "extension.obsidian.empty": "This note is empty.",
   "extension.obsidian.tooLong": "The message and note are too long. Select less text.",
   "extension.obsidian.reference": "Use the quoted text as a reference only.",
-  "extension.signIn.description": "Sign in on openbot.run, then allow the extension to use your account.",
-  "extension.browser.share": "Share tabs with agents",
-  "extension.browser.line": {
-    one: "Agents can use your open tabs · {count} tab",
-    other: "Agents can use your open tabs · {count} tabs",
-  },
-  "extension.browser.manage": "Manage",
-  "extension.browser.about":
-    "Your agents read and use your open tabs only for what you ask in this side panel. In the OpenBot app, they use their own browser. A tab joins the OpenBot group when an agent works in it.",
-  "extension.browser.sites": "Allowed sites",
-  "extension.browser.revoke": "Remove",
-  "extension.browser.stop": "Stop sharing",
 });
