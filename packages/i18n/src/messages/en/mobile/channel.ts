@@ -1,6 +1,19 @@
 import { defineMessages } from "../../../message";
 
 export const messages = defineMessages("mobile.channel", {
+  "mobile.channel.parallel.label": "Agents at once",
+  "mobile.channel.parallel.hint": "How many members can work at the same time.",
+  "mobile.channel.parallel.default": "{count} (default)",
+  "mobile.channel.retry.when": "No reply from an agent",
+  "mobile.channel.retry.wait": "Wait for me",
+  "mobile.channel.retry.backup": "Retry up to 3 times, then use a backup model",
+  "mobile.channel.retry.lead": "Retry up to 3 times, then assign to the channel lead",
+  "mobile.channel.retry.now": "Retry now",
+  "mobile.channel.retry.pause": "Pause",
+  "mobile.channel.retry.all": "Continue all",
+  "mobile.channel.retry.pauseAll": "Pause all retries",
+  "mobile.channel.retry.settings": "Retry settings",
+  "mobile.channel.retry.cost": "After a turn over $0.25, retry only once.",
   "mobile.channel.route.info": "Info",
   "mobile.channel.route.memories": "Memories",
   "mobile.channel.route.memory": "Memory",
@@ -22,7 +35,6 @@ export const messages = defineMessages("mobile.channel", {
   "mobile.channel.task.resume": "Resume",
   "mobile.channel.task.reassign": "Reassign",
   "mobile.channel.task.cancel": "Cancel task",
-  "mobile.channel.loadFailed": "Could not load channels. Try again.",
   "mobile.channel.task.assignmentLoop":
     "{names} passed this task between them too many times. It stopped to prevent a loop.",
   "mobile.channel.task.assignmentLoopMembers":
@@ -45,7 +57,6 @@ export const messages = defineMessages("mobile.channel", {
   "mobile.channel.chat.deletedNotice": "Deleted channel. Preview only.",
   "mobile.channel.chat.waitBusy": "Waiting - {name} is working in {channel}",
   "mobile.channel.chat.waitFull": "Waiting - {name} starts when a running task ends",
-  "mobile.channel.records.connect": "Connect to the server to edit this channel.",
   "mobile.channel.chat.waitPlace": "Waiting - {name} starts when a place is free. Working now: {working}",
   "mobile.channel.chat.waitFolder": "Waiting - {holder} uses the folder {folder} before {name}",
   "mobile.channel.chat.waitBrowser": "Waiting - {holder} uses the browser before {name}",
@@ -117,7 +128,6 @@ export const messages = defineMessages("mobile.channel", {
   "mobile.channel.deleteHistory.confirm": "Delete history",
   "mobile.channel.deleteHistory.failed": "Could not delete the history",
   "mobile.channel.deleteHistory.failedBody": "The host could not delete the history.",
-  "mobile.channel.form.unavailable": "Connect to a desktop server that supports channels to make changes.",
   "mobile.channel.form.invalidName": "Enter a valid channel name.",
   "mobile.channel.picture.title": "Channel picture",
   "mobile.channel.picture.photo": "Image",
@@ -147,4 +157,8 @@ export const messages = defineMessages("mobile.channel", {
   "mobile.channel.picture.icon.store": "Store",
   "mobile.channel.picture.icon.workflow": "Workflow",
   "mobile.channel.picture.icon.card": "Card",
+  "mobile.channel.list.loadFailed": "Could not load channels.",
+  "mobile.channel.actions.loadFailed": "Could not load task actions.",
+  "mobile.channel.actions.refreshFailedTitle": "Could not refresh history",
+  "mobile.channel.actions.changeFailedTitle": "Could not change the task",
 });
