@@ -902,12 +902,4 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.context.lastCompaction": "Last compaction: {before} → {after} tokens",
   "mobile.chat.context.unavailable": "This chat does not report its context now.",
   "mobile.chat.liveVoice.sendNow": "Send now",
-  "mobile.chat.dictation.openSettings": "Open Settings",
-  "mobile.chat.question.secretSendHint": "Tap Send when you are ready.",
-  "mobile.chat.attachment.photosPermission": "Allow OpenBot to add photos in Settings to save this image.",
-  "mobile.chat.imageGallery.photosPermission": "Allow OpenBot to add photos in Settings to save these images.",
-  "mobile.chat.video.photosPermission": "Allow OpenBot to add photos in Settings to save this video.",
-  "mobile.chat.exchange.remoteSender": "{name} on {server}",
-  "mobile.chat.outbox.failedHold": "Not sent. Touch and hold the message to try again.",
-  "mobile.chat.history.retryOlder": "Try loading older messages again",
 });
