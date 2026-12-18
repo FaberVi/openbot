@@ -959,22 +959,6 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.voice.recognition.elevenLabsHint": "More than 90 languages · sends your speech to ElevenLabs",
   "mobile.settings.voice.recognition.model": "Speech model",
   "mobile.settings.voice.tab.listening": "Listening",
-  "mobile.settings.voice.tab.speaking": "Speaking",
-  "mobile.settings.voice.tab.gptLive": "GPT live",
-  "mobile.settings.voice.pause.footer":
-    "In a voice conversation, OpenBot sends your words when it recognizes no new words for this long. Noise without words does not keep it listening. Choose a longer pause if you speak slowly or stop to think.",
-  "mobile.settings.voice.speed.footer": "The speed of replies that OpenBot reads aloud, also in a voice conversation.",
-  "mobile.settings.voice.server.row": "OpenAI-compatible server",
-  "mobile.settings.voice.server.notSetUp": "Not set up",
-  "mobile.settings.voice.server.dictationReady": "On your voice server · {model}",
-  "mobile.settings.voice.server.dictationOff": "Set up dictation on your voice server",
-  "mobile.settings.voice.server.speechReady": "On your voice server · {model} · {voice}",
-  "mobile.settings.voice.server.speechOff": "Set up spoken replies on your voice server",
-  "mobile.settings.voice.elevenLabs.model.title": "Model",
-  "mobile.settings.voice.elevenLabs.model.footer":
-    "Each model has its own price at ElevenLabs. The change applies to the next reply.",
-  "mobile.settings.voice.elevenLabs.model.flash": "Fastest",
-  "mobile.settings.voice.elevenLabs.model.multilingual": "More natural · slower",
   "mobile.settings.agents.serversFooter":
     "Choose a server. Only the servers where you are an owner or admin show here.",
   "mobile.settings.agents.defaultsFooter": "Agents follow these defaults, unless you change them for an agent.",
