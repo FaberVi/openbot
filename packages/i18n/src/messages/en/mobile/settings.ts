@@ -941,24 +941,6 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.voice.supertonic.model": "Voice model",
   "mobile.settings.voice.supertonic.ready": "Downloaded · {size}",
   "mobile.settings.voice.supertonic.missing": "Not downloaded · {size}",
-  "mobile.settings.voice.engine.supertonicReady": "On this phone · {voice}",
-  "mobile.settings.voice.engine.supertonicMissing": "Download needed · {size}",
-  "mobile.settings.voice.engine.elevenLabsNoKey": "Add an API key to use it",
-  "mobile.settings.voice.recognition.footer":
-    "The checked engine recognizes what you say in a voice conversation and when you dictate.",
-  "mobile.settings.voice.recognition.systemHint": "No download · one language at a time",
-  "mobile.settings.voice.recognition.parakeetReady": "On this phone · finds the language itself",
-  "mobile.settings.voice.recognition.parakeetFooter":
-    "Parakeet runs on this phone, as on the desktop. It finds the language you speak, in 25 European languages, and your speech stays on the phone. Until the model is downloaded, the phone recognizer listens.",
-  "mobile.settings.voice.recognition.parakeetUnifiedReady": "On this phone · English only",
-  "mobile.settings.voice.recognition.parakeetUnifiedFooter":
-    "Parakeet Unified runs on this phone, as on the desktop. It hears English only, with punctuation and fewer errors than Parakeet v3, and your speech stays on the phone. Until the model is downloaded, the phone recognizer listens.",
-  "mobile.settings.voice.recognition.qwenReady": "On this phone · also mixed Chinese and English",
-  "mobile.settings.voice.recognition.qwenFooter":
-    "Qwen3-ASR runs on this phone. It finds the language you speak, in 30 languages and 22 Chinese dialects, also when you mix Chinese and English in one sentence. Your speech stays on the phone. Until the model is downloaded, the phone recognizer listens.",
-  "mobile.settings.voice.recognition.elevenLabsHint": "More than 90 languages · sends your speech to ElevenLabs",
-  "mobile.settings.voice.recognition.model": "Speech model",
-  "mobile.settings.voice.tab.listening": "Listening",
   "mobile.settings.agents.serversFooter":
     "Choose a server. Only the servers where you are an owner or admin show here.",
   "mobile.settings.agents.defaultsFooter": "Agents follow these defaults, unless you change them for an agent.",
