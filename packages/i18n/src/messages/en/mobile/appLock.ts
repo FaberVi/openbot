@@ -57,5 +57,4 @@ export const messages = defineMessages("mobile.appLock", {
     "This removes the app lock and signs you out on this phone. Reconnect by scanning a new code from OpenBot on your desktop.",
   "mobile.appLock.lock.delete": "Delete digit",
   "mobile.appLock.lock.progress": { one: "{count} of 4 digits entered", other: "{count} of 4 digits entered" },
-  "mobile.appLock.lock.signedOut": "Too many incorrect PINs. OpenBot signed you out on this phone.",
 });

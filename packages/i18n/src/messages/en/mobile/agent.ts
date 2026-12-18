@@ -821,15 +821,4 @@ export const messages = defineMessages("mobile.agent", {
   "mobile.agent.info.files.retry": "Retry files",
   "mobile.agent.info.memory.retry": "Retry memory",
   "mobile.agent.info.routine.retry": "Retry routine",
-  "mobile.agent.runtime.fast": "Fast",
-  "mobile.agent.runtime.retryModels": "Retry models",
-  "mobile.agent.tables.reconnect": "Reconnect to load tables.",
-  "mobile.agent.tables.retry": "Retry tables",
-  "mobile.agent.publish.reconnect": "Reconnect to publish this agent.",
-  "mobile.agent.publish.retry": "Retry",
-  "mobile.agent.usage.cursorPerTurnUnavailable":
-    "Cursor does not report per-turn tokens or cost through its CLI. Plan usage is on Plan limits.",
-  "mobile.agent.noMessages": "No messages yet",
-  "mobile.agent.home.retrySections": "Retry folders",
-  "mobile.agent.folders.retry": "Retry",
 });
