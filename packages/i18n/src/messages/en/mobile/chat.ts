@@ -910,7 +910,4 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.exchange.remoteSender": "{name} on {server}",
   "mobile.chat.outbox.failedHold": "Not sent. Touch and hold the message to try again.",
   "mobile.chat.history.retryOlder": "Try loading older messages again",
-  "mobile.chat.providerSignIn.open": "{label}. Open provider settings",
-  "mobile.chat.locationRequest.deniedTitle": "Location access is off",
-  "mobile.chat.locationRequest.openSettings": "Open Settings",
 });

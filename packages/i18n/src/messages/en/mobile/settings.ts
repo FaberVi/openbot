@@ -905,19 +905,6 @@ export const messages = defineMessages("mobile.settings", {
     "Connect this phone to {car} to record with the car microphone. Do it while the car is parked.",
   "mobile.settings.voice.carPlay.deleteBody":
     "Voice conversations in {car} stay off until you record your voice in the car again.",
-  "mobile.settings.billing.empty": "No plans on this account.",
-  "mobile.settings.billing.plan": "Plan",
-  "mobile.settings.billing.renewsOn": "Renews on",
-  "mobile.settings.billing.endsOn": "Ends on",
-  "mobile.settings.billing.price": "Price",
-  "mobile.settings.billing.statusLabel": "Status",
-  "mobile.settings.billing.footer":
-    "To change a plan or the payment method, or to see invoices, open Settings → Billing in OpenBot on your computer.",
-  "mobile.settings.sessions.updateFailed": "Could not update account sessions. Refresh and try again.",
-  "mobile.settings.animations.footer":
-    "Turn off Animations to reduce motion in the whole app. When Reduce Motion is on in your phone settings, the app also reduces motion. The animations below then stay off.",
-  "mobile.settings.animations.all": "Animations",
-  "mobile.settings.animations.composerResize": "Compact message field",
   "mobile.settings.agents.serversFooter":
     "Choose a server. Only the servers where you are an owner or admin show here.",
   "mobile.settings.agents.defaultsFooter": "Agents follow these defaults, unless you change them for an agent.",
