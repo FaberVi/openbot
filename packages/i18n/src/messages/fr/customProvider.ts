@@ -7,7 +7,6 @@ export const messages = {
     "Installez des agents sur ce serveur. « Désinstaller » conserve les réglages, les identifiants et les conversations de l’agent.",
   "customProvider.registry.search": "Rechercher dans le registre",
   "customProvider.registry.empty": "Aucun agent ne correspond à cette recherche.",
-  "customProvider.registry.agentId": "ID de l’agent personnalisé",
   "customProvider.registry.install": "Installer",
   "customProvider.registry.update": "Mettre à jour",
   "customProvider.registry.remove": "Désinstaller",
@@ -36,6 +35,7 @@ export const messages = {
   "customProvider.error.contextWindowInvalid": "Saisissez un nombre entier de jetons entre {min} et {max}.",
   "customProvider.error.maxOutputInvalid": "Saisissez un nombre entier de jetons entre {min} et {max}.",
   "customProvider.error.maxOutputNeedsWindow": "La sortie maximale nécessite une fenêtre de contexte.",
+  "customProvider.error.maxOutputAboveWindow": "La sortie maximale doit être inférieure à la fenêtre de contexte.",
   "customProvider.error.headerNameRequired": "Saisissez un nom d’en-tête.",
   "customProvider.error.headerNameInvalid": "Utilisez un nom d’en-tête HTTP valide.",
   "customProvider.error.headerDuplicate": "Ce fournisseur définit déjà {name}.",
@@ -119,6 +119,12 @@ export const messages = {
   "customProvider.discovery.selectAll": "Tout sélectionner",
   "customProvider.discovery.deselectAll": "Tout désélectionner",
   "customProvider.discovery.noMatch": "Aucun modèle ne correspond à votre recherche.",
+  "customProvider.discovery.unlisted": {
+    one: "{count} modèle n’est pas dans cette liste : {names}.",
+    other: "{count} modèles ne sont pas dans cette liste : {names}.",
+  },
+  "customProvider.discovery.unlistedMore": { one: "{count} autre", other: "{count} autres" },
+  "customProvider.discovery.removeUnlisted": { one: "Retirer {count} modèle", other: "Retirer {count} modèles" },
 
   "customProvider.preset.title": "Ajouter un fournisseur ou un agent",
   "customProvider.preset.description":

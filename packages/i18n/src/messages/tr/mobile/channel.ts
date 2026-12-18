@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "Aynı anda çalışan aracılar",
+  "mobile.channel.parallel.hint": "Aynı anda kaç üyenin çalışabileceği.",
+  "mobile.channel.parallel.default": "{count} (varsayılan)",
+  "mobile.channel.retry.when": "Aracı yanıt vermedi",
+  "mobile.channel.retry.wait": "Beni bekle",
+  "mobile.channel.retry.backup": "En fazla 3 kez dene, sonra yedek modeli kullan",
+  "mobile.channel.retry.lead": "En fazla 3 kez dene, sonra kanal liderine ata",
+  "mobile.channel.retry.now": "Şimdi yeniden dene",
+  "mobile.channel.retry.pause": "Duraklat",
+  "mobile.channel.retry.all": "Tümüne devam et",
+  "mobile.channel.retry.pauseAll": "Tüm denemeleri duraklat",
+  "mobile.channel.retry.settings": "Yeniden deneme ayarları",
+  "mobile.channel.retry.cost": "Tur maliyeti 0,25 ABD dolarını aşarsa yalnızca bir kez daha dene.",
   "mobile.channel.route.info": "Bilgi",
   "mobile.channel.route.memories": "Hafızalar",
   "mobile.channel.route.memory": "Hafıza",
@@ -26,7 +39,6 @@ export const messages = {
   "mobile.channel.task.resume": "Sürdür",
   "mobile.channel.task.reassign": "Yeniden ata",
   "mobile.channel.task.cancel": "Görevi iptal et",
-  "mobile.channel.loadFailed": "Kanallar yüklenemedi. Tekrar deneyin.",
   "mobile.channel.task.assignmentLoop":
     "{names} bu görevi birbirine çok fazla kez aktardı. Döngüyü önlemek için durduruldu.",
   "mobile.channel.task.assignmentLoopMembers":
@@ -50,7 +62,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "Silinmiş kanal. Yalnızca önizleme.",
   "mobile.channel.chat.waitBusy": "Bekliyor - {name} {channel} kanalında çalışıyor",
   "mobile.channel.chat.waitFull": "Bekliyor - {name}, devam eden bir görev bitince başlayacak",
-  "mobile.channel.records.connect": "Bu kanalı düzenlemek için sunucuya bağlanın.",
   "mobile.channel.chat.waitPlace": "Bekliyor - {name}, yer açılınca başlayacak. Şu an çalışanlar: {working}",
   "mobile.channel.chat.waitFolder": "Bekliyor - {folder} klasörünü önce {holder}, sonra {name} kullanacak",
   "mobile.channel.chat.waitBrowser": "Bekliyor - tarayıcıyı önce {holder}, sonra {name} kullanacak",
@@ -122,7 +133,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "Geçmişi sil",
   "mobile.channel.deleteHistory.failed": "Geçmiş silinemedi",
   "mobile.channel.deleteHistory.failedBody": "Ana makine geçmişi silemedi.",
-  "mobile.channel.form.unavailable": "Değişiklik yapmak için kanalları destekleyen bir masaüstü sunucusuna bağlanın.",
   "mobile.channel.form.invalidName": "Geçerli bir kanal adı girin.",
   "mobile.channel.picture.title": "Kanal resmi",
   "mobile.channel.picture.photo": "Görsel",
@@ -152,4 +162,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "Mağaza",
   "mobile.channel.picture.icon.workflow": "İş akışı",
   "mobile.channel.picture.icon.card": "Kart",
+  "mobile.channel.list.loadFailed": "Kanallar yüklenemedi.",
+  "mobile.channel.actions.loadFailed": "Görev işlemleri yüklenemedi.",
+  "mobile.channel.actions.refreshFailedTitle": "Geçmiş yenilenemedi",
+  "mobile.channel.actions.changeFailedTitle": "Görev değiştirilemedi",
 } as const satisfies PartialTranslation<typeof source>;

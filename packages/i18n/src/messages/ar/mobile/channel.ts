@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "الوكلاء في وقت واحد",
+  "mobile.channel.parallel.hint": "عدد الأعضاء الذين يمكنهم العمل في الوقت نفسه.",
+  "mobile.channel.parallel.default": "{count} (افتراضي)",
+  "mobile.channel.retry.when": "عندما لا يرد الوكيل",
+  "mobile.channel.retry.wait": "انتظرني",
+  "mobile.channel.retry.backup": "أعد المحاولة حتى 3 مرات ثم استخدم نموذجًا احتياطيًا",
+  "mobile.channel.retry.lead": "أعد المحاولة حتى 3 مرات ثم أسند المهمة إلى قائد القناة",
+  "mobile.channel.retry.now": "أعد المحاولة الآن",
+  "mobile.channel.retry.pause": "إيقاف مؤقت",
+  "mobile.channel.retry.all": "متابعة الكل",
+  "mobile.channel.retry.pauseAll": "إيقاف كل المحاولات مؤقتًا",
+  "mobile.channel.retry.settings": "إعدادات إعادة المحاولة",
+  "mobile.channel.retry.cost": "أعد المحاولة مرة واحدة فقط إذا تجاوزت تكلفة الدور 0.25 دولار أمريكي.",
   "mobile.channel.route.info": "المعلومات",
   "mobile.channel.route.memories": "الذكريات",
   "mobile.channel.route.memory": "ذكرى",
@@ -30,7 +43,6 @@ export const messages = {
   "mobile.channel.task.resume": "استئناف",
   "mobile.channel.task.reassign": "إعادة التعيين",
   "mobile.channel.task.cancel": "إلغاء المهمة",
-  "mobile.channel.loadFailed": "تعذّر تحميل القنوات. حاول مرة أخرى.",
   "mobile.channel.task.assignmentLoop":
     "تبادل {names} هذه المهمة فيما بينهم مرات كثيرة جدًا. توقفت لمنع تكرارها بلا نهاية.",
   "mobile.channel.task.assignmentLoopMembers":
@@ -53,7 +65,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "قناة محذوفة. للمعاينة فقط.",
   "mobile.channel.chat.waitBusy": "في الانتظار - {name} يعمل في {channel}",
   "mobile.channel.chat.waitFull": "في الانتظار - يبدأ {name} عند انتهاء مهمة قيد التشغيل",
-  "mobile.channel.records.connect": "اتصل بالخادم لتعديل هذه القناة.",
   "mobile.channel.chat.waitPlace": "في الانتظار - يبدأ {name} عندما يتوفر مكان. يعمل الآن: {working}",
   "mobile.channel.chat.waitFolder": "في الانتظار - يستخدم {holder} المجلد {folder} قبل {name}",
   "mobile.channel.chat.waitBrowser": "في الانتظار - يستخدم {holder} المتصفح قبل {name}",
@@ -124,7 +135,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "حذف السجل",
   "mobile.channel.deleteHistory.failed": "تعذّر حذف السجل",
   "mobile.channel.deleteHistory.failedBody": "تعذّر على المضيف حذف السجل.",
-  "mobile.channel.form.unavailable": "اتصل بخادم سطح مكتب يدعم القنوات لإجراء تغييرات.",
   "mobile.channel.form.invalidName": "أدخل اسم قناة صالحًا.",
   "mobile.channel.picture.title": "صورة القناة",
   "mobile.channel.picture.photo": "الصورة",
@@ -154,4 +164,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "متجر",
   "mobile.channel.picture.icon.workflow": "سير عمل",
   "mobile.channel.picture.icon.card": "بطاقة",
+  "mobile.channel.list.loadFailed": "تعذّر تحميل القنوات.",
+  "mobile.channel.actions.loadFailed": "تعذّر تحميل إجراءات المهمة.",
+  "mobile.channel.actions.refreshFailedTitle": "تعذّر تحديث السجل",
+  "mobile.channel.actions.changeFailedTitle": "تعذّر تغيير المهمة",
 } as const satisfies PartialTranslation<typeof source>;

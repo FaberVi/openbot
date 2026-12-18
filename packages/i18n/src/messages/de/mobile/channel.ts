@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "Agenten gleichzeitig",
+  "mobile.channel.parallel.hint": "Wie viele Mitglieder gleichzeitig arbeiten können.",
+  "mobile.channel.parallel.default": "{count} (Standard)",
+  "mobile.channel.retry.when": "Keine Antwort vom Agenten",
+  "mobile.channel.retry.wait": "Auf mich warten",
+  "mobile.channel.retry.backup": "Bis zu 3 Versuche, dann Ersatzmodell verwenden",
+  "mobile.channel.retry.lead": "Bis zu 3 Versuche, dann der Kanalleitung zuweisen",
+  "mobile.channel.retry.now": "Jetzt erneut versuchen",
+  "mobile.channel.retry.pause": "Pausieren",
+  "mobile.channel.retry.all": "Alle fortsetzen",
+  "mobile.channel.retry.pauseAll": "Alle Versuche pausieren",
+  "mobile.channel.retry.settings": "Wiederholungen",
+  "mobile.channel.retry.cost": "Bei Kosten über 0,25 USD pro Runde nur einmal wiederholen.",
   "mobile.channel.route.info": "Info",
   "mobile.channel.route.memories": "Erinnerungen",
   "mobile.channel.route.memory": "Erinnerung",
@@ -23,7 +36,6 @@ export const messages = {
   "mobile.channel.task.resume": "Fortsetzen",
   "mobile.channel.task.reassign": "Neu zuweisen",
   "mobile.channel.task.cancel": "Aufgabe abbrechen",
-  "mobile.channel.loadFailed": "Die Kanäle konnten nicht geladen werden. Versuche es erneut.",
   "mobile.channel.task.assignmentLoop":
     "{names} haben diese Aufgabe zu oft untereinander weitergegeben. Sie wurde gestoppt, um eine Schleife zu verhindern.",
   "mobile.channel.task.assignmentLoopMembers":
@@ -48,7 +60,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "Gelöschter Kanal. Nur Vorschau.",
   "mobile.channel.chat.waitBusy": "Wartet – {name} arbeitet in {channel}",
   "mobile.channel.chat.waitFull": "Wartet – {name} beginnt, wenn eine laufende Aufgabe endet",
-  "mobile.channel.records.connect": "Verbinde dich mit dem Server, um diesen Kanal zu bearbeiten.",
   "mobile.channel.chat.waitPlace": "Wartet – {name} beginnt, wenn ein Platz frei ist. Arbeiten gerade: {working}",
   "mobile.channel.chat.waitFolder": "Wartet – {holder} nutzt den Ordner {folder} vor {name}",
   "mobile.channel.chat.waitBrowser": "Wartet – {holder} nutzt den Browser vor {name}",
@@ -124,8 +135,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "Verlauf löschen",
   "mobile.channel.deleteHistory.failed": "Der Verlauf konnte nicht gelöscht werden",
   "mobile.channel.deleteHistory.failedBody": "Der Host konnte den Verlauf nicht löschen.",
-  "mobile.channel.form.unavailable":
-    "Verbinde dich mit einem Desktop-Server, der Kanäle unterstützt, um Änderungen vorzunehmen.",
   "mobile.channel.form.invalidName": "Gib einen gültigen Kanalnamen ein.",
   "mobile.channel.picture.title": "Kanalbild",
   "mobile.channel.picture.photo": "Bild",
@@ -155,4 +164,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "Laden",
   "mobile.channel.picture.icon.workflow": "Workflow",
   "mobile.channel.picture.icon.card": "Karte",
+  "mobile.channel.list.loadFailed": "Die Kanäle konnten nicht geladen werden.",
+  "mobile.channel.actions.loadFailed": "Die Aufgabenaktionen konnten nicht geladen werden.",
+  "mobile.channel.actions.refreshFailedTitle": "Der Verlauf konnte nicht aktualisiert werden",
+  "mobile.channel.actions.changeFailedTitle": "Die Aufgabe konnte nicht geändert werden",
 } as const satisfies PartialTranslation<typeof source>;

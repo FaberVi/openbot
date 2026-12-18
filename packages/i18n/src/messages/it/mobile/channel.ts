@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "Agenti contemporaneamente",
+  "mobile.channel.parallel.hint": "Quanti membri possono lavorare nello stesso momento.",
+  "mobile.channel.parallel.default": "{count} (predefinito)",
+  "mobile.channel.retry.when": "Nessuna risposta dall’agente",
+  "mobile.channel.retry.wait": "Aspetta il mio intervento",
+  "mobile.channel.retry.backup": "Riprova fino a 3 volte, poi usa un modello di riserva",
+  "mobile.channel.retry.lead": "Riprova fino a 3 volte, poi assegna al responsabile del canale",
+  "mobile.channel.retry.now": "Riprova ora",
+  "mobile.channel.retry.pause": "Pausa",
+  "mobile.channel.retry.all": "Continua tutte",
+  "mobile.channel.retry.pauseAll": "Sospendi tutti i tentativi",
+  "mobile.channel.retry.settings": "Impostazioni tentativi",
+  "mobile.channel.retry.cost": "Se il turno costa più di 0,25 USD, riprova una sola volta.",
   "mobile.channel.route.info": "Info",
   "mobile.channel.route.memories": "Memorie",
   "mobile.channel.route.memory": "Memoria",
@@ -23,7 +36,6 @@ export const messages = {
   "mobile.channel.task.resume": "Riprendi",
   "mobile.channel.task.reassign": "Riassegna",
   "mobile.channel.task.cancel": "Annulla attività",
-  "mobile.channel.loadFailed": "Impossibile caricare i canali. Riprova.",
   "mobile.channel.task.assignmentLoop":
     "{names} si sono passati questa attività troppe volte. È stata interrotta per evitare un ciclo.",
   "mobile.channel.task.assignmentLoopMembers":
@@ -48,7 +60,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "Canale eliminato. Solo anteprima.",
   "mobile.channel.chat.waitBusy": "In attesa - {name} sta lavorando in {channel}",
   "mobile.channel.chat.waitFull": "In attesa - {name} inizia quando termina un'attività in corso",
-  "mobile.channel.records.connect": "Connettiti al server per modificare questo canale.",
   "mobile.channel.chat.waitPlace": "In attesa - {name} inizia quando si libera un posto. Al lavoro ora: {working}",
   "mobile.channel.chat.waitFolder": "In attesa - {holder} usa la cartella {folder} prima di {name}",
   "mobile.channel.chat.waitBrowser": "In attesa - {holder} usa il browser prima di {name}",
@@ -123,7 +134,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "Elimina cronologia",
   "mobile.channel.deleteHistory.failed": "Impossibile eliminare la cronologia",
   "mobile.channel.deleteHistory.failedBody": "L'host non ha potuto eliminare la cronologia.",
-  "mobile.channel.form.unavailable": "Connettiti a un server desktop che supporta i canali per apportare modifiche.",
   "mobile.channel.form.invalidName": "Inserisci un nome di canale valido.",
   "mobile.channel.picture.title": "Immagine del canale",
   "mobile.channel.picture.photo": "Immagine",
@@ -153,4 +163,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "Negozio",
   "mobile.channel.picture.icon.workflow": "Flusso di lavoro",
   "mobile.channel.picture.icon.card": "Carta",
+  "mobile.channel.list.loadFailed": "Impossibile caricare i canali.",
+  "mobile.channel.actions.loadFailed": "Impossibile caricare le azioni dell'attività.",
+  "mobile.channel.actions.refreshFailedTitle": "Impossibile aggiornare la cronologia",
+  "mobile.channel.actions.changeFailedTitle": "Impossibile cambiare l'attività",
 } as const satisfies PartialTranslation<typeof source>;

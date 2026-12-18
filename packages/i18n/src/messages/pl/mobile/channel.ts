@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "Agenci jednocześnie",
+  "mobile.channel.parallel.hint": "Ilu członków może pracować w tym samym czasie.",
+  "mobile.channel.parallel.default": "{count} (domyślnie)",
+  "mobile.channel.retry.when": "Brak odpowiedzi agenta",
+  "mobile.channel.retry.wait": "Czekaj na mnie",
+  "mobile.channel.retry.backup": "Ponów do 3 razy, potem użyj modelu zapasowego",
+  "mobile.channel.retry.lead": "Ponów do 3 razy, potem przekaż liderowi kanału",
+  "mobile.channel.retry.now": "Ponów teraz",
+  "mobile.channel.retry.pause": "Wstrzymaj",
+  "mobile.channel.retry.all": "Kontynuuj wszystkie",
+  "mobile.channel.retry.pauseAll": "Wstrzymaj wszystkie próby",
+  "mobile.channel.retry.settings": "Ustawienia ponawiania",
+  "mobile.channel.retry.cost": "Po turze droższej niż 0,25 USD ponów tylko raz.",
   "mobile.channel.route.info": "Informacje",
   "mobile.channel.route.memories": "Wspomnienia",
   "mobile.channel.route.memory": "Wspomnienie",
@@ -28,7 +41,6 @@ export const messages = {
   "mobile.channel.task.resume": "Wznów",
   "mobile.channel.task.reassign": "Przydziel ponownie",
   "mobile.channel.task.cancel": "Anuluj zadanie",
-  "mobile.channel.loadFailed": "Nie udało się wczytać kanałów. Spróbuj ponownie.",
   "mobile.channel.task.assignmentLoop":
     "{names} przekazywali sobie to zadanie zbyt wiele razy. Zatrzymano je, aby uniknąć pętli.",
   "mobile.channel.task.assignmentLoopMembers":
@@ -51,7 +63,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "Usunięty kanał. Tylko podgląd.",
   "mobile.channel.chat.waitBusy": "Oczekiwanie – {name} pracuje w kanale {channel}",
   "mobile.channel.chat.waitFull": "Oczekiwanie – {name} zacznie, gdy skończy się trwające zadanie",
-  "mobile.channel.records.connect": "Połącz się z serwerem, aby edytować ten kanał.",
   "mobile.channel.chat.waitPlace": "Oczekiwanie – {name} zacznie, gdy zwolni się miejsce. Teraz pracują: {working}",
   "mobile.channel.chat.waitFolder": "Oczekiwanie – najpierw {holder} używa folderu {folder}, potem {name}",
   "mobile.channel.chat.waitBrowser": "Oczekiwanie – najpierw {holder} używa przeglądarki, potem {name}",
@@ -124,8 +135,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "Usuń historię",
   "mobile.channel.deleteHistory.failed": "Nie udało się usunąć historii",
   "mobile.channel.deleteHistory.failedBody": "Host nie mógł usunąć historii.",
-  "mobile.channel.form.unavailable":
-    "Aby wprowadzić zmiany, połącz się z serwerem desktopowym, który obsługuje kanały.",
   "mobile.channel.form.invalidName": "Wpisz prawidłową nazwę kanału.",
   "mobile.channel.picture.title": "Obraz kanału",
   "mobile.channel.picture.photo": "Obraz",
@@ -155,4 +164,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "Sklep",
   "mobile.channel.picture.icon.workflow": "Przepływ pracy",
   "mobile.channel.picture.icon.card": "Karta",
+  "mobile.channel.list.loadFailed": "Nie udało się wczytać kanałów.",
+  "mobile.channel.actions.loadFailed": "Nie udało się wczytać działań zadania.",
+  "mobile.channel.actions.refreshFailedTitle": "Nie udało się odświeżyć historii",
+  "mobile.channel.actions.changeFailedTitle": "Nie udało się zmienić zadania",
 } as const satisfies PartialTranslation<typeof source>;

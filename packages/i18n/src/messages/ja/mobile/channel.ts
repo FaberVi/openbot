@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "同時に動くエージェント",
+  "mobile.channel.parallel.hint": "同時に作業できるメンバーの数です。",
+  "mobile.channel.parallel.default": "{count}（既定）",
+  "mobile.channel.retry.when": "エージェントから応答がない場合",
+  "mobile.channel.retry.wait": "手動で再開する",
+  "mobile.channel.retry.backup": "最大3回再試行し、予備のモデルを使う",
+  "mobile.channel.retry.lead": "最大3回再試行し、チャンネルのリーダーに割り当てる",
+  "mobile.channel.retry.now": "今すぐ再試行",
+  "mobile.channel.retry.pause": "一時停止",
+  "mobile.channel.retry.all": "すべて再開",
+  "mobile.channel.retry.pauseAll": "再試行をすべて一時停止",
+  "mobile.channel.retry.settings": "再試行の設定",
+  "mobile.channel.retry.cost": "1ターンが0.25米ドルを超えた場合は1回のみ再試行します。",
   "mobile.channel.route.info": "情報",
   "mobile.channel.route.memories": "メモリー",
   "mobile.channel.route.memory": "メモリー",
@@ -23,7 +36,6 @@ export const messages = {
   "mobile.channel.task.resume": "再開",
   "mobile.channel.task.reassign": "割り当てを変更",
   "mobile.channel.task.cancel": "タスクを中止",
-  "mobile.channel.loadFailed": "チャンネルを読み込めませんでした。もう一度お試しください。",
   "mobile.channel.task.assignmentLoop": "{names} がこのタスクを何度も受け渡しました。ループを防ぐために停止しました。",
   "mobile.channel.task.assignmentLoopMembers":
     "メンバーがこのタスクを何度も受け渡しました。ループを防ぐために停止しました。",
@@ -46,7 +58,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "削除したチャンネルです。プレビューのみです。",
   "mobile.channel.chat.waitBusy": "待機中 - {name} は {channel} で作業しています",
   "mobile.channel.chat.waitFull": "待機中 - 実行中のタスクが終わると {name} が開始します",
-  "mobile.channel.records.connect": "このチャンネルを編集するには、サーバーに接続してください。",
   "mobile.channel.chat.waitPlace": "待機中 - 空きができると {name} が開始します。作業中: {working}",
   "mobile.channel.chat.waitFolder": "待機中 - {holder} がフォルダー {folder} を {name} より先に使っています",
   "mobile.channel.chat.waitBrowser": "待機中 - {holder} がブラウザーを {name} より先に使っています",
@@ -118,7 +129,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "履歴を削除",
   "mobile.channel.deleteHistory.failed": "履歴を削除できませんでした",
   "mobile.channel.deleteHistory.failedBody": "ホストは履歴を削除できませんでした。",
-  "mobile.channel.form.unavailable": "変更するには、チャンネルに対応したデスクトップサーバーに接続してください。",
   "mobile.channel.form.invalidName": "有効なチャンネル名を入力してください。",
   "mobile.channel.picture.title": "チャンネル画像",
   "mobile.channel.picture.photo": "画像",
@@ -148,4 +158,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "ストア",
   "mobile.channel.picture.icon.workflow": "ワークフロー",
   "mobile.channel.picture.icon.card": "カード",
+  "mobile.channel.list.loadFailed": "チャンネルを読み込めませんでした。",
+  "mobile.channel.actions.loadFailed": "タスクの操作を読み込めませんでした。",
+  "mobile.channel.actions.refreshFailedTitle": "履歴を更新できませんでした",
+  "mobile.channel.actions.changeFailedTitle": "タスクを変更できませんでした",
 } as const satisfies PartialTranslation<typeof source>;

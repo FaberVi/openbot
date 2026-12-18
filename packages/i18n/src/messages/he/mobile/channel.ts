@@ -2,6 +2,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "סוכנים בו-זמנית",
+  "mobile.channel.parallel.hint": "כמה חברים יכולים לעבוד באותו הזמן.",
+  "mobile.channel.parallel.default": "{count} (ברירת מחדל)",
+  "mobile.channel.retry.when": "אין תשובה מהסוכן",
+  "mobile.channel.retry.wait": "להמתין לי",
+  "mobile.channel.retry.backup": "לנסות עד 3 פעמים ואז להשתמש במודל גיבוי",
+  "mobile.channel.retry.lead": "לנסות עד 3 פעמים ואז להעביר למוביל הערוץ",
+  "mobile.channel.retry.now": "לנסות שוב עכשיו",
+  "mobile.channel.retry.pause": "השהיה",
+  "mobile.channel.retry.all": "להמשיך הכול",
+  "mobile.channel.retry.pauseAll": "להשהות את כל הניסיונות",
+  "mobile.channel.retry.settings": "הגדרות ניסיון חוזר",
+  "mobile.channel.retry.cost": "אם עלות התור עולה על 0.25 דולר, לנסות שוב פעם אחת בלבד.",
   "mobile.channel.route.info": "מידע",
   "mobile.channel.route.memories": "זיכרונות",
   "mobile.channel.route.memory": "זיכרון",
@@ -27,7 +40,6 @@ export const messages = {
   "mobile.channel.task.resume": "המשך",
   "mobile.channel.task.reassign": "שיוך מחדש",
   "mobile.channel.task.cancel": "ביטול משימה",
-  "mobile.channel.loadFailed": "לא ניתן לטעון את הערוצים. יש לנסות שוב.",
   "mobile.channel.task.assignmentLoop": "{names} העבירו את המשימה ביניהם יותר מדי פעמים. היא נעצרה כדי למנוע לולאה.",
   "mobile.channel.task.assignmentLoopMembers":
     "החברים העבירו את המשימה ביניהם יותר מדי פעמים. היא נעצרה כדי למנוע לולאה.",
@@ -49,7 +61,6 @@ export const messages = {
   "mobile.channel.chat.deletedNotice": "ערוץ שנמחק. תצוגה מקדימה בלבד.",
   "mobile.channel.chat.waitBusy": "ממתין - {name} עובד ב-{channel}",
   "mobile.channel.chat.waitFull": "ממתין - {name} יתחיל כשמשימה פעילה תסתיים",
-  "mobile.channel.records.connect": "יש להתחבר לשרת כדי לערוך את הערוץ הזה.",
   "mobile.channel.chat.waitPlace": "ממתין - {name} יתחיל כשיתפנה מקום. עובדים עכשיו: {working}",
   "mobile.channel.chat.waitFolder": "ממתין - {holder} משתמש בתיקייה {folder} לפני {name}",
   "mobile.channel.chat.waitBrowser": "ממתין - {holder} משתמש בדפדפן לפני {name}",
@@ -120,7 +131,6 @@ export const messages = {
   "mobile.channel.deleteHistory.confirm": "מחיקת היסטוריה",
   "mobile.channel.deleteHistory.failed": "לא ניתן למחוק את ההיסטוריה",
   "mobile.channel.deleteHistory.failedBody": "המארח לא הצליח למחוק את ההיסטוריה.",
-  "mobile.channel.form.unavailable": "כדי לבצע שינויים יש להתחבר לשרת שולחני שתומך בערוצים.",
   "mobile.channel.form.invalidName": "יש להזין שם ערוץ תקין.",
   "mobile.channel.picture.title": "תמונת הערוץ",
   "mobile.channel.picture.photo": "תמונה",
@@ -150,4 +160,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "חנות",
   "mobile.channel.picture.icon.workflow": "תהליך עבודה",
   "mobile.channel.picture.icon.card": "כרטיס",
+  "mobile.channel.list.loadFailed": "לא ניתן לטעון את הערוצים.",
+  "mobile.channel.actions.loadFailed": "לא ניתן לטעון את פעולות המשימה.",
+  "mobile.channel.actions.refreshFailedTitle": "לא ניתן לרענן את ההיסטוריה",
+  "mobile.channel.actions.changeFailedTitle": "לא ניתן לשנות את המשימה",
 } as const satisfies PartialTranslation<typeof source>;
