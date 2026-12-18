@@ -2441,8 +2441,4 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.googleApps.app.gmail": "Gmail",
   "mobile.server.googleApps.app.calendar": "Google Calendar",
   "mobile.server.googleApps.app.drive": "Google Drive",
-  "mobile.server.hosted.planFacts": "{members} · {storage} · {sites} · {speed}",
-  "mobile.server.hosted.steps.title": "Add it on your computer",
-  "mobile.server.hosted.steps.open": "Open OpenBot on your computer.",
-  "mobile.server.hosted.steps.settings": "Go to Settings → Hosted servers.",
 });
