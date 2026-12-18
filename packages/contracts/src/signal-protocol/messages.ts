@@ -116,37 +116,9 @@ export type SignalClientMessage =
       telegramRoute?: string;
       queueKey?: string;
       webhookFormats?: string[];
-    }
-  | {
-      type: "telegram-call";
-      version: SignalProtocolVersion;
-      requestId: string;
-      botId: string;
-      method: TelegramCallMethod;
-      params: TelegramCallParams[TelegramCallMethod];
-    }
-  | {
-      type: "slack-delivery-result";
-      version: SignalProtocolVersion;
-      requestId: string;
-      status: SlackDeliveryStatus;
-      contentType?: "application/json" | "text/plain";
       watchRelay?: boolean;
       goAway?: boolean;
       resumeFrom?: string;
-    }
-  | { type: "queued-delivery-ack"; version: SignalProtocolVersion; id: string }
-  | {
-      type: "webhook-delivery-result";
-      version: SignalProtocolVersion;
-      requestId: string;
-      status: WebhookDeliveryStatus;
-    }
-  | {
-      type: "github-delivery-result";
-      version: SignalProtocolVersion;
-      requestId: string;
-      status: GitHubDeliveryStatus;
       ingressResume?: boolean;
       largeSlackBodies?: boolean;
       largeWebhookBodies?: boolean;
