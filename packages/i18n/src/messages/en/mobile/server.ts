@@ -2473,24 +2473,4 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.settings.remoteAgentsEmpty": "No linked servers.",
   "mobile.server.settings.remoteAgentsCode": "Link code",
   "mobile.server.settings.remoteAgentsPrepareCrossNetwork": "Prepare link across networks",
-  "mobile.server.settings.remoteAgentsPrepareCrossNetworkHint":
-    "Run this on the host computer with Tailscale before you create a code for another network.",
-  "mobile.server.settings.timezoneUnavailable": "Connect to this server as an owner or admin to change its timezone.",
-  "mobile.server.settings.signalHomeUnavailable":
-    "Connect to this server as an owner or admin to change its Signal server.",
-  "mobile.server.settings.signalHomePlaceSanJose": "San Jose",
-  "mobile.server.settings.keySection": "Server key",
-  "mobile.server.settings.keyDescription":
-    "Change the key if the key file of the server was copied or exposed. Members stay paired.",
-  "mobile.server.settings.keySigned": "The previous key and the new key both signed this change.",
-  "mobile.server.settings.agentsUnavailable":
-    "Connect to this server as an owner or admin to change its agent settings.",
-  "mobile.server.vault.retry": "Try again",
-  "mobile.server.mcp.unavailable": "Connect to this server as an owner or admin to manage its MCP servers.",
-  "mobile.server.mcp.access.unavailable":
-    "Only an owner or admin of an online server can choose who gets this MCP server.",
-  "mobile.server.sites.retry": "Try again",
-  "mobile.server.roles.unavailable": "Only an owner or admin of an online server can manage roles.",
-  "mobile.server.roles.roleHint":
-    "Members with this role get this access too. A member gets the highest access of Everyone and of their roles.",
 });
