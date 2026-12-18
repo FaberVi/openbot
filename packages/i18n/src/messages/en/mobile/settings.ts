@@ -918,29 +918,6 @@ export const messages = defineMessages("mobile.settings", {
     "Turn off Animations to reduce motion in the whole app. When Reduce Motion is on in your phone settings, the app also reduces motion. The animations below then stay off.",
   "mobile.settings.animations.all": "Animations",
   "mobile.settings.animations.composerResize": "Compact message field",
-  "mobile.settings.animations.composerResizeFooter":
-    "The message field becomes a small bar while the keyboard is closed. When this is off, the field stays full size.",
-  "mobile.settings.notifications.footer":
-    "Agents tell you when they finish, stop with an error, or need your input, an approval, or a step in the browser. Nothing comes while OpenBot is in use here or in the desktop app. While the Live Activity shows, it shows the event instead.",
-  "mobile.settings.notifications.footerAndroid":
-    "Agents tell you when they finish, stop with an error, or need your input, an approval, or a step in the browser. Nothing comes while OpenBot is in use here or in the desktop app.",
-  "mobile.settings.notifications.previewFooter":
-    "Shows the start of a reply, a question, or the action to approve. Apple and the OpenBot account service cannot read it.",
-  "mobile.settings.notifications.previewFooterAndroid":
-    "Shows the start of a reply, a question, or the action to approve. Google and the OpenBot account service cannot read it.",
-  "mobile.settings.notifications.threadRepliesFooter":
-    "Thread replies tell you when an agent finishes or stops with an error in a thread. Without them, a thread still tells you when it needs your input or an approval.",
-  "mobile.settings.notifications.soundFooter":
-    "Notifications and the Live Activity play this sound. The Live Activity also lights up the screen. The OpenBot sound is the sound that the desktop app plays when a task finishes. The four sounds after it are the sounds of the desktop sound themes.",
-  "mobile.settings.notifications.soundFooterAndroid":
-    "Notifications play this sound. The OpenBot sound is the sound that the desktop app plays when a task finishes. The four sounds after it are the sounds of the desktop sound themes.",
-  "mobile.settings.voice.engine.footer": "The checked voice reads the agent's replies in a voice conversation.",
-  "mobile.settings.voice.engine.elevenLabs": "ElevenLabs",
-  "mobile.settings.voice.supertonic.footer":
-    "Download the model once, preferably on Wi-Fi. It stays on this phone until you remove it.",
-  "mobile.settings.voice.supertonic.model": "Voice model",
-  "mobile.settings.voice.supertonic.ready": "Downloaded · {size}",
-  "mobile.settings.voice.supertonic.missing": "Not downloaded · {size}",
   "mobile.settings.agents.serversFooter":
     "Choose a server. Only the servers where you are an owner or admin show here.",
   "mobile.settings.agents.defaultsFooter": "Agents follow these defaults, unless you change them for an agent.",
