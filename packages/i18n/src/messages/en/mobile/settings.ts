@@ -905,4 +905,77 @@ export const messages = defineMessages("mobile.settings", {
     "Connect this phone to {car} to record with the car microphone. Do it while the car is parked.",
   "mobile.settings.voice.carPlay.deleteBody":
     "Voice conversations in {car} stay off until you record your voice in the car again.",
+  "mobile.settings.billing.empty": "No plans on this account.",
+  "mobile.settings.billing.plan": "Plan",
+  "mobile.settings.billing.renewsOn": "Renews on",
+  "mobile.settings.billing.endsOn": "Ends on",
+  "mobile.settings.billing.price": "Price",
+  "mobile.settings.billing.statusLabel": "Status",
+  "mobile.settings.billing.footer":
+    "To change a plan or the payment method, or to see invoices, open Settings → Billing in OpenBot on your computer.",
+  "mobile.settings.sessions.updateFailed": "Could not update account sessions. Refresh and try again.",
+  "mobile.settings.animations.footer":
+    "Turn off Animations to reduce motion in the whole app. When Reduce Motion is on in your phone settings, the app also reduces motion. The animations below then stay off.",
+  "mobile.settings.animations.all": "Animations",
+  "mobile.settings.animations.composerResize": "Compact message field",
+  "mobile.settings.animations.composerResizeFooter":
+    "The message field becomes a small bar while the keyboard is closed. When this is off, the field stays full size.",
+  "mobile.settings.notifications.footer":
+    "Agents tell you when they finish, stop with an error, or need your input, an approval, or a step in the browser. Nothing comes while OpenBot is in use here or in the desktop app. While the Live Activity shows, it shows the event instead.",
+  "mobile.settings.notifications.footerAndroid":
+    "Agents tell you when they finish, stop with an error, or need your input, an approval, or a step in the browser. Nothing comes while OpenBot is in use here or in the desktop app.",
+  "mobile.settings.notifications.previewFooter":
+    "Shows the start of a reply, a question, or the action to approve. Apple and the OpenBot account service cannot read it.",
+  "mobile.settings.notifications.previewFooterAndroid":
+    "Shows the start of a reply, a question, or the action to approve. Google and the OpenBot account service cannot read it.",
+  "mobile.settings.notifications.threadRepliesFooter":
+    "Thread replies tell you when an agent finishes or stops with an error in a thread. Without them, a thread still tells you when it needs your input or an approval.",
+  "mobile.settings.notifications.soundFooter":
+    "Notifications and the Live Activity play this sound. The Live Activity also lights up the screen. The OpenBot sound is the sound that the desktop app plays when a task finishes. The four sounds after it are the sounds of the desktop sound themes.",
+  "mobile.settings.notifications.soundFooterAndroid":
+    "Notifications play this sound. The OpenBot sound is the sound that the desktop app plays when a task finishes. The four sounds after it are the sounds of the desktop sound themes.",
+  "mobile.settings.voice.engine.footer": "The checked voice reads the agent's replies in a voice conversation.",
+  "mobile.settings.voice.engine.elevenLabs": "ElevenLabs",
+  "mobile.settings.voice.supertonic.footer":
+    "Download the model once, preferably on Wi-Fi. It stays on this phone until you remove it.",
+  "mobile.settings.voice.supertonic.model": "Voice model",
+  "mobile.settings.voice.supertonic.ready": "Downloaded · {size}",
+  "mobile.settings.voice.supertonic.missing": "Not downloaded · {size}",
+  "mobile.settings.voice.engine.supertonicReady": "On this phone · {voice}",
+  "mobile.settings.voice.engine.supertonicMissing": "Download needed · {size}",
+  "mobile.settings.voice.engine.elevenLabsNoKey": "Add an API key to use it",
+  "mobile.settings.voice.recognition.footer":
+    "The checked engine recognizes what you say in a voice conversation and when you dictate.",
+  "mobile.settings.voice.recognition.systemHint": "No download · one language at a time",
+  "mobile.settings.voice.recognition.parakeetReady": "On this phone · finds the language itself",
+  "mobile.settings.voice.recognition.parakeetFooter":
+    "Parakeet runs on this phone, as on the desktop. It finds the language you speak, in 25 European languages, and your speech stays on the phone. Until the model is downloaded, the phone recognizer listens.",
+  "mobile.settings.voice.recognition.parakeetUnifiedReady": "On this phone · English only",
+  "mobile.settings.voice.recognition.parakeetUnifiedFooter":
+    "Parakeet Unified runs on this phone, as on the desktop. It hears English only, with punctuation and fewer errors than Parakeet v3, and your speech stays on the phone. Until the model is downloaded, the phone recognizer listens.",
+  "mobile.settings.voice.recognition.qwenReady": "On this phone · also mixed Chinese and English",
+  "mobile.settings.voice.recognition.qwenFooter":
+    "Qwen3-ASR runs on this phone. It finds the language you speak, in 30 languages and 22 Chinese dialects, also when you mix Chinese and English in one sentence. Your speech stays on the phone. Until the model is downloaded, the phone recognizer listens.",
+  "mobile.settings.voice.recognition.elevenLabsHint": "More than 90 languages · sends your speech to ElevenLabs",
+  "mobile.settings.voice.recognition.model": "Speech model",
+  "mobile.settings.voice.tab.listening": "Listening",
+  "mobile.settings.voice.tab.speaking": "Speaking",
+  "mobile.settings.voice.tab.gptLive": "GPT live",
+  "mobile.settings.voice.pause.footer":
+    "In a voice conversation, OpenBot sends your words when it recognizes no new words for this long. Noise without words does not keep it listening. Choose a longer pause if you speak slowly or stop to think.",
+  "mobile.settings.voice.speed.footer": "The speed of replies that OpenBot reads aloud, also in a voice conversation.",
+  "mobile.settings.voice.server.row": "OpenAI-compatible server",
+  "mobile.settings.voice.server.notSetUp": "Not set up",
+  "mobile.settings.voice.server.dictationReady": "On your voice server · {model}",
+  "mobile.settings.voice.server.dictationOff": "Set up dictation on your voice server",
+  "mobile.settings.voice.server.speechReady": "On your voice server · {model} · {voice}",
+  "mobile.settings.voice.server.speechOff": "Set up spoken replies on your voice server",
+  "mobile.settings.voice.elevenLabs.model.title": "Model",
+  "mobile.settings.voice.elevenLabs.model.footer":
+    "Each model has its own price at ElevenLabs. The change applies to the next reply.",
+  "mobile.settings.voice.elevenLabs.model.flash": "Fastest",
+  "mobile.settings.voice.elevenLabs.model.multilingual": "More natural · slower",
+  "mobile.settings.voice.elevenLabs.model.v3": "Expressive · slow",
+  "mobile.settings.voice.elevenLabs.model.v4Turbo": "90+ languages · fast",
+  "mobile.settings.voice.elevenLabs.model.v4": "Best quality · 90+ languages · slow",
 });

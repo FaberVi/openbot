@@ -248,4 +248,10 @@ export const messages = defineMessages("error.agent", {
   "error.agent.retryUnavailable": "This turn cannot be retried now.",
   "error.agent.retryModelUnavailable": "This model is not available for this agent now.",
   "error.agent.memorySourceAccount": "Sign in to the memory app for this agent first.",
+  "error.agent.browserArgumentsInvalid":
+    "Incorrect browser arguments for {tool}: {detail} {hint}Correct the arguments and try again. openbot.tool_describe gives the schema.",
+  "error.agent.browserArgumentsInvalidUser":
+    "The agent used invalid browser arguments. It will correct the call and continue.",
+  "error.agent.browserArgumentsHintUrlWithoutTab":
+    "To open a new page, call open with url only. To load a URL in an existing tab, call list_tabs, then navigate with tabId and url. ",
 });
