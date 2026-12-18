@@ -105,10 +105,4 @@ export const messages = defineMessages("usage", {
   "usage.savings.planSelect": "{provider} plan",
   "usage.savings.hide": "Hide savings",
   "usage.chart.costLabel": "Daily estimated cost in USD by provider",
-  "usage.chart.tokensLabel": "Daily tokens without cache reads by provider",
-  "usage.partial":
-    "Partial data · {turns} turns have no reported usage; {unpriced} records have no cost estimate; {incomplete} records have incomplete token data.",
-  "usage.cursorPerTurnUnavailable":
-    "Cursor does not report per-turn tokens or cost through its CLI. Plan usage is on Plan limits.",
-  "usage.dailyTrend": "Daily trend",
 });

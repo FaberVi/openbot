@@ -558,11 +558,4 @@ export const messages = defineMessages("sitePage", {
   "sitePage.site.footer.available": "Available for macOS, Windows, Linux, iOS and Android",
   "sitePage.site.footer.made": "Made with {love} in Poland",
   "sitePage.site.footer.love": "love",
-  "sitePage.credits.video.unit": "One 5-second clip at 720p, without sound",
-  "sitePage.credits.image.unit": "One image at the smallest size",
-  "sitePage.credits.avatar.unit": "5 seconds of video at 720p",
-  "sitePage.credits.edit.unit": "One image or 5 seconds of video",
-  "sitePage.credits.audio.unit": "5 seconds of audio",
-  "sitePage.credits.perClip": "per 5 s",
-  "sitePage.landing.network.title": "Your agents work together.",
 });
