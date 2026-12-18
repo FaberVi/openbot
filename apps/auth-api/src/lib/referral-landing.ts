@@ -34,6 +34,7 @@ const readReferralInviter = createServerFn({ method: "GET" })
     try {
       const inviter = await runApiEffect(requestReferrals().inviter(data));
       return { found: inviter !== null, inviterName: inviter?.firstName ?? null };
+      return await (await import("../server/site-data")).siteData.referral(data);
     } catch {
       console.warn("referral landing: the inviter did not load");
       return { found: false, inviterName: null };

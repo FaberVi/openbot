@@ -769,4 +769,5 @@ export const messages = {
   "mobile.chat.locationRequest.denied":
     "Чтобы поделиться местоположением, разрешите OpenBot доступ к нему в Настройках.",
   "mobile.chat.locationRequest.openSettings": "Открыть Настройки",
+  "mobile.chat.liveVoice.sendNow": "Отправить сейчас",
 } as const satisfies PartialTranslation<typeof source>;

@@ -1,9 +1,5 @@
 import { randomUUID } from "node:crypto";
-import {
-  accountUsageCoversModel,
-  agentProviderReportsPerTurnUsage,
-  isKeyOnlyProvider,
-} from "@openbot/contracts/agent-providers";
+import { accountUsageCoversModel, isKeyOnlyProvider } from "@openbot/contracts/agent-providers";
 import { type AgentSummary, isAgentModel, type UsageTokens, WORKFLOWS_USAGE_ID } from "@openbot/contracts/ipc";
 import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { createOpenBotLogger } from "@openbot/logging";
@@ -28,6 +24,7 @@ export function collectProviderUsage(
   if (method === "turn/started") {
     const turnId = getString(getRecord(params, "turn"), "id");
     if (turnId) usage.startTurn(agent.id, session.id, turnId, session.provider, agent.model);
+    if (session.provider === "antigravity") usage.antigravitySubagentUsageSince();
     return;
   }
   if (method === "model/rerouted") {
@@ -80,7 +77,9 @@ export function collectProviderUsage(
         model,
         counterId: `${session.id}:${counterId}:${model}`,
         previousTokens: turnModels && earlier(tokens, claudeTurnTokens(turnModel ?? null)),
-        smallestRequestInputTokens: turnModel ? count(turnModel.smallestRequestInputTokens) : null,
+        requestTokens: Array.isArray(turnModel?.requests)
+          ? turnModel.requests.filter(isDynamicRecord).map(claudeRequestTokens)
+          : null,
         baseline: false,
         tokens,
         reportedCost: value.costBasis === "unknown" || value.costBasis === "managed" ? null : cost(value.costUSD),
@@ -92,7 +91,6 @@ export function collectProviderUsage(
   if (!value) return;
   const model = usage.turnModel(agent.id, session.id, turnId) ?? agent.model;
   if (session.provider === "antigravity") {
-    const output = count(value.outputTokens);
     usage.record({
       agentId: agent.id,
       sessionId: session.id,
@@ -105,9 +103,10 @@ export function collectProviderUsage(
         uncachedInput: count(value.inputTokens),
         cachedInput: count(value.cachedReadTokens ?? 0),
         cacheCreation: count(value.cachedWriteTokens ?? 0),
-        output: output === null ? null : output + (count(value.thoughtTokens) ?? 0),
+        output: count(value.outputTokens),
       },
     });
+    recordAntigravitySubagents(usage, agent.id, session.id, turnId, params);
     return;
   }
   if (session.provider === "opencode") {
@@ -131,24 +130,6 @@ export function collectProviderUsage(
     });
     return;
   }
-  const sessionCost = session.provider === "pi" || isKeyOnlyProvider(session.provider);
-  if (session.provider === "cursor") {
-    const tokens = acpTokens(value);
-    const reportedCost = isDynamicRecord(params) ? cost(params.cost) : null;
-    if (!usageTokensPresent(tokens) && reportedCost === null) return;
-    usage.record({
-      agentId: agent.id,
-      sessionId: session.id,
-      turnId,
-      provider: session.provider,
-      model,
-      counterId: `${session.id}:cursor:${turnId}`,
-      baseline: session.createdAt < usage.collectionStartedAt(),
-      tokens,
-      reportedCost,
-    });
-    return;
-  }
   if (session.provider === "grok") {
     const ticks = cost(value.costUsdTicks);
     usage.record({
@@ -164,14 +145,14 @@ export function collectProviderUsage(
     });
     return;
   }
-  if (session.provider === "acp") {
+  if (session.provider === "acp" || session.provider === "mistral") {
     usage.record({
       agentId: agent.id,
       sessionId: session.id,
       turnId,
       provider: session.provider,
       model,
-      counterId: `${session.id}:acp:${getString(params, "promptId") ?? turnId}`,
+      counterId: `${session.id}:${session.provider}:${getString(params, "promptId") ?? turnId}`,
       costCounterId: `${session.id}:grok`,
       baseline: false,
       tokens: acpTokens(value),
@@ -180,11 +161,8 @@ export function collectProviderUsage(
     });
     return;
   }
+  const sessionCost = session.provider === "pi" || isKeyOnlyProvider(session.provider);
   const reportedCost = sessionCost && isDynamicRecord(params) ? cost(params.cost) : null;
-  const tokens = acpTokens(value);
-  if (!agentProviderReportsPerTurnUsage(session.provider) && !usageTokensPresent(tokens) && reportedCost === null) {
-    return;
-  }
   usage.record({
     agentId: agent.id,
     sessionId: session.id,
@@ -193,10 +171,44 @@ export function collectProviderUsage(
     model,
     counterId: `${session.id}:grok`,
     baseline: session.createdAt < usage.collectionStartedAt(),
-    tokens,
+    tokens: acpTokens(value),
     reportedCost,
     zeroCostUnpriced: sessionCost,
   });
+}
+
+function recordAntigravitySubagents(
+  usage: AgentUsage,
+  agentId: string,
+  sessionId: string,
+  turnId: string,
+  params: unknown,
+): void {
+  const entries = isDynamicRecord(params) && Array.isArray(params.subagentUsage) ? params.subagentUsage : [];
+  if (entries.length === 0) return;
+  const since = Date.parse(usage.antigravitySubagentUsageSince());
+  for (const entry of entries) {
+    const conversationId = getString(entry, "conversationId");
+    const model = getString(entry, "model");
+    const tokens = getRecord(entry, "tokens");
+    if (!conversationId || !isAgentModel(model) || !tokens) continue;
+    usage.record({
+      agentId,
+      sessionId,
+      turnId,
+      provider: "antigravity",
+      model,
+      counterId: `antigravity:subagent:${conversationId}:${model}`,
+      baseline: !(isDynamicRecord(entry) && typeof entry.modifiedAt === "number" && entry.modifiedAt >= since),
+      skipEmpty: true,
+      tokens: {
+        uncachedInput: count(tokens.uncachedInput),
+        cachedInput: count(tokens.cachedInput),
+        cacheCreation: count(tokens.cacheCreation),
+        output: count(tokens.output),
+      },
+    });
+  }
 }
 
 export function workflowUsageObserver(
@@ -215,7 +227,7 @@ export function workflowUsageObserver(
 }
 
 export function sideSessionUsageObserver(
-  kind: "memory-review" | "finish-check" | "web-search" | "voice-summary",
+  kind: "memory-review" | "follow-up" | "finish-check" | "web-search" | "voice-summary" | "thread-title" | "meet-reply",
   usage: AgentUsage,
   agentId: string,
   provider: ProviderSession["provider"],
@@ -229,15 +241,6 @@ export function sideSessionUsageObserver(
       logger.warn("Could not save the usage of a side session.", { kind, provider, error });
     }
   };
-}
-
-function usageTokensPresent(tokens: UsageTokens): boolean {
-  return (
-    tokens.uncachedInput !== null ||
-    tokens.cachedInput !== null ||
-    tokens.cacheCreation !== null ||
-    tokens.output !== null
-  );
 }
 
 function acpTokens(value: DynamicRecord): UsageTokens {
@@ -269,6 +272,14 @@ function claudeTurnTokens(value: DynamicRecord | null): UsageTokens {
   };
 }
 
+function claudeRequestTokens(value: DynamicRecord): UsageTokens {
+  return {
+    uncachedInput: count(value.inputTokens),
+    cachedInput: count(value.cacheReadInputTokens),
+    cacheCreation: count(value.cacheCreationInputTokens),
+    output: count(value.outputTokens),
+  };
+}
 function earlier(total: UsageTokens, recent: UsageTokens): UsageTokens {
   const result = { ...total };
   for (const key of ["uncachedInput", "cachedInput", "cacheCreation", "output"] as const) {

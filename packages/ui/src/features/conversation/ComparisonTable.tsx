@@ -1,12 +1,20 @@
 import type { JSX } from "@solidjs/web";
-import { For } from "solid-js";
+import type { Tokens } from "marked";
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { firstTextDirection } from "../../content-direction";
 import { useText } from "../../text";
-import type { ComparisonTableBlock } from "./DataTable";
+import { TableRows } from "./DataTable";
 
-export function ComparisonTable(props: { table: ComparisonTableBlock; renderCell?: (text: string) => JSX.Element }) {
+export function ComparisonTable(props: { table: Tokens.Table; renderCell: (cell: Tokens.TableCell) => JSX.Element }) {
   const { t } = useText();
+  const renderCell = (cell: Tokens.TableCell, column: number) =>
+    cell.header || column === 0 ? (
+      props.renderCell(cell)
+    ) : (
+      <span class={cell.text === "✓" ? "message-comparison-table-yes" : "message-comparison-table-no"}>
+        {cell.text}
+      </span>
+    );
   return (
     <ScrollEdges
       axis="x"
@@ -16,8 +24,8 @@ export function ComparisonTable(props: { table: ComparisonTableBlock; renderCell
     >
       <table
         class="message-data-table message-comparison-table"
-        style={`--message-data-table-columns: ${props.table.headers.length}`}
-        dir={firstTextDirection([...props.table.headers, ...props.table.rows.flat()])}
+        style={`--message-data-table-columns: ${props.table.header.length}`}
+        dir={firstTextDirection([...props.table.header, ...props.table.rows.flat()].map((cell) => cell.text))}
       >
         <thead>
           <tr>
@@ -47,6 +55,7 @@ export function ComparisonTable(props: { table: ComparisonTableBlock; renderCell
             )}
           </For>
         </tbody>
+        <TableRows table={props.table} renderCell={renderCell} />
       </table>
     </ScrollEdges>
   );

@@ -56,6 +56,7 @@ export const messages = {
   "provider.action.apiKey": "API-Schlüssel",
   "provider.action.signInWithCode": "Mit Code anmelden",
   "provider.action.signInMainlandChina": "Mit {site} anmelden (China)",
+  "provider.action.signInWithCodeAt": "Mit Code anmelden ({site})",
   "provider.action.pasteAddress": "Adresse einfügen",
   "provider.aria.download": "{name} herunterladen",
   "provider.aria.cancel": "{name} abbrechen",

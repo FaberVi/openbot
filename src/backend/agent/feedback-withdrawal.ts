@@ -121,6 +121,7 @@ export class FeedbackWithdrawal {
       activeTurnId: loaded
         ? snapshot.activeTurnId
         : this.#store.database.readConversationPage(agentId, threadId, { type: "latest" }, 1).activeTurnId,
+      activeTurnId: loaded ? snapshot.activeTurnId : this.#store.database.readActiveTurnId(agentId, threadId),
       changedMessages: changed,
       eventType: FEEDBACK_WITHDRAWN_EVENT,
       detail: {},

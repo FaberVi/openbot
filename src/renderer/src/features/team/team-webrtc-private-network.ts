@@ -5,11 +5,12 @@ export function isPrivateNetworkCandidate(candidate: string): boolean {
   if (fields[6] !== "typ" || type !== "host" || !address) return false;
   return isPrivateNetworkAddress(address);
 }
+import { isPrivateHostCandidate } from "@openbot/team-client/ice-diagnostics";
 
 export function privateNetworkSdp(sdp: string): string {
   return sdp
     .split(/\r\n/u)
-    .filter((line) => !line.startsWith("a=candidate:") || isPrivateNetworkCandidate(line))
+    .filter((line) => !line.startsWith("a=candidate:") || isPrivateHostCandidate(line))
     .join("\r\n");
 }
 

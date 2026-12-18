@@ -30,7 +30,9 @@ import { supportLog, supportLogValue } from "@/features/support/model/support-lo
 import type { MobileServer } from "@/features/workspace/model/workspace-types";
 import { isAndroid } from "@/shared/lib/platform";
 import { usePushEnvironment } from "@/shared/lib/push-environment";
-import { currentLocale } from "@/shared/lib/text";
+import { drainPushNotificationInbox } from "./push-notification-inbox";
+import type { PushNotificationPreview } from "./push-notification-inbox-model";
+import { currentLocale, useText } from "@/shared/lib/text";
 import { pushNotificationsNative as native } from "./push-notifications-native";
 
 interface PushNotificationsInput {
@@ -40,6 +42,8 @@ interface PushNotificationsInput {
   post(serverId: string, path: string, body: TeamProtocolV2Json): Promise<unknown>;
   supportsPush(serverId: string): boolean;
   supportsThreads(serverId: string): boolean;
+  supportsRules(serverId: string): boolean;
+  onPushPreviews?(previews: readonly PushNotificationPreview[]): void;
 }
 
 const RETRY_MS = 30_000;
@@ -57,6 +61,32 @@ function logServerPush(serverId: string, level: "info" | "warn", text: string): 
   serverLines.set(serverId, text);
   supportLog.add(level, "connection", `${serverId} notifications ${text}`);
 }
+const UNOPENED_REASONS: Readonly<Record<string, string>> = {
+  "no-payload": "the push had no sealed content",
+  "keys-missing": "the keys file was missing",
+  "keys-locked": "the keys file was locked, as before the first unlock after a restart",
+  "keys-broken": "the keys file was damaged",
+  "payload-broken": "the sealed content was damaged",
+  "no-key": "no server key opened it, so the host has an old key",
+  "content-broken": "the opened content was not valid",
+  timeout: "iOS stopped the notification extension",
+};
+
+function logUnopened(): void {
+  if (!native) return;
+  try {
+    for (const { time, reason, servers } of native.takeUnopened()) {
+      supportLog.add(
+        "warn",
+        "app",
+        `Notifications: a notification was not opened at ${new Date(time).toISOString()}: ${UNOPENED_REASONS[reason] ?? reason} (${reason}, ${servers} server keys)`,
+      );
+    }
+  } catch (error) {
+    logPush("warn", `unopened notifications not read: ${supportLogValue(error)}`);
+  }
+}
+
 const ROUTES = isAndroid ? ANDROID_PUSH_NOTIFICATIONS_ROUTES : PUSH_NOTIFICATIONS_ROUTES;
 
 export function usePushNotifications({
@@ -66,17 +96,22 @@ export function usePushNotifications({
   post,
   supportsPush,
   supportsThreads,
+  supportsRules,
+  onPushPreviews,
 }: PushNotificationsInput): void {
   const preference = usePushNotificationPreference();
   const synced = useSyncedNotificationLevels((state) => state.servers);
   const liveActivities = useLiveActivitiesPreference();
   const activityHost = useLiveActivityHost();
   const environment = usePushEnvironment();
+  const unreadable = useText().t("mobile.app.notification.unreadable");
   const [token, setToken] = useState<string | null>(null);
   const [secret, setSecret] = useState<Uint8Array | null>(null);
   const registered = useRef(new Map<string, { key: string; removed: boolean; threads: boolean | null }>());
   const postRef = useRef(post);
   postRef.current = post;
+  const onPushPreviewsRef = useRef(onPushPreviews);
+  onPushPreviewsRef.current = onPushPreviews;
   const queues = useRef(new Map<string, Promise<void>>());
   const enqueue = useCallback((serverId: string, run: () => Promise<void>) => {
     queues.current.set(
@@ -104,7 +139,16 @@ export function usePushNotifications({
 
   useEffect(() => {
     if (native && foreground) void loadPushNotificationPreference().catch(() => undefined);
+    if (foreground) logUnopened();
   }, [foreground]);
+
+  useEffect(() => {
+    if (!native || isAndroid || !foreground || !secret) return;
+    try {
+      const previews = drainPushNotificationInbox(secret);
+      if (previews.length) onPushPreviewsRef.current?.(previews);
+    } catch {}
+  }, [foreground, secret]);
 
   useEffect(() => {
     const push = native;
@@ -152,9 +196,10 @@ export function usePushNotifications({
             tag: encodeLiveActivityBytes(keys.tag),
           };
         }),
+        unreadable,
       );
     } catch {}
-  }, [secret, servers, serversReady]);
+  }, [secret, servers, serversReady, unreadable]);
 
   useEffect(() => {
     if (!native || !preference.ready || !liveActivities.ready || !secret || !environment) return;
@@ -171,14 +216,17 @@ export function usePushNotifications({
       if (!supportsPush(server.id)) continue;
       const setting = effectiveServerNotificationSetting(preference, synced[server.id], server.id);
       const muted = mutedUntil(setting, now);
+      const hostAppliesRules = supportsRules(server.id) && synced[server.id]?.server != null;
+      const level = setting.level === "nothing" ? (hostAppliesRules ? "needs-me" : null) : setting.level;
       let registration: PushNotificationRegistration | AndroidPushNotificationRegistration | null = null;
-      if ((deliverable || activitySound) && setting.level !== "nothing" && muted !== Number.POSITIVE_INFINITY) {
+      if ((deliverable || activitySound) && level !== null && muted !== Number.POSITIVE_INFINITY) {
         const common = {
           serverId: server.id,
           secret: encodeLiveActivityBytes(liveActivityHostKeys(secret, server.id).secret),
           locale: currentLocale(),
           away: !foreground,
           level: setting.level,
+          level,
           mutedUntil: muted === null ? null : Math.ceil(muted / 1_000),
           preview: preference.preview,
           sound: registeredSound(preference),
@@ -246,6 +294,7 @@ export function usePushNotifications({
     activityHost,
     supportsPush,
     supportsThreads,
+    supportsRules,
     enqueue,
     attempt,
   ]);

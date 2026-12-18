@@ -671,4 +671,5 @@ export const messages = {
   "mobile.chat.locationRequest.deniedTitle": "Konum erişimi kapalı",
   "mobile.chat.locationRequest.denied": "Konumunu paylaşmak için Ayarlar’da OpenBot’un konumu kullanmasına izin ver.",
   "mobile.chat.locationRequest.openSettings": "Ayarlar’ı aç",
+  "mobile.chat.liveVoice.sendNow": "Şimdi gönder",
 } as const satisfies PartialTranslation<typeof source>;

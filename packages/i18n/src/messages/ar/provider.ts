@@ -68,6 +68,7 @@ export const messages = {
   "provider.action.apiKey": "مفتاح API",
   "provider.action.signInWithCode": "تسجيل الدخول برمز",
   "provider.action.signInMainlandChina": "تسجيل الدخول باستخدام {site} (الصين)",
+  "provider.action.signInWithCodeAt": "تسجيل الدخول برمز ({site})",
   "provider.action.pasteAddress": "لصق العنوان",
   "provider.aria.download": "تنزيل {name}",
   "provider.aria.cancel": "إلغاء {name}",

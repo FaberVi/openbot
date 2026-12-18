@@ -29,6 +29,10 @@ export const messages = {
   "mobile.channel.task.reassign": "Przydziel ponownie",
   "mobile.channel.task.cancel": "Anuluj zadanie",
   "mobile.channel.loadFailed": "Nie udało się wczytać kanałów. Spróbuj ponownie.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} przekazywali sobie to zadanie zbyt wiele razy. Zatrzymano je, aby uniknąć pętli.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "Członkowie przekazywali sobie to zadanie zbyt wiele razy. Zatrzymano je, aby uniknąć pętli.",
   "mobile.channel.actions.historyStale": "Zadanie zmieniono, ale nie udało się odświeżyć historii czatu.",
   "mobile.channel.actions.refreshFailed": "Nie udało się odświeżyć historii zadania. Spróbuj ponownie.",
   "mobile.channel.actions.changeFailed": "Nie udało się zmienić tego zadania. Spróbuj ponownie.",
@@ -48,6 +52,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "Oczekiwanie – {name} pracuje w kanale {channel}",
   "mobile.channel.chat.waitFull": "Oczekiwanie – {name} zacznie, gdy skończy się trwające zadanie",
   "mobile.channel.records.connect": "Połącz się z serwerem, aby edytować ten kanał.",
+  "mobile.channel.chat.waitPlace": "Oczekiwanie – {name} zacznie, gdy zwolni się miejsce. Teraz pracują: {working}",
+  "mobile.channel.chat.waitFolder": "Oczekiwanie – najpierw {holder} używa folderu {folder}, potem {name}",
+  "mobile.channel.chat.waitBrowser": "Oczekiwanie – najpierw {holder} używa przeglądarki, potem {name}",
+  "mobile.channel.chat.waitLimit": "Oczekiwanie – {name} osiągnął limit użycia",
+  "mobile.channel.chat.waitLimitReset": "Oczekiwanie – {name} osiągnął limit użycia do {reset}",
+  "mobile.channel.chat.waitWork": "Oczekiwanie – {name} zacznie, gdy skończy bieżącą pracę",
   "mobile.channel.records.loadFailed": "Nie udało się wczytać ustawień kanału.",
   "mobile.channel.records.gone": "Ten element nie jest już dostępny.",
   "mobile.channel.records.enabled": "Włączona",

@@ -7,6 +7,6 @@
 }
 
 /* An icon class that lucide-solid adds from the import path in components/ui/icons.ts. */
-.panel .lucide-clean-glyph > * {
+.panel .openbot-icon-clean-glyph > * {
   fill: none;
 }

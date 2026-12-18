@@ -1,5 +1,3 @@
-import emojiRegex from "emoji-regex";
-
 import { INPUT_LIMITS } from "./input-limits";
 import { type AgentInstructionsChange, isAgentInstructionsChange } from "./ipc-agent-instructions";
 import { type AttachmentSummary, isAttachmentSummary } from "./ipc-attachments";
@@ -12,7 +10,9 @@ import {
   isConversationSubagents,
 } from "./ipc-conversation-subagents";
 import { type ConversationTurnTrace, isConversationTurnTrace } from "./ipc-conversation-trace";
+import { type ConversationNearPayment, isConversationNearPayment } from "./ipc-near-wallet";
 import { QUEUE_DELIVERY_STATUSES, type QueueDelivery } from "./ipc-queue";
+import { RGI_EMOJI_PATTERN } from "./reaction-pattern";
 import { isBoolean, isDynamicRecord, isNumber, isOneOf, isString } from "./runtime-values";
 import { type ConversationSkillSuggestion, isConversationSkillSuggestion } from "./skill-suggestion-events";
 import { type ConversationUiBlock, isConversationUiBlock } from "./ui-blocks";
@@ -180,8 +180,6 @@ export interface ConversationReaction {
   actor: ConversationReactionActor;
 }
 
-const RGI_EMOJI_PATTERN = emojiRegex();
-
 export function isMessageReaction(value: unknown): value is MessageReaction {
   if (!isString(value)) return false;
   const matches = value.match(RGI_EMOJI_PATTERN);
@@ -265,6 +263,7 @@ export function conversationMessageSender(id: string, name: string): Conversatio
 export interface ConversationMessage {
   id: string;
   turnId?: string | undefined;
+  turnStartedAt?: string | undefined;
   author: ConversationMessageAuthor;
   text: string;
   createdAt: string;
@@ -278,7 +277,6 @@ export interface ConversationMessage {
   voiceRecording?: AttachmentSummary | undefined;
   imageGeneration?: ImageGenerationInfo | undefined;
   videoGeneration?: VideoGenerationInfo | undefined;
-  remoteSender?: { agentId: string; agentName: string; serverName: string } | undefined;
   delivery?: Pick<QueueDelivery, "id" | "status" | "position"> | undefined;
   steered?: true | undefined;
   exchange?: AgentExchangeSummary | undefined;
@@ -299,6 +297,7 @@ export interface ConversationMessage {
   instructionsChange?: AgentInstructionsChange | undefined;
   skillSuggestion?: ConversationSkillSuggestion | undefined;
   uiBlock?: ConversationUiBlock | undefined;
+  nearPayment?: ConversationNearPayment | undefined;
   trace?: ConversationTurnTrace | undefined;
 }
 
@@ -313,6 +312,7 @@ export function isConversationMessage(value: unknown): value is ConversationMess
     (author === "user" || author === "assistant" || author === "agent" || author === "system") &&
     (status === "streaming" || status === "completed" || status === "failed" || status === "interrupted") &&
     (value.turnId === undefined || isIdentifier(value.turnId)) &&
+    (value.turnStartedAt === undefined || isBoundedString(value.turnStartedAt, 160)) &&
     (value.itemType === undefined || isBoundedString(value.itemType, INPUT_LIMITS.identifier)) &&
     (value.source === undefined ||
       value.source === "user" ||
@@ -344,11 +344,6 @@ export function isConversationMessage(value: unknown): value is ConversationMess
         isBoundedString(value.routine.scheduledFor, 160))) &&
     (value.imageGeneration === undefined || isImageGenerationInfo(value.imageGeneration)) &&
     (value.videoGeneration === undefined || isVideoGenerationInfo(value.videoGeneration)) &&
-    (value.remoteSender === undefined ||
-      (isDynamicRecord(value.remoteSender) &&
-        isString(value.remoteSender.agentId) &&
-        isString(value.remoteSender.agentName) &&
-        isString(value.remoteSender.serverName))) &&
     (value.questionPrompt === undefined || isConversationQuestionPrompt(value.questionPrompt)) &&
     (value.plan === undefined || isConversationPlan(value.plan)) &&
     (value.subagents === undefined || isConversationSubagents(value.subagents)) &&
@@ -356,6 +351,7 @@ export function isConversationMessage(value: unknown): value is ConversationMess
     (value.instructionsChange === undefined || isAgentInstructionsChange(value.instructionsChange)) &&
     (value.skillSuggestion === undefined || isConversationSkillSuggestion(value.skillSuggestion)) &&
     (value.uiBlock === undefined || isConversationUiBlock(value.uiBlock)) &&
+    (value.nearPayment === undefined || isConversationNearPayment(value.nearPayment)) &&
     (value.trace === undefined || isConversationTurnTrace(value.trace))
   );
 }
@@ -370,6 +366,7 @@ function isConversationDelivery(value: unknown): boolean {
 }
 
 export const ROUTINE_QUIET_ANSWER_ITEM_TYPE = "routine_quiet_answer";
+export const ROUTINE_REPORTED_ANSWER_ITEM_TYPE = "routine_reported_answer";
 
 export function routineQuietStepsItemId(turnId: string): string {
   return `${turnId}:quiet-steps`;

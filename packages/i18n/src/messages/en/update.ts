@@ -19,6 +19,7 @@ export const messages = defineMessages("update", {
   "update.provider.downloading": "Downloading {name}",
   "update.provider.downloaded": "{name} is downloaded",
   "update.provider.downloadFailed": "{name} download failed",
+  "update.provider.setupFailed": "{name} setup failed",
   "update.provider.downloadFailedRetry": "The download failed. Try again.",
   "update.provider.waiting": "Waiting to update {name}",
   "update.provider.failed": "{name} update failed",

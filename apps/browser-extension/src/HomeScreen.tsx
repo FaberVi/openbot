@@ -1,13 +1,12 @@
 import type { ChannelSummary, ClientAgentSummary } from "@openbot/contracts/ipc";
 import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { AppWindow, Bot, Check, ChevronDown, ChevronRight, FolderPlus, Hash, LogOut, Plus, Search } from "@openbot/ui";
+import { Bot, Check, ChevronDown, ChevronRight, FolderPlus, Hash, LogOut, Plus, Search, Settings } from "@openbot/ui";
 import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
 import { ChannelAvatar } from "@openbot/ui/features/channels/ChannelAvatar";
 import { ServerPlushLogo } from "@openbot/ui/server-plush-logo";
 import { useText } from "@openbot/ui/text";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { avatarAgent, byRecent, composerAgents, rowTime } from "./agent-look";
-import { SharingLine } from "./BrowserSharing";
 import { createMenuPresence } from "./menu-presence";
 import type { Workspace } from "./workspace";
 import { XOutboxCard } from "./XOutboxCard";
@@ -25,6 +24,8 @@ interface HomeScreenProps {
   onSelectHost: (hostId: string) => void;
   onSignOut: () => void;
   sharing: { tabs: number; supported: boolean } | null;
+  onOpenSettings: () => void;
+  sharing: boolean;
   canShare: boolean;
   onShareTabs: () => void;
   onManageSharing: () => void;
@@ -169,18 +170,18 @@ export function HomeScreen(props: HomeScreenProps) {
             </For>
             <hr class="ext-menu-separator" />
             <Show when={props.canShare && !props.sharing}>
-              <button
-                type="button"
-                role="menuitem"
-                class="ext-menu-item"
-                onClick={() => {
-                  setMenuOpen(false);
-                  props.onShareTabs();
-                }}
-              >
-                <span>{t("extension.browser.share")}</span>
-                <AppWindow size={16} aria-hidden="true" />
-              </button>
+            <button
+              type="button"
+              role="menuitem"
+              class="ext-menu-item"
+              onClick={() => {
+                setMenuOpen(false);
+                props.onOpenSettings();
+              }}
+            >
+              <span>{t("extension.home.settings")}</span>
+              <Settings size={16} aria-hidden="true" />
+            </button>
             </Show>
             <button
               type="button"
@@ -231,7 +232,7 @@ export function HomeScreen(props: HomeScreenProps) {
         <Show when={props.offline}>
           <p class="ph-offline">{t("extension.connection.offline", { server: props.serverName })}</p>
         </Show>
-        <Show when={props.sharing}>
+        <Show when={props.sharing && !props.canShare}>
           {(sharing) => (
             <SharingLine
               tabs={sharing().tabs}
@@ -240,6 +241,7 @@ export function HomeScreen(props: HomeScreenProps) {
               onManage={props.onManageSharing}
             />
           )}
+          <p class="ph-offline">{t("extension.browser.unsupported", { server: props.serverName })}</p>
         </Show>
         <XOutboxCard />
         <Show
@@ -278,7 +280,7 @@ export function HomeScreen(props: HomeScreenProps) {
                           <button type="button" class="ph-pin" onClick={() => props.onOpenAgent(agent().id)}>
                             <span class="ph-avatar">
                               <AgentAvatar
-                                agent={avatarAgent(agent(), state().colors[agent().id])}
+                                agent={avatarAgent(agent(), state())}
                                 motion="idle"
                                 transition="cut"
                                 style={{ width: "58px", height: "58px" }}
@@ -296,7 +298,7 @@ export function HomeScreen(props: HomeScreenProps) {
                         <span class="ph-avatar ph-pin-channel">
                           <ChannelAvatar
                             members={channel().members}
-                            agents={composerAgents(state().agents, state().colors)}
+                            agents={composerAgents(state().agents, state())}
                             icon={channel().icon ?? null}
                             layout="cluster"
                           />
@@ -387,7 +389,7 @@ function ChannelRow(props: { channel: ChannelSummary; workspace: Workspace; onOp
       <span class="ph-avatar">
         <ChannelAvatar
           members={props.channel.members}
-          agents={composerAgents(state().agents, state().colors)}
+          agents={composerAgents(state().agents, state())}
           icon={props.channel.icon ?? null}
           layout="cluster"
         />
@@ -410,7 +412,7 @@ function AgentRow(props: { agent: ClientAgentSummary; workspace: Workspace; onOp
   return (
     <button type="button" class="ph-row" onClick={() => props.onOpen(props.agent.id)}>
       <span class="ph-avatar">
-        <AgentAvatar agent={avatarAgent(props.agent, state().colors[props.agent.id])} motion="idle" transition="cut" />
+        <AgentAvatar agent={avatarAgent(props.agent, state())} motion="idle" transition="cut" />
         <UnreadBadge count={state().unread[props.agent.id] ?? 0} />
       </span>
       <span class="ph-row-text">

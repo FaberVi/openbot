@@ -188,6 +188,14 @@ async function main(): Promise<void> {
       );
       const ref = intended && /ref=(\d+):(\S+)/u.exec(intended);
       assert(ref?.[1], `No candidate names the intended lesson: ${message}`);
+      const partial = refusal(
+        await call("click", { tabId, target: { kind: "ref", ref: ref[1], revision: Number(ref[1]) } }),
+      );
+      assert.match(partial, /full ref/u);
+      assert.doesNotMatch(partial, /fresh snapshot/u);
+      assert.equal(await clicks(contents), 0);
+      assert.deepEqual(calendar.registrations, []);
+      recordCases("partial-ref-sends-no-input-and-explains-how-to-retry");
       const clicked = await call("click", {
         tabId,
         target: { kind: "ref", ref: `${ref[1]}:${ref[2]}`, revision: Number(ref[1]) },
@@ -246,6 +254,63 @@ async function main(): Promise<void> {
       await waitUntil(async () => calendar.registrations.length > 4);
       assert.deepEqual(calendar.registrations.slice(4), ["L-1045"]);
       recordCases("script-role-nth-picks-one-match");
+    }
+
+    {
+      await contents.executeJavaScript(
+        `(() => {
+          const panel = document.createElement('div');
+          panel.style.cssText = 'position:fixed;top:8px;left:8px;z-index:2147483647;background:#fff;padding:8px;font:16px sans-serif';
+          const trigger = document.createElement('button');
+          trigger.textContent = '全部类型';
+          window.fixtureTriggerClicks = 0;
+          window.fixtureChosen = [];
+          trigger.addEventListener('click', () => { window.fixtureTriggerClicks++; });
+          const list = document.createElement('div');
+          for (const [index, label] of ['全部类型', '错误', '重复', '重复'].entries()) {
+            const option = document.createElement('div');
+            option.className = 'cl-custom-select-option';
+            option.style.cursor = 'pointer';
+            const span = document.createElement('span');
+            span.textContent = label;
+            option.append(span);
+            option.addEventListener('click', () => window.fixtureChosen.push(label + ':' + index));
+            list.append(option);
+          }
+          const cell = document.createElement('div');
+          cell.textContent = '错误';
+          panel.append(trigger, list, cell);
+          document.body.append(panel);
+          return true;
+        })()`,
+        true,
+      );
+      const chosen = (): Promise<string[]> => contents.executeJavaScript("window.fixtureChosen", true);
+
+      const option = await call("click", { tabId, target: { kind: "text", text: "错误" } });
+      assert.equal(option.success, true, text(option));
+      await waitUntil(async () => (await chosen()).length > 0);
+      assert.deepEqual(await chosen(), ["错误:1"]);
+      recordCases("text-click-reaches-role-less-option");
+
+      const control = await call("click", { tabId, target: { kind: "text", text: "全部类型" } });
+      assert.equal(control.success, true, text(control));
+      await waitUntil(async () => (await contents.executeJavaScript("window.fixtureTriggerClicks", true)) === 1);
+      assert.deepEqual(await chosen(), ["错误:1"], "A role-less option took the click from a matching control.");
+      recordCases("text-click-prefers-a-matching-control");
+
+      const message = refusal(await call("click", { tabId, target: { kind: "text", text: "重复" } }));
+      refusals.plainText = message;
+      assert.match(message, /Target is ambiguous \(at least 2 matches\)/u);
+      assert.equal(candidateLines(message).length, 2, message);
+      assert.match(message, /Add nth/u);
+      assert(!/ref=|\bref\b|fresh snapshot/u.test(message), message);
+      assert.deepEqual(await chosen(), ["错误:1"], "The refused click reached the page.");
+      const second = await call("click", { tabId, target: { kind: "text", text: "重复", nth: 1 } });
+      assert.equal(second.success, true, text(second));
+      await waitUntil(async () => (await chosen()).length > 1);
+      assert.deepEqual(await chosen(), ["错误:1", "重复:3"]);
+      recordCases("role-less-text-ambiguity-points-to-nth");
     }
 
     const report = {

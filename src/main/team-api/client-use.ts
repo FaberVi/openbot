@@ -1,4 +1,4 @@
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { PASSIVE_TEAM_API_ROUTES } from "@openbot/team-client/sync-write-scope";
 import { AGENT_ACTIVE_QUEUES_ROUTES } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
 import { AGENT_ADMIN_ROUTES } from "@openbot/contracts/team-protocol/agent-admin-v1";
 import { AGENT_BACKUP_MODELS_ROUTES } from "@openbot/contracts/team-protocol/agent-backup-models-v1";
@@ -254,6 +254,6 @@ const PASSIVE_PATTERNS: readonly RegExp[] = [
 
 export function isClientUse(method: string, pathname: string): boolean {
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") return false;
-  if (PASSIVE_ROUTES.has(pathname)) return false;
+  if (PASSIVE_TEAM_API_ROUTES.has(pathname)) return false;
   return !PASSIVE_PATTERNS.some((pattern) => pattern.test(pathname));
 }

@@ -245,6 +245,10 @@
   font-size: var(--openbot-text-sm);
 }
 
+.host-folder-picker-path .ui-input {
+  width: 100%;
+}
+
 .host-folder-picker .provider-more-list {
   flex: 1 1 auto;
   min-height: 160px;

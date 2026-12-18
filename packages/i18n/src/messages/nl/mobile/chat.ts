@@ -654,4 +654,5 @@ export const messages = {
   "mobile.chat.locationRequest.deniedTitle": "Locatietoegang staat uit",
   "mobile.chat.locationRequest.denied": "Sta OpenBot in Instellingen toe je locatie te gebruiken om die te delen.",
   "mobile.chat.locationRequest.openSettings": "Open Instellingen",
+  "mobile.chat.liveVoice.sendNow": "Nu versturen",
 } as const satisfies PartialTranslation<typeof source>;

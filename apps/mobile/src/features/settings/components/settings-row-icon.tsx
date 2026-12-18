@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react-native";
+import type { OpenBotIcon } from "@/shared/ui/icons";
 import { useCSSVariable } from "uniwind";
 
 const TONE_COLORS = {
@@ -7,7 +7,7 @@ const TONE_COLORS = {
   danger: "--openbot-danger-text",
 } as const;
 
-export function RowIcon({ icon: Icon, tone = "muted" }: { icon: LucideIcon; tone?: keyof typeof TONE_COLORS }) {
+export function RowIcon({ icon: Icon, tone = "muted" }: { icon: OpenBotIcon; tone?: keyof typeof TONE_COLORS }) {
   const color = String(useCSSVariable(TONE_COLORS[tone]));
-  return <Icon size={20} color={color} strokeWidth={1.75} />;
+  return <Icon size={20} color={color} />;
 }

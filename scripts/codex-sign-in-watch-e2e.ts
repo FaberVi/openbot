@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { agentProviderDescriptor } from "@openbot/contracts/agent-providers";
 import type { AgentProviderState } from "@openbot/contracts/ipc";
 import { Effect, Result } from "effect";
+import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-sign-in-watch-e2e");
 const WAIT_MS = 15_000;
@@ -84,7 +85,7 @@ const report: Report = { passed: false };
 
 function starts(): string[] {
   try {
-    return readFileSync(logPath, "utf8")
+    return completeLines(readFileSync(logPath, "utf8"))
       .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line).executable);

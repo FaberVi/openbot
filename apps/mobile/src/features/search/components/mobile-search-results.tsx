@@ -19,6 +19,7 @@ import {
 import { useMobileWorkspace } from "@/features/workspace/context/mobile-workspace-context";
 import { queryKeys } from "@/features/workspace/model/query-keys";
 import { BlurEnter, BlurSwap, swapItemMotion } from "@/shared/components/blur-swap";
+import { InlineAction } from "@/shared/components/states/state-views";
 import { haptics } from "@/shared/lib/haptics";
 import { useTransitionMode } from "@/shared/lib/motion";
 import { isIOS } from "@/shared/lib/platform";
@@ -429,6 +430,7 @@ function SearchNotice({ title, body, onRetry }: { title: string; body?: string; 
           <Button.Label>{t("mobile.search.retry")}</Button.Label>
         </Button>
       ) : null}
+      {onRetry ? <InlineAction label={t("common.retry")} onPress={onRetry} /> : null}
     </View>
   );
 }

@@ -24,6 +24,10 @@ export const messages = {
   "mobile.channel.task.reassign": "다시 할당",
   "mobile.channel.task.cancel": "작업 취소",
   "mobile.channel.loadFailed": "채널을 불러올 수 없어요. 다시 시도해 주세요.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} 사이에서 이 작업이 너무 많이 넘겨졌습니다. 반복을 막기 위해 중단했습니다.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "멤버들이 이 작업을 서로 너무 많이 넘겼습니다. 반복을 막기 위해 중단했습니다.",
   "mobile.channel.actions.historyStale": "작업은 변경됐지만 채팅 기록을 새로 고칠 수 없었어요.",
   "mobile.channel.actions.refreshFailed": "작업 기록을 새로 고칠 수 없어요. 다시 시도해 주세요.",
   "mobile.channel.actions.changeFailed": "이 작업을 변경할 수 없어요. 다시 시도해 주세요.",
@@ -43,6 +47,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "대기 중 - {name}이(가) {channel}에서 작업 중이에요",
   "mobile.channel.chat.waitFull": "대기 중 - 실행 중인 작업이 끝나면 {name}이(가) 시작해요",
   "mobile.channel.records.connect": "이 채널을 편집하려면 서버에 연결해 주세요.",
+  "mobile.channel.chat.waitPlace": "대기 중 - 자리가 나면 {name}이(가) 시작해요. 작업 중: {working}",
+  "mobile.channel.chat.waitFolder": "대기 중 - {holder}이(가) {name}보다 먼저 {folder} 폴더를 사용해요",
+  "mobile.channel.chat.waitBrowser": "대기 중 - {holder}이(가) {name}보다 먼저 브라우저를 사용해요",
+  "mobile.channel.chat.waitLimit": "대기 중 - {name}이(가) 사용 한도에 도달했어요",
+  "mobile.channel.chat.waitLimitReset": "대기 중 - {name}이(가) {reset}까지 사용 한도에 도달했어요",
+  "mobile.channel.chat.waitWork": "대기 중 - 지금 하는 작업이 끝나면 {name}이(가) 시작해요",
   "mobile.channel.records.loadFailed": "채널 설정을 불러올 수 없어요.",
   "mobile.channel.records.gone": "이 항목은 더 이상 사용할 수 없어요.",
   "mobile.channel.records.enabled": "사용 중",

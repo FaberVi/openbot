@@ -24,6 +24,10 @@ export const messages = {
   "mobile.channel.task.reassign": "Riassegna",
   "mobile.channel.task.cancel": "Annulla attività",
   "mobile.channel.loadFailed": "Impossibile caricare i canali. Riprova.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} si sono passati questa attività troppe volte. È stata interrotta per evitare un ciclo.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "I membri si sono passati questa attività troppe volte. È stata interrotta per evitare un ciclo.",
   "mobile.channel.actions.historyStale":
     "L'attività è stata modificata, ma non è stato possibile aggiornare la cronologia della chat.",
   "mobile.channel.actions.refreshFailed": "Impossibile aggiornare la cronologia dell'attività. Riprova.",
@@ -45,6 +49,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "In attesa - {name} sta lavorando in {channel}",
   "mobile.channel.chat.waitFull": "In attesa - {name} inizia quando termina un'attività in corso",
   "mobile.channel.records.connect": "Connettiti al server per modificare questo canale.",
+  "mobile.channel.chat.waitPlace": "In attesa - {name} inizia quando si libera un posto. Al lavoro ora: {working}",
+  "mobile.channel.chat.waitFolder": "In attesa - {holder} usa la cartella {folder} prima di {name}",
+  "mobile.channel.chat.waitBrowser": "In attesa - {holder} usa il browser prima di {name}",
+  "mobile.channel.chat.waitLimit": "In attesa - {name} ha raggiunto il limite di utilizzo",
+  "mobile.channel.chat.waitLimitReset": "In attesa - {name} ha raggiunto il limite di utilizzo fino a {reset}",
+  "mobile.channel.chat.waitWork": "In attesa - {name} inizia quando termina il lavoro in corso",
   "mobile.channel.records.loadFailed": "Impossibile caricare le impostazioni del canale.",
   "mobile.channel.records.gone": "Questo elemento non è più disponibile.",
   "mobile.channel.records.enabled": "Attiva",

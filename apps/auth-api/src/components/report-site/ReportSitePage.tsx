@@ -160,6 +160,7 @@ export function ReportSitePage(props: { hostname: string; lang: string; text: Re
               data-icon="arrow-right"
               disabled={form.status() === "sending"}
             >
+              <LandingIcon name="arrow-right" />
               {form.status() === "sending" ? props.text.sending : props.text.send}
             </button>
             <Show when={form.status() === "failed"}>

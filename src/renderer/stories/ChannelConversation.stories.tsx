@@ -1,5 +1,4 @@
 import { CHANNEL_ASSIGNMENT_LIMIT_ERROR } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
 import type { AgentMessage } from "@openbot/ui/data";
 import type { AwaitingReplyItem } from "@openbot/ui/features/conversation/AwaitingReplies";
 import { createSignal, onCleanup } from "solid-js";
@@ -14,6 +13,7 @@ import {
   StoryChannelConversation,
   CHANNEL_STORY_SALES as sales,
 } from "./channel-story-support";
+import { MANY_AGENTS } from "./marketplace-story-support";
 
 const meta = {
   title: "Conversation/Channel",
@@ -121,7 +121,7 @@ const stoppedTask = (agentId: string, long = false) => ({
           ...[chief.id, sales.id, research.id].filter((id) => id !== agentId).slice(0, agentId === chief.id ? 1 : 2),
         ],
       }
-    : { error: sourceText("error.backend.channelTaskFailed") }),
+    : { error: "The agent could not complete this task." }),
 });
 
 const longHistory = (length: number): AgentMessage[] =>
@@ -142,6 +142,14 @@ const longHistory = (length: number): AgentMessage[] =>
 
 export const StoppedTaskAboveComposer: Story = {
   args: { messages: longHistory(40), stopped: [stoppedTask(chief.id)] },
+};
+
+export const StoppedAndRetrying: Story = {
+  args: { messages: longHistory(40), stopped: [stoppedTask(chief.id)], scheduled: true },
+};
+
+export const ScheduledRetries: Story = {
+  args: { messages: longHistory(40), stopped: [stoppedTask(chief.id), stoppedTask(sales.id)], scheduled: true },
 };
 
 export const StoppedTasks: Story = {
@@ -252,4 +260,42 @@ export const Archived: Story = {
 
 export const Empty: Story = {
   args: { messages: [] },
+};
+
+const waitingAgents = MANY_AGENTS.slice(3, 9);
+const busyAgents = waitingAgents.slice(0, 2);
+const queuedAgents = waitingAgents.slice(2);
+
+export const ManyWaitsOnMessage: Story = {
+  args: {
+    messages: [
+      ...messages.slice(0, 2),
+      channelStoryMemberMessage("waits", "@everyone read the launch notes and list anything we missed.", "13:10"),
+    ],
+    activeTurnId: "story-run",
+    workers: busyAgents.map((agent) => ({ id: agent.id, name: agent.name, agent })),
+    messageWaits: {
+      messageId: "waits",
+      agents: waitingAgents,
+      working: busyAgents.map((agent) => agent.name),
+      waits: [
+        ...busyAgents.map((agent) => ({
+          taskId: `task-${agent.id}`,
+          agentId: agent.id,
+          name: agent.name,
+          sentence: `Waiting - ${agent.name} finishes another task first`,
+          reason: "Finishes another task first",
+          reassignTo: waitingAgents.filter((other) => other.id !== agent.id),
+        })),
+        ...queuedAgents.map((agent) => ({
+          taskId: `task-${agent.id}`,
+          agentId: agent.id,
+          name: agent.name,
+          sentence: `Waiting - ${agent.name} starts when a place is free`,
+          reason: "Starts when a place is free",
+          reassignTo: [],
+        })),
+      ],
+    },
+  },
 };

@@ -1,6 +1,5 @@
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
-import Sparkles from "lucide-react-native/icons/sparkles";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type AccessibilityActionEvent, Pressable, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -41,6 +40,7 @@ import { SPLASH_EASE_OUT } from "@/shared/lib/splash-motion";
 import { useText } from "@/shared/lib/text";
 import { END_X } from "@/shared/lib/text-direction";
 import { rubberBand } from "@/shared/lib/worklet-math";
+import { Sparkles } from "@/shared/ui/icons";
 
 const ITEM_WIDTH = 140;
 const AVATAR_SIZE = 128;
@@ -358,7 +358,7 @@ export function AgentStep({
                       borderColor: muted,
                     }}
                   >
-                    <Sparkles size={28} color={muted} strokeWidth={1.75} />
+                    <Sparkles size={28} color={muted} />
                   </View>
                 </View>
               </StageItem>

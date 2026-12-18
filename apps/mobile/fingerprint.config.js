@@ -22,12 +22,14 @@
 /** @type {import('@expo/fingerprint').Config} */
 module.exports = {
   preset: "strict",
-  ignorePaths: ["modules/speech/ios/vendor/**/*"],
+  ignorePaths: ["modules/speech/ios/vendor/**/*", "targets/*/Assets.xcassets/**/*"],
   extraSources: [
     { type: "dir", filePath: "plugins/share-extension", reasons: ["shareExtension"] },
     { type: "dir", filePath: "plugins/notification-service", reasons: ["notificationService"] },
     { type: "dir", filePath: "plugins/shortcuts", reasons: ["shortcuts"] },
+    { type: "dir", filePath: "plugins/widget-intents", reasons: ["widgetIntents"] },
     { type: "dir", filePath: "assets/sounds", reasons: ["notificationSounds"] },
+    { type: "dir", filePath: "targets", reasons: ["watchApp"] },
     { type: "dir", filePath: "certs", reasons: ["updateSigningCertificate"] },
     { type: "file", filePath: "../../packages/contracts/src/app-logo-color.ts", reasons: ["appIcons"] },
     { type: "file", filePath: "src/features/share/extension/share-sender.ts", reasons: ["shareExtension"] },

@@ -5,7 +5,7 @@ review.
 
 ## What you can send
 
-These rules apply to people outside the `nightly-labs` organization. Organization members and
+These rules apply to people outside the `openbot-hub` organization. Organization members and
 users with write access to this repository skip them. So do their agents, which act as
 `openbotgit[bot]` through the OpenBot GitHub App.
 
@@ -25,7 +25,7 @@ These need an issue with the `approved` label before you write code:
 - Large refactors, new dependencies, and changes to migrations, IPC contracts, the Team API,
   security boundaries, or CI.
 
-To propose one, open a [feature request](https://github.com/nightly-labs/openbot/issues/new?template=feature_request.yml)
+To propose one, open a [feature request](https://github.com/openbot-hub/openbot/issues/new?template=feature_request.yml)
 and wait. A maintainer adds `approved` when the change fits OpenBot. Then link the issue in your
 pull request with `Closes #<number>`.
 
@@ -54,7 +54,7 @@ A maintainer who reopens a closed pull request starts a new 7-day period.
 ## Development setup
 
 ```bash
-git clone https://github.com/nightly-labs/openbot.git
+git clone https://github.com/openbot-hub/openbot.git
 cd openbot
 bun install --frozen-lockfile
 bun run check
@@ -66,6 +66,9 @@ Coding agents skip `bun run check`: see [AGENTS.md, Checks](AGENTS.md#checks).
 The supported toolchain is pinned in `package.json`. Use stable Bun 1.4.2, TypeScript 7, Vite 7, and the
 existing Biome configuration. Biome is the only lint and format tool. Do not add a second linter,
 Prettier, a second state library, or a UI kit without first discussing the architectural cost.
+Keep `@biomejs/biome` at 2.5.x. Do not merge an update to 2.6 or later, also from Dependabot, without
+a maintainer decision: 2.6 makes nursery rules that this repository sets as errors report correct
+code, and it formats Markdown and YAML by default.
 The Biome configuration also loads the repository-owned GritQL rules in
 `tools/biome/anti-slop/rules`. Fix these findings at the domain boundary. Do not suppress a rule or
 replace a concrete contract with a broad dictionary type.
@@ -108,26 +111,46 @@ guide.
 
 ### Answering the NorbiAI review
 
-Every push to a branch in this repository runs the automated reviewer, and it blocks the merge on
+Every push to a branch in this repository runs the automated reviewer and publishes a structured
 an unresolved P0 or P1 finding. A pull request from a fork is the exception: GitHub gives a fork's
 push run a read-only token, so it could not publish a review even if it produced one. Ask a
 maintainer to comment `/norbiai review`. The comment runs this repository's own copy of the
 workflow, where the token can publish, and it can be repeated after a push. A draft gets no review
-on push either; the same comment asks for one. Two ways past a finding:
+JSON comment (`<!-- norbiai-review -->`). The `NorbiAI review` commit status blocks merge when any
+unresolved `blocker` finding remains (`advisory` findings do not block merge). A pull request from
+a fork gets no push review because GitHub gives fork runs a read-only token; ask a maintainer to
+comment `/norbiai review`. A draft gets no review on push either; the same comment asks for one.
 
-1. Fix it and push. The next review classifies the finding `[RESOLVED]`.
-2. Show it is wrong. Comment the concrete reason — the guard it misses, the line that already
-   handles it — and include `/norbiai review` anywhere in the same comment. The reviewer rechecks
-   that finding against your argument and marks it `[WITHDRAWN]`, which stops blocking and stays
-   recorded under `## Withdrawn Findings` so a later push does not raise it again.
+Two ways past a finding:
 
-A rebuttal needs something checkable in it. "Intended", "out of scope", or a promise to fix it
-later leaves the finding `[REMAINS]`, and the reviewer says which part it could not verify. Only
-comments from someone who can merge the pull request are read — organization membership on its own
-is not enough, and on a fork that means the recheck has to be asked for by a maintainer rather than
-by you — and only those written after the review being answered, plus the comment that asked for
-the recheck whatever its timestamp says. That one is passed to the reviewer whole; the older
-responses share a size budget and are dropped from the oldest end.
+1. Fix it and push. The next review drops the resolved finding from `findings`.
+2. Show it is wrong. Comment the finding `id` and the concrete code reason (the guard or contract
+   with `file:line`), and include `/norbiai review` in the same comment when no push follows. The
+   reviewer verifies the reason against the code and moves the finding to `withdrawn` so later
+   pushes do not raise it again.
+
+A rebuttal needs checkable evidence. "Intended", "out of scope", or a promise to fix it later
+leaves the finding active. Only comments from someone with `write` or `admin` access are read, and
+only those written after the last review plus the triggering comment.
+
+### The reviewer
+
+Every review runs on `gemini-4-neon` at `high` reasoning effort, on Antigravity CLI (`agy`) with the
+Google login on the runner Mac, configured in
+[`.github/workflows/norbiai-review.yml`](.github/workflows/norbiai-review.yml) and
+[`scripts/norbiai-review.ts`](scripts/norbiai-review.ts). The workflow loads the runner script,
+[`.github/norbiai-review-prompt.md`](.github/norbiai-review-prompt.md), and touched nested
+`AGENTS.md` files from the base commit, and runs Bun with an empty config, `--no-env-file`, and
+`--no-install`.
+
+A review after a push inspects only the commits since the last successful review and rechecks
+previous active findings against the full current code. A rebuttal on an unchanged commit inspects
+no new diff. The first review, a rebase or base-branch merge, and `/norbiai full review` inspect
+the full pull request diff.
+
+Antigravity CLI runs from an empty workspace folder in a read-only terminal sandbox without GitHub
+credentials. It denies file writes, URL access, and MCP tools, mounts the checkout read-only, and
+does not load the pull request's rules, skills, hooks, plugins, or MCP servers.
 
 ### The reviewer
 
@@ -154,9 +177,10 @@ Preserve the following boundaries, and their tests where they exist:
 - Electron sandboxing, context isolation, navigation policy, and IPC sender validation.
 - Attachment realpath, MIME, size, quota, and managed-protocol checks.
 - Queue serialization, idempotency, crash reconciliation, and atomic persistence.
-- The browser tabs' page preload (`src/preload/browser-page.ts`): it only changes page values in the
-  page world. It has no IPC and exposes no world, so a page gets no `window.openbot` and no path to
-  main. `scripts/verify-preload-bundle.ts` checks this.
+- The browser tabs' page preload (`src/preload/browser-page.ts`) and service worker preload
+  (`src/preload/browser-service-worker.ts`): they only change page values in the page world. They
+  have no IPC and expose no world, so a page gets no `window.openbot` and no path to main.
+  `scripts/verify-preload-bundle.ts` checks this.
 - Secret redaction and agent child-process cleanup.
 
 Full agent access is intentional today, but new privileges or network surfaces still require an

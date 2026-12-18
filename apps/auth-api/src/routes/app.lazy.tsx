@@ -1,13 +1,13 @@
 import { AppLoadingShell } from "@openbot/ui/features/account/AppLoadingShell";
 import { Dynamic } from "@solidjs/web";
 import { createLazyFileRoute } from "@tanstack/solid-router";
-import { type Component, createSignal, flush, lazy, onSettled, Show } from "solid-js";
+import { createClientOnlyFn } from "@tanstack/solid-start";
 import { WebSlowLoadNotice } from "../../../../src/renderer/src/features/web-client/WebSlowLoadNotice";
-import { showSavedAppearance } from "../../../../src/renderer/src/features/web-client/web-appearance-preference";
+import { createBrowserAppPage } from "../../../web/BrowserAppPage";
 import { markSoftwareRendering } from "../../../../src/renderer/src/features/web-client/web-software-rendering";
 import "../../../../src/renderer/src/features/web-client/web-client.css";
 
-const loadWebApp = () => import("@openbot/renderer-web");
+const loadWebApp = createClientOnlyFn(() => import("@openbot/renderer-web"));
 const WebApp = lazy(() =>
   loadWebApp().then((module) =>
     module
@@ -17,7 +17,7 @@ const WebApp = lazy(() =>
   ),
 );
 
-export const Route = createLazyFileRoute("/app")({ component: BrowserAppPage });
+export const Route = createLazyFileRoute("/app")({ component: createBrowserAppPage(loadWebApp) });
 function BrowserAppPage() {
   const [mounted, setMounted] = createSignal(false);
   const [crew, setCrew] = createSignal<Component>();

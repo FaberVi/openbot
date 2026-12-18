@@ -53,6 +53,7 @@ export const messages = {
   "provider.action.apiKey": "Clé d’API",
   "provider.action.signInWithCode": "Connexion par code",
   "provider.action.signInMainlandChina": "Connexion via {site} (Chine)",
+  "provider.action.signInWithCodeAt": "Connexion par code ({site})",
   "provider.action.pasteAddress": "Coller l’adresse",
   "provider.aria.download": "Télécharger {name}",
   "provider.aria.cancel": "Annuler {name}",

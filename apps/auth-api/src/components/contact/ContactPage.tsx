@@ -159,6 +159,7 @@ function SubmitRow(props: { status: ContactStatus; text: ContactPageText }) {
         data-icon="arrow-right"
         disabled={props.status === "sending"}
       >
+        <LandingIcon name="arrow-right" />
         {props.status === "sending" ? props.text.sending : props.text.send}
       </button>
       <Show

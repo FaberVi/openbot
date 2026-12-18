@@ -2,6 +2,7 @@ import {
   AGENT_THREAD_REQUESTS_CAPABILITY,
   AGENT_THREAD_REQUESTS_LIMIT,
   AGENT_THREAD_REQUESTS_ROUTES,
+  agentThreadRequestsOf,
 } from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
 import { sourceText } from "@openbot/i18n/source";
 import type { TeamApiAgentTasks } from "./dependencies";
@@ -31,4 +32,5 @@ export async function routeAgentThreadRequests(
     )
     .slice(0, AGENT_THREAD_REQUESTS_LIMIT);
   return json(200, { agentId, threads });
+  return json(200, agentThreadRequestsOf(tasks.listTasks(agentId)));
 }

@@ -549,6 +549,41 @@ export const messages = {
   "workflow.canvas.presence.following": "Vous suivez {name}",
   "workflow.canvas.empty.title": "Commencez par un déclencheur",
   "workflow.canvas.empty.add": "Ajouter un déclencheur",
+  "workflow.canvas.start.title": "Commencer avec un modèle",
+  "workflow.canvas.start.blank": "Canevas vide",
+  "workflow.template.morningBrief.title": "Brief du matin",
+  "workflow.template.morningBrief.brief": "Chaque matin à 08:00, recevez 5 lignes d’actualités sur vos sujets.",
+  "workflow.template.morningBrief.task":
+    "Trouve les actualités du dernier jour sur ces sujets : IA, startups. Écris les 5 plus importantes, une ligne chacune, avec un lien.",
+  "workflow.template.answerIssues.title": "Répondre aux nouvelles issues",
+  "workflow.template.answerIssues.brief": "Quand quelqu’un ouvre une issue GitHub, répondez-y et ajoutez un label.",
+  "workflow.template.answerIssues.task":
+    "Lis l’issue. Trouve la cause probable dans le code. Écris une réponse courte et aimable, et choisis un label.",
+  "workflow.template.answerEmail.title": "Répondre aux nouveaux e-mails",
+  "workflow.template.answerEmail.brief":
+    "Quand un nouvel e-mail arrive, écrire une réponse. Elle reste en brouillon jusqu’à ce que vous l’envoyiez.",
+  "workflow.template.answerEmail.task":
+    "Lis l’e-mail. Écris une réponse courte et aimable dans la langue de l’e-mail. Utilise seulement des faits que tu connais, et ne devine pas. Ne promets pas de réponse plus tard ni d’action. Là où une réponse manque, écris [...] pour qu’elle puisse être ajoutée avant l’envoi. Écris uniquement le texte de la réponse.",
+  "workflow.template.weeklyReport.title": "Rapport hebdomadaire",
+  "workflow.template.weeklyReport.brief":
+    "Chaque vendredi à 16:00, résumez la semaine. Vous l’approuvez avant l’envoi.",
+  "workflow.template.weeklyReport.task":
+    "Résume ce que l’équipe a fait cette semaine : travail terminé, problèmes ouverts et prochaines étapes. Utilise des listes courtes.",
+  "workflow.template.weeklyReport.question": "Envoyer ce rapport hebdomadaire ?",
+  "workflow.template.priceWatch.title": "Surveiller un prix",
+  "workflow.template.priceWatch.brief":
+    "Chaque matin à 09:00, vérifiez le prix d’un produit. Recevez une notification quand il passe sous votre limite.",
+  "workflow.template.priceWatch.task":
+    "Ouvre cette page produit et lis le prix : https://example.com/product. Écris seulement le prix et le lien.",
+  "workflow.template.priceWatch.rule": "Le prix est inférieur à 100.",
+  "workflow.template.priceWatch.alert": "Baisse de prix",
+  "workflow.template.socialPost.title": "Publication avec image",
+  "workflow.template.socialPost.brief":
+    "Écrivez une idée. Obtenez une courte publication et une image carrée pour elle.",
+  "workflow.template.socialPost.idea": "Nous ouvrons maintenant le dimanche, de 10:00 à 16:00.",
+  "workflow.template.socialPost.prompt":
+    "Écris une publication pour les réseaux sociaux sur cette nouvelle en moins de 280 caractères. Utilise une première ligne claire et pas de hashtags.",
+  "workflow.template.socialPost.picture": "Une image nette et lumineuse pour cette publication.",
   "workflow.canvas.tool.label": "Outils du canevas",
   "workflow.canvas.tool.select": "Sélection",
   "workflow.canvas.tool.pan": "Déplacer",
@@ -668,6 +703,25 @@ export const messages = {
   "workflow.canvas.none.trigger": "Un déclencheur lance le workflow.",
   "workflow.canvas.none.handoff": "Chaque étape transmet son résultat à la suivante.",
   "workflow.canvas.none.open": "Ouvrir {name}",
+  "workflow.builder.minimize": "Réduire le chat du workflow",
+  "workflow.builder.expand": "Développer le chat du workflow",
+  "workflow.builder.title": "Discussion du workflow",
+  "workflow.builder.changes": "Modifications du canevas",
+  "workflow.builder.show": "Afficher {name} sur le canevas",
+  "workflow.builder.steps": "Étapes",
+  "workflow.builder.removeStep": "Retirer {name}",
+  "workflow.builder.switched": "Passé à {model}",
+  "workflow.builder.model": "Modèle",
+  "workflow.builder.placeholder": "Demandez une modification de ce workflow",
+  "workflow.builder.send": "Envoyer",
+  "workflow.builder.thinking": "Réflexion en cours",
+  "workflow.builder.empty": "Aucun message pour l’instant. Demandez une modification de {name}.",
+  "workflow.builder.failed": "OpenBot n’a pas pu modifier ce workflow. Réessayez.",
+  "workflow.builder.undoStale": "Une modification ultérieure a changé ces étapes. Impossible d’annuler.",
+  "workflow.builder.change.added": "Ajouté",
+  "workflow.builder.change.changed": "Modifié",
+  "workflow.builder.change.removed": "Retiré",
+  "workflow.builder.change.linked": "Relié",
   "workflow.page.failed": "OpenBot n’a pas pu effectuer cette action. Réessayez.",
   "workflow.page.needsNewerApp":
     "Ce workflow contient des étapes d’une version plus récente d’OpenBot. Mettez OpenBot à jour pour le modifier.",

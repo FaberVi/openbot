@@ -134,6 +134,12 @@ export function createMockTeam(
     emit(remoteDesktopListeners, sessionsValue);
   }
 
+  function removeServer(serverId: string): void {
+    servers = servers.filter((server) => server.id !== serverId);
+    if (!servers.some((server) => server.active) && servers[0]) servers[0].active = true;
+    emit(serverListeners, servers);
+  }
+
   function setServerAppearance(serverId: string, appearance: ServerAppearance | null): void {
     servers = servers.map((server) => (server.id === serverId ? { ...server, appearance } : server));
     emit(serverListeners, servers);
@@ -146,6 +152,12 @@ export function createMockTeam(
       servers = servers.map((server) =>
         server.id === serverId ? { ...server, notificationsMuted: muted, notificationsMutedUntil } : server,
       );
+      return clone(servers);
+    },
+    setHidden: async ({ serverId, hidden }) => {
+      if (!servers.some((server) => server.id === serverId)) throw new Error("Remote server not found.");
+      servers = servers.map((server) => (server.id === serverId ? { ...server, hidden } : server));
+      emit(serverListeners, servers);
       return clone(servers);
     },
     setNotificationLevel: async ({ serverId, level }) => {
@@ -221,7 +233,7 @@ export function createMockTeam(
       return clone(connected);
     },
     remove: async (serverId) => {
-      servers = servers.filter((server) => server.id !== serverId);
+      removeServer(serverId);
     },
     getPresence: async () => clone(presence),
     getPresenceFor: async () => clone(presence),
@@ -510,7 +522,18 @@ export function createMockTeam(
     },
   };
 
+  let deletedDefault: ServerSummary | undefined;
   const localServersApi: OpenBotDesktopApi["localServers"] = {
+    recoveryAvailable: async () => !!deletedDefault,
+    restoreDefault: async () => {
+      if (!deletedDefault) throw new Error("Server not found");
+      servers = [{ ...deletedDefault, active: true }, ...servers.map((server) => ({ ...server, active: false }))];
+      deletedDefault = undefined;
+      emit(serverListeners, servers);
+    },
+    discardDefault: async () => {
+      deletedDefault = undefined;
+    },
     create: async (name) => {
       const server: ServerSummary = {
         id: `local-server-${servers.length + 1}`,
@@ -535,45 +558,15 @@ export function createMockTeam(
       if (!servers.some((server) => server.id === serverId && server.thisComputer)) throw new Error("Server not found");
     },
     delete: async (serverId) => {
-      servers = servers.filter((server) => server.id !== serverId);
-      emit(serverListeners, servers);
+      const server = servers.find((candidate) => candidate.id === serverId);
+      if (server?.kind === "local") deletedDefault = server;
+      removeServer(serverId);
     },
   };
 
   return {
     servers: serversApi,
     localServers: localServersApi,
-    remoteAgentBridge: {
-      list: async () => ({ invites: [], links: [] }),
-      reachStatus: async () => ({
-        ready: true,
-        reach: "https://preview.example.ts.net",
-        tailscaleConnected: true,
-        serveConfigured: true,
-        dnsName: "preview.example.ts.net",
-      }),
-      prepareReach: async () => ({
-        ready: true,
-        reach: "https://preview.example.ts.net",
-        tailscaleConnected: true,
-        serveConfigured: true,
-        dnsName: "preview.example.ts.net",
-      }),
-      createInvite: async () => ({
-        inviteId: "invite",
-        code: "preview-code",
-        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-        serverName: "Preview",
-      }),
-      revokeInvite: async () => undefined,
-      redeem: async () => ({
-        linkId: "link",
-        peerName: "Other",
-        peerReach: "http://127.0.0.1:9",
-        createdAt: new Date().toISOString(),
-      }),
-      revokeLink: async () => undefined,
-    },
     activeServerId: () => servers.find((server) => server.active)?.id ?? "local",
     host,
     remoteDesktop,

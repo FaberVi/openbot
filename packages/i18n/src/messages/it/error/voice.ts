@@ -27,6 +27,7 @@ export const messages = {
   "error.voice.speech.failed": "OpenBot non è riuscito a leggere la risposta ad alta voce.",
   "error.voice.speech.providerFailed": "{provider} non ha inviato l'audio. Riprova.",
   "error.voice.speech.providerUnreachable": "Impossibile connettersi a {provider}. Controlla la connessione.",
+  "error.voice.speech.providerRefused": "{provider} ha rifiutato di creare l’audio: {reason}",
   "error.voice.recordingNotKept": "OpenBot non è riuscito a conservare la registrazione vocale.",
   "error.voice.live.timedOut": "La voce dal vivo di Codex non si è avviata in tempo. Riprova.",
   "error.voice.live.failed": "La voce dal vivo si è interrotta: {reason}",
@@ -45,4 +46,16 @@ export const messages = {
   "error.voice.server.invalidAudio":
     "{host} ha inviato audio che OpenBot non può riprodurre. Usa un server che invia WAV.",
   "error.voice.server.tooLarge": "La risposta di {host} è troppo grande.",
+  "error.voice.geminiLive.off": "La voce dal vivo di Gemini è disattivata. Attivala in Impostazioni → Voce.",
+  "error.voice.geminiLive.serverKeyRequired":
+    "Questo server non ha una chiave API di Gemini. Il proprietario o un amministratore la aggiunge in Impostazioni server → Predefiniti degli agenti.",
+  "error.voice.geminiLive.serverKeyRejected":
+    "Google non ha accettato la chiave API di Gemini di questo server. Il proprietario o un amministratore la cambia in Impostazioni server → Predefiniti degli agenti.",
+  "error.voice.geminiLive.unavailable": "Questa chiave API di Gemini non può usare Gemini 4 Live.",
+  "error.voice.geminiLive.failed": "Non è stato possibile avviare la voce dal vivo di Gemini: {reason}",
+  "error.voice.geminiLive.badAnswer": "Google ha inviato una risposta che OpenBot non riesce a leggere. Riprova.",
+  "error.voice.geminiLive.connectionLost":
+    "La voce dal vivo di Gemini ha perso la connessione. Riattiva il microfono per avviarla di nuovo.",
+  "error.voice.server.modelUnsupported":
+    "{host} non può trascrivere con {model}. In Impostazioni → Voce, scegli un altro modello di dettatura per il server vocale.",
 } as const satisfies PartialTranslation<typeof source>;

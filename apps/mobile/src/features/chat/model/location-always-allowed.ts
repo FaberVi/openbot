@@ -1,8 +1,8 @@
-import * as SecureStore from "expo-secure-store";
+import { createAlwaysAllowedStore } from "./always-allowed-store";
 import { z } from "zod";
 import { create } from "zustand";
 
-const key = "openbot.mobile.location-always-allowed.v1";
+const store = createAlwaysAllowedStore("openbot.mobile.location-always-allowed.v1");
 const VALUE_LIMIT = 2048;
 
 const allowedSchema = z.array(z.string().min(1));
@@ -23,7 +23,7 @@ function read(): string[] {
 const useLocationAlwaysAllowedStore = create<{ keys: readonly string[] }>(() => ({ keys: read() }));
 
 export function useLocationAlwaysAllowed(serverId: string, agentId: string | undefined): boolean {
-  return useLocationAlwaysAllowedStore((state) => (agentId ? state.keys.includes(agentKey(serverId, agentId)) : false));
+  return store.useAllowed(agentId ? agentKey(serverId, agentId) : undefined);
 }
 
 function knownKeys(): string[] {
@@ -48,20 +48,23 @@ function serverOf(entry: string): string {
 }
 
 export function setLocationAlwaysAllowed(serverId: string, agentId: string, allowed: boolean): void {
-  const entry = agentKey(serverId, agentId);
+  store.set(agentKey(serverId, agentId), allowed);
   const rest = knownKeys().filter((candidate) => candidate !== entry);
   save(allowed ? [...rest, entry] : rest);
 }
 
 export function forgetLocationAlwaysAllowed(serverIds: ReadonlySet<string>): void {
   save(knownKeys().filter((entry) => !serverIds.has(serverOf(entry))));
+  store.forget(serverIds);
 }
 
 export function retainLocationAlwaysAllowed(serverIds: readonly string[]): void {
   save(knownKeys().filter((entry) => serverIds.includes(serverOf(entry))));
+  store.retain(serverIds);
 }
 
 export function deleteLocationAlwaysAllowed(): void {
   useLocationAlwaysAllowedStore.setState({ keys: [] });
   SecureStore.deleteItemAsync(key).catch(() => undefined);
+  store.clear();
 }

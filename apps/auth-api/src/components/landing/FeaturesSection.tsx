@@ -205,6 +205,7 @@ export function FeaturesSection() {
             <path class="landing-lock-shackle" d="M7 11V7a5 5 0 0 1 10 0v4" />
             <rect x="3" y="11" width="18" height="11" rx="2" />
           </svg>
+          <LandingIcon name="lock" class="landing-lock" />
         </div>
         <ul class="landing-local-files">
           <For each={picture().local.items}>

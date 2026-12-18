@@ -103,8 +103,8 @@ export function createSourceLocalizer(input: {
     // Templates end with the Unicode ellipsis. A host or a thought can send three ASCII dots.
     // Only this copy is matched. A miss returns the original text, dots included.
     const normalized = text.replaceAll("...", "…");
-    for (const template of candidates(normalized)) {
-      const match = template.pattern.exec(normalized);
+    for (const template of candidates(text)) {
+      const match = template.pattern.exec(text);
       if (!match) continue;
       const values = new Map<string, string | number>();
       template.names.forEach((name, position) => {

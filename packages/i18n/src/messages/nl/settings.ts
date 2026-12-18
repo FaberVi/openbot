@@ -683,6 +683,8 @@ export const messages = {
     "De taal die je spreekt. Dit model kent alleen deze talen en herkent de taal niet zelf.",
   "settings.voice.language.modelDetects":
     "Parakeet herkent zelf de gesproken taal. Gebruik Whisper, Cohere of ElevenLabs om een taal in te stellen.",
+  "settings.voice.language.parakeetChoose":
+    "Parakeet herkent zelf de gesproken taal. Schrijft het de verkeerde taal, kies hier dan je taal. Dicteren gebruikt dan Whisper large-v3 turbo ({size}), en de tekst verschijnt pas na het stoppen.",
   "settings.voice.language.englishOnly":
     "Bark herkent alleen Engels. Gebruik Whisper, Cohere of ElevenLabs om een taal in te stellen.",
   "settings.voice.language.parakeetUnifiedEnglishOnly":

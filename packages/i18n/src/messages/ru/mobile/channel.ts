@@ -29,6 +29,10 @@ export const messages = {
   "mobile.channel.task.reassign": "Переназначить",
   "mobile.channel.task.cancel": "Отменить задачу",
   "mobile.channel.loadFailed": "Не удалось загрузить каналы. Повторите попытку.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} передавали эту задачу друг другу слишком много раз. Она остановлена, чтобы не зациклиться.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "Участники передавали эту задачу друг другу слишком много раз. Она остановлена, чтобы не зациклиться.",
   "mobile.channel.actions.historyStale": "Задача изменена, но историю чата обновить не удалось.",
   "mobile.channel.actions.refreshFailed": "Не удалось обновить историю задачи. Повторите попытку.",
   "mobile.channel.actions.changeFailed": "Не удалось изменить задачу. Повторите попытку.",
@@ -49,6 +53,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "Ожидание — {name} работает в канале {channel}",
   "mobile.channel.chat.waitFull": "Ожидание — {name} начнёт, когда завершится одна из текущих задач",
   "mobile.channel.records.connect": "Подключитесь к серверу, чтобы изменять этот канал.",
+  "mobile.channel.chat.waitPlace": "Ожидание — {name} начнёт, когда освободится место. Сейчас работают: {working}",
+  "mobile.channel.chat.waitFolder": "Ожидание — сначала папку {folder} использует {holder}, затем {name}",
+  "mobile.channel.chat.waitBrowser": "Ожидание — сначала браузер использует {holder}, затем {name}",
+  "mobile.channel.chat.waitLimit": "Ожидание — {name} достиг лимита использования",
+  "mobile.channel.chat.waitLimitReset": "Ожидание — {name} достиг лимита использования до {reset}",
+  "mobile.channel.chat.waitWork": "Ожидание — {name} начнёт, когда закончит текущую работу",
   "mobile.channel.records.loadFailed": "Не удалось загрузить настройки канала.",
   "mobile.channel.records.gone": "Этот элемент больше недоступен.",
   "mobile.channel.records.enabled": "Включено",

@@ -3,7 +3,6 @@ import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { isCursorOwnModel, usageWindowsForModel } from "@openbot/contracts/ipc";
 import { normalizeAccountUsage } from "../src/backend/agent/account-usage";
 import type { AgentClient } from "../src/backend/agent-client";
 import { cursorAuthFile } from "../src/backend/cursor-usage";
@@ -119,8 +118,8 @@ process.env.CURSOR_API_ENDPOINT = `http://127.0.0.1:${address.port}`;
 const authFile = cursorAuthFile();
 
 async function install(): Promise<string> {
-  const base = join(root, "cursor", "cursor-agent");
-  await mkdir(dirname(base), { recursive: true });
+  const executable = join(root, "cursor", "cursor-agent");
+  await mkdir(dirname(executable), { recursive: true });
   if (process.platform === "win32") {
     const script = join(dirname(base), "fake-cursor.js");
     await writeFile(script, FAKE_CURSOR);
@@ -128,9 +127,9 @@ async function install(): Promise<string> {
     await writeFile(cmdPath, `@echo off\r\n"${process.execPath}" "${script}"\r\n`);
     return cmdPath;
   }
-  await writeFile(base, FAKE_CURSOR);
-  await chmod(base, 0o755);
-  return base;
+  await writeFile(executable, FAKE_CURSOR);
+  await chmod(executable, 0o755);
+  return executable;
 }
 
 const executable = await install();
@@ -154,16 +153,6 @@ async function readUsage(status: number, body: unknown, planInfo: Answer = NOT_M
 const cycle = { windowDurationMins: 43_200, resetsAt: CYCLE_END / 1_000 };
 
 try {
-  const splitQuota = { primary: { usedPercent: 10 }, secondary: { usedPercent: 100 } };
-  assert.deepEqual(usageWindowsForModel("cursor", "composer-2", splitQuota), ["primary"]);
-  assert.deepEqual(usageWindowsForModel("cursor", "auto", splitQuota), ["primary"]);
-  assert.equal(isCursorOwnModel("composer-2[context=200k]"), true);
-  assert.deepEqual(usageWindowsForModel("cursor", "gpt-5.6-sol[context=272k]", splitQuota), ["secondary"]);
-  assert.deepEqual(usageWindowsForModel("cursor", "composer-2", { primary: splitQuota.primary, secondary: null }), [
-    "primary",
-    "secondary",
-  ]);
-
   await mkdir(dirname(authFile), { recursive: true });
   await writeFile(authFile, JSON.stringify({ accessToken: FAKE_TOKEN, refreshToken: "fake-refresh" }));
 

@@ -658,4 +658,5 @@ export const messages = {
   "mobile.chat.locationRequest.deniedTitle": "위치 접근이 꺼져 있어요",
   "mobile.chat.locationRequest.denied": "위치를 공유하려면 설정에서 OpenBot의 위치 접근을 허용하세요.",
   "mobile.chat.locationRequest.openSettings": "설정 열기",
+  "mobile.chat.liveVoice.sendNow": "지금 보내기",
 } as const satisfies PartialTranslation<typeof source>;

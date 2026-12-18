@@ -7,6 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { AGENT_PROVIDERS, decodeUsageTokens, type UsageTokens } from "@openbot/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
+import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-usage-metering-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-opencode-metering-"));
@@ -150,7 +151,7 @@ function protocol(): LogEntry[] {
   } catch {
     return [];
   }
-  return text
+  return completeLines(text)
     .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));

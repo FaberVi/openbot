@@ -676,4 +676,5 @@ export const messages = {
   "mobile.chat.locationRequest.deniedTitle": "El acceso a la ubicación está desactivado",
   "mobile.chat.locationRequest.denied": "Para compartir tu ubicación, permite que OpenBot la use en Ajustes.",
   "mobile.chat.locationRequest.openSettings": "Abrir Ajustes",
+  "mobile.chat.liveVoice.sendNow": "Enviar ahora",
 } as const satisfies PartialTranslation<typeof source>;

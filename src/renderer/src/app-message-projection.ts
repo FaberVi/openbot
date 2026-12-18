@@ -1,27 +1,29 @@
-import { feedbackSentIssue } from "@openbot/contracts/feedback";
+import { customWidgetEvent } from "@openbot/contracts/custom-widgets";
+import { feedbackRequest, feedbackSentIssue } from "@openbot/contracts/feedback";
 import { serverInstallEvent } from "@openbot/contracts/hosted-servers";
+import type { ConversationMessage, ConversationSearchPage, QueueDeliveryStatus } from "@openbot/contracts/ipc";
 import {
   AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE,
   AGENT_WELCOME_ITEM_TYPE,
   CHANNEL_RESUME_ITEM_TYPE,
-  type ClientAgentSummary,
   CONVERSATION_MEMORY_CHANGES_ITEM_TYPE,
   CONVERSATION_PLAN_ITEM_TYPE,
   CONVERSATION_SUBAGENTS_ITEM_TYPE,
-  type ConversationMessage,
-  type ConversationSearchPage,
+  dashboardPageEvent,
   hostedSiteConversationEvent,
-  isAgentStoredEmptyPreview,
   isChannelChangeMarker,
   isContextResetMarker,
+  isNoAnswerNotice,
   isPlanContinuationMarker,
+  isPlanStoppedNotice,
+  isTurnFailureNotice,
   isVaultChangeMarker,
   marketplaceSuggestionEvent,
   mcpSignInEvent,
   modelSwitchReason,
   parseConversationPlanText,
-  type QueueDeliveryStatus,
   replacedConversationPlans,
+  routineCardMessageId,
   routineConversationEvent,
   routineRunConversationEvent,
   settingLinkEvent,
@@ -29,9 +31,14 @@ import {
   skillConversationEvent,
   skillSuggestionEvent,
 } from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
 import { sourceText as englishSourceText } from "@openbot/i18n/source";
 import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
+import { isNextStepContinuationNotice } from "@openbot/team-client/conversation-visibility";
+import { meetWorkNote } from "@openbot/team-client/meet-transcript";
+
+export { toAgentProfile } from "@openbot/ui/features/agents/agent-profile";
+
+import { googleAppsStopEvent } from "@openbot/contracts/google-apps-stop-events";
 import type {
   AgentDeliveryMarkerStatus,
   AgentMessage,
@@ -53,48 +60,8 @@ function feedbackSentTitle(text: string): string {
   return "";
 }
 
-export function toAgentProfile(stored: ClientAgentSummary): AgentProfile {
-  return {
-    id: stored.id,
-    name: stored.name,
-    title: stored.title,
-    description: stored.description,
-    notifications: stored.notifications,
-    provider: stored.provider,
-    model: stored.model,
-    reasoningEffort: stored.reasoningEffort,
-    ...(stored.providerAccountId === undefined ? {} : { providerAccountId: stored.providerAccountId }),
-    ...(stored.access === undefined ? {} : { access: stored.access }),
-    ...(stored.computerUse === undefined ? {} : { computerUse: stored.computerUse }),
-    ...(stored.allowAutomation === undefined ? {} : { allowAutomation: stored.allowAutomation }),
-    ...(stored.allowNewChat === undefined ? {} : { allowNewChat: stored.allowNewChat }),
-    ...(stored.quickAcknowledgement === undefined ? {} : { quickAcknowledgement: stored.quickAcknowledgement }),
-    ...(stored.fastMode === undefined ? {} : { fastMode: stored.fastMode }),
-    ...(stored.ultrafast === undefined ? {} : { ultrafast: stored.ultrafast }),
-    ...(stored.ownBrowserSession === undefined ? {} : { ownBrowserSession: stored.ownBrowserSession }),
-    ...(stored.browserProfileId === undefined ? {} : { browserProfileId: stored.browserProfileId }),
-    ...(stored.busyMessageMode === undefined ? {} : { busyMessageMode: stored.busyMessageMode }),
-    ...(stored.taskLimit === undefined ? {} : { taskLimit: stored.taskLimit }),
-    ...(stored.backupModels === undefined ? {} : { backupModels: stored.backupModels }),
-    ...(stored.additionalFolders === undefined ? {} : { additionalFolders: stored.additionalFolders }),
-    ...(stored.excludedFolders === undefined ? {} : { excludedFolders: stored.excludedFolders }),
-    ...(stored.usageLimitReturn === undefined ? {} : { usageLimitReturn: stored.usageLimitReturn }),
-    ...(stored.pendingRuntime === undefined ? {} : { pendingRuntime: stored.pendingRuntime }),
-    threadId: stored.threadId,
-    workspacePath: stored.workspacePath,
-    avatarSeed: stored.avatarSeed,
-    avatarHue: stored.avatarHue,
-    ...(stored.avatarColor == null ? {} : { avatarColor: stored.avatarColor }),
-    ...(stored.chatColor === undefined ? {} : { chatColor: stored.chatColor }),
-    avatarUrl: stored.avatarUrl,
-    ...(stored.marketplaceSource === undefined ? {} : { marketplaceSource: stored.marketplaceSource }),
-    updatedAt: stored.updatedAt,
-    time: stored.updatedAt ? formatTime(stored.updatedAt) : currentText().t("chat.day.now"),
-    preview: cleanPreview(stored.preview),
-  };
-}
-
 function conversationMessageBody(message: ConversationMessage): string {
+  if (feedbackRequest(message)) return currentText().sourceText(message.text);
   return message.author === "user" ? message.text : cleanAgentMessageText(message.text);
 }
 
@@ -110,7 +77,7 @@ export async function collectThreadMessageMatches(
   for (let page = 0; page < THREAD_MESSAGE_SEARCH_PAGES; page += 1) {
     const result = await readPage(cursor);
     for (const { taskId, message } of result.results) {
-      if (!taskId) continue;
+      if (!taskId || isNextStepContinuationNotice(message)) continue;
       threads.add(taskId);
       matches.push({ threadId: taskId, body: conversationMessageBody(message) });
     }
@@ -130,6 +97,8 @@ export function toAgentMessage(message: ConversationMessage, ownerAgentId?: stri
   const subagents = message.itemType === CONVERSATION_SUBAGENTS_ITEM_TYPE ? message.subagents : undefined;
   const memoryChanges = message.author === "system" && message.itemType === CONVERSATION_MEMORY_CHANGES_ITEM_TYPE;
   const senderMember = message.author === "user" ? message.senderMember : undefined;
+  const body = conversationMessageBody(message);
+  const meetingRequest = meetWorkNote(message);
   const status =
     message.exchange || message.routine
       ? undefined
@@ -146,22 +115,25 @@ export function toAgentMessage(message: ConversationMessage, ownerAgentId?: stri
     id: message.id,
     ...(message.turnId === undefined ? {} : { turnId: message.turnId }),
     author: message.author === "user" ? "you" : "agent",
-    body: conversationMessageBody(message),
+    body: meetingRequest?.speaker ? meetingRequest.text : body,
+    ...(meetingRequest?.speaker ? { meetSpeaker: currentText().sourceText(meetingRequest.speaker) } : {}),
     time: formatMessageTime(message.createdAt),
     createdAt: message.createdAt,
     streaming: message.status === "streaming",
     ...(message.itemType === undefined ? {} : { itemType: message.itemType }),
     kind: message.questionPrompt
       ? "question"
-      : actionMarker
-        ? "action-marker"
-        : plan
-          ? "plan"
-          : subagents?.length
-            ? "subagents"
-            : memoryChanges
-              ? "memory-changes"
-              : "text",
+      : message.nearPayment
+        ? "near-payment"
+        : actionMarker
+          ? "action-marker"
+          : plan
+            ? "plan"
+            : subagents?.length
+              ? "subagents"
+              : memoryChanges
+                ? "memory-changes"
+                : "text",
     ...(exchangeSenderId === undefined ? {} : { senderAgentId: exchangeSenderId }),
     ...(senderMember === undefined ? {} : { senderMember }),
     ...(message.replyToMessageId === undefined ? {} : { replyToMessageId: message.replyToMessageId }),
@@ -172,8 +144,8 @@ export function toAgentMessage(message: ConversationMessage, ownerAgentId?: stri
     ...(message.videoGeneration === undefined ? {} : { videoGeneration: message.videoGeneration }),
     ...(message.questionPrompt === undefined ? {} : { questionPrompt: message.questionPrompt }),
     ...(message.uiBlock ? { uiBlock: message.uiBlock } : {}),
+    ...(message.nearPayment ? { nearPayment: message.nearPayment } : {}),
     ...(message.exchange === undefined ? {} : { exchange: message.exchange }),
-    ...(message.remoteSender === undefined ? {} : { remoteSender: message.remoteSender }),
     ...(message.reaction === undefined ? {} : { reaction: message.reaction }),
     reactions:
       message.reactions ?? (message.reaction ? [{ emoji: message.reaction, actor: { kind: "user" as const } }] : []),
@@ -231,6 +203,7 @@ export function toAgentMessages(
   ownerAgentId?: string,
   convert: (message: ConversationMessage, index: number) => AgentMessage = (message) =>
     toAgentMessage(message, ownerAgentId),
+  commentaryRow?: (message: ConversationMessage, index: number) => AgentMessage,
 ): AgentMessage[] {
   const result: AgentMessage[] = [];
   const thinkingByTurn = new Map<string, AgentMessage>();
@@ -239,6 +212,7 @@ export function toAgentMessages(
       continue;
     }
     if (message.itemType === AGENT_WELCOME_ITEM_TYPE || message.itemType === CHANNEL_RESUME_ITEM_TYPE) continue;
+    if (isNextStepContinuationNotice(message)) continue;
     if (message.author !== "assistant" || message.itemType !== "commentary") {
       result.push(convert(message, index));
       continue;
@@ -246,8 +220,9 @@ export function toAgentMessages(
 
     const key = message.turnId ?? message.id;
     const existing = thinkingByTurn.get(key);
+    const commentary = commentaryRow?.(message, index);
+    const text = commentary?.body ?? cleanAgentMessageText(message.text);
     if (existing) {
-      const text = cleanAgentMessageText(message.text);
       existing.items = [...(existing.items ?? []), text];
       existing.itemIds = [...(existing.itemIds ?? []), message.id];
       existing.itemCreatedAt = [...(existing.itemCreatedAt ?? []), message.createdAt];
@@ -257,13 +232,12 @@ export function toAgentMessages(
       continue;
     }
 
-    const text = cleanAgentMessageText(message.text);
     const thinking: AgentMessage = {
       id: `thinking:${key}`,
       ...(message.turnId === undefined ? {} : { turnId: message.turnId }),
       author: "agent",
       body: "",
-      time: formatMessageTime(message.createdAt),
+      time: commentary?.time ?? formatMessageTime(message.createdAt),
       createdAt: message.createdAt,
       streaming: message.status === "streaming",
       itemType: "commentary",
@@ -301,6 +275,7 @@ export function agentProfilesEqual(left: AgentProfile, right: AgentProfile): boo
     left.allowAutomation === right.allowAutomation &&
     left.allowNewChat === right.allowNewChat &&
     left.quickAcknowledgement === right.quickAcknowledgement &&
+    left.memory === right.memory &&
     left.fastMode === right.fastMode &&
     left.ultrafast === right.ultrafast &&
     left.ownBrowserSession === right.ownBrowserSession &&
@@ -312,6 +287,8 @@ export function agentProfilesEqual(left: AgentProfile, right: AgentProfile): boo
     left.avatarHue === right.avatarHue &&
     (left.avatarColor ?? null) === (right.avatarColor ?? null) &&
     left.chatColor === right.chatColor &&
+    left.liveVoice === right.liveVoice &&
+    left.spokenVoice === right.spokenVoice &&
     left.avatarUrl === right.avatarUrl &&
     marketplaceSourcesEqual(left.marketplaceSource, right.marketplaceSource) &&
     left.updatedAt === right.updatedAt &&
@@ -374,6 +351,7 @@ export function agentMessagesEqual(left: AgentMessage, right: AgentMessage): boo
     sameJson(left.imageGeneration, right.imageGeneration) &&
     sameJson(left.videoGeneration, right.videoGeneration) &&
     sameJson(left.uiBlock, right.uiBlock) &&
+    sameJson(left.nearPayment, right.nearPayment) &&
     sameJson(left.memoryChanges, right.memoryChanges) &&
     sameJson(left.trace, right.trace)
   );
@@ -467,7 +445,14 @@ function chatActionMarker(
     return { kind: "channel-change", text: message.text, timestamp: message.createdAt };
   if (isVaultChangeMarker(message)) return { kind: "vault-change", text: message.text, timestamp: message.createdAt };
   if (isPlanContinuationMarker(message))
-    return { kind: "plan-continuation", text: message.text, timestamp: message.createdAt };
+    return {
+      kind: "plan-continuation",
+      text: message.text,
+      stopped: isPlanStoppedNotice(message),
+      timestamp: message.createdAt,
+    };
+  if (isNoAnswerNotice(message) || isTurnFailureNotice(message))
+    return { kind: "no-answer", text: message.text, timestamp: message.createdAt };
   const signInProvider = signInFailureProvider(message);
   if (signInProvider)
     return { kind: "sign-in-failure", provider: signInProvider, text: message.text, timestamp: message.createdAt };
@@ -485,6 +470,14 @@ function chatActionMarker(
   if (suggestion) return { kind: "marketplace-suggestion", appId: suggestion.appId, timestamp: message.createdAt };
   const settingLink = settingLinkEvent(message);
   if (settingLink) return { kind: "setting-link", settingId: settingLink.settingId, timestamp: message.createdAt };
+  const googleAppsStop = googleAppsStopEvent(message);
+  if (googleAppsStop) return { kind: "google-apps-stop", ...googleAppsStop, timestamp: message.createdAt };
+  const customWidget = customWidgetEvent(message);
+  if (customWidget)
+    return { kind: "custom-widget", action: customWidget.action, name: message.text, timestamp: message.createdAt };
+  const dashboardPage = dashboardPageEvent(message);
+  if (dashboardPage)
+    return { kind: "dashboard-page", ...dashboardPage, title: message.text, timestamp: message.createdAt };
   const skillSuggestion = skillSuggestionEvent(message);
   if (skillSuggestion) return { ...skillSuggestion, kind: "skill-suggestion", timestamp: message.createdAt };
   const signIn = mcpSignInEvent(message);
@@ -515,6 +508,7 @@ function chatActionMarker(
     return {
       kind: "routine-run",
       sourceAgentId: ownerAgentId ?? null,
+      card: message.id === routineCardMessageId(routineRunEvent.runId),
       routineId: routineRunEvent.routineId,
       runId: routineRunEvent.runId,
       routineName: routineRunEvent.routineName,
@@ -526,6 +520,7 @@ function chatActionMarker(
     return {
       kind: "routine-run",
       sourceAgentId: ownerAgentId ?? null,
+      card: message.id === routineCardMessageId(message.routine.runId),
       routineId: message.routine.routineId,
       runId: message.routine.runId,
       routineName: message.routine.name,
@@ -605,22 +600,6 @@ export function withoutAgent<T>(values: Record<string, T>, agentId: string): Rec
   const next = { ...values };
   delete next[agentId];
   return next;
-}
-
-function cleanPreview(preview: string): string {
-  if (isAgentStoredEmptyPreview(preview)) return currentText().t("app.agent.noMessages");
-  const cleaned = markdownPreviewText(cleanAgentMessageText(preview))
-    .replace(/\binbox\s+at\s+zero\b[:,]?\s*/gi, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  return cleaned || currentText().t("app.agent.noMessages");
-}
-
-function formatTime(value: string): string {
-  const date = new Date(value);
-  const { t, format } = currentText();
-  if (Number.isNaN(date.getTime())) return t("chat.day.now");
-  return format.date(date, { hour: "2-digit", minute: "2-digit" });
 }
 
 export function formatMessageTime(value: string): string {

@@ -691,4 +691,5 @@ export const messages = {
   "mobile.chat.locationRequest.denied":
     "Erlaube OpenBot in den Einstellungen den Standortzugriff, um deinen Standort zu teilen.",
   "mobile.chat.locationRequest.openSettings": "Einstellungen öffnen",
+  "mobile.chat.liveVoice.sendNow": "Jetzt senden",
 } as const satisfies PartialTranslation<typeof source>;

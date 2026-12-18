@@ -1,22 +1,27 @@
 import type { VaultSaveInput, VaultSecretRequest, VaultState } from "@openbot/contracts/ipc";
-import { createStore } from "solid-js";
+import { createStore, reconcile } from "solid-js";
 import type { VaultCalls } from "../vault-port";
 
 export function createVaultStore(calls: VaultCalls) {
   const [state, setState] = createStore<{ vault: VaultState | undefined }>({ vault: undefined });
   let request = 0;
 
-  const show = (vault: VaultState) => {
+  const adopt = (vault: VaultState) =>
     request++;
     setState((draft) => {
-      draft.vault = vault;
+      if (draft.vault) reconcile(vault, "id")(draft.vault);
+      else draft.vault = vault;
     });
+
+  const show = (vault: VaultState) => {
+    request++;
+    adopt(vault);
   };
 
   async function refresh(): Promise<void> {
     const current = ++request;
     const vault = await calls.list();
-    if (current === request)
+    if (current === request) adopt(vault);
       setState((draft) => {
         draft.vault = vault;
       });

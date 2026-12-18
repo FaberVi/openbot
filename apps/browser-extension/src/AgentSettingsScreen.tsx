@@ -5,7 +5,7 @@ import type {
   ClientAgentModelOption,
   UpdateAgentAdminSettingsInput,
 } from "@openbot/contracts/ipc";
-import { toAgentProfile } from "@openbot/ui/features/agents/agent-profile";
+import { lookProfile } from "./agent-look";
 import AgentSettingsPanel from "@openbot/ui/features/conversation/AgentSettingsPanel";
 import { useText } from "@openbot/ui/text";
 import { createMemo, createStore, onSettled, Show } from "solid-js";
@@ -38,7 +38,7 @@ export function AgentSettingsScreen(props: {
     const agent = summary();
     if (!agent) return undefined;
     const color = props.workspace.state.colors[agent.id];
-    return toAgentProfile({ ...agent, avatarColor: color ?? null });
+    return agent ? lookProfile(agent, props.workspace.state) : undefined;
   });
   const autoApprove = createMemo(() =>
     state.admin ? state.admin.autoApprove || state.admin.autoApproveLocked : undefined,

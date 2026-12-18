@@ -156,7 +156,8 @@ export function StoreHomePanel() {
           onStartThread={() => undefined}
           onSelectHost={() => undefined}
           onSignOut={() => undefined}
-          sharing={null}
+          onOpenSettings={() => undefined}
+          sharing={false}
           canShare
           onShareTabs={() => undefined}
           onManageSharing={() => undefined}

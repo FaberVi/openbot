@@ -68,6 +68,7 @@ export interface ReadPendingApprovalInput {
 export interface RespondToApprovalInput {
   requestId: string | number;
   decision: "accept" | "decline";
+  scope?: "request";
 }
 
 export interface ApprovalAutomationPreference {
@@ -85,7 +86,8 @@ export function isApprovalAutomationPreference(value: unknown): value is Approva
   if (!isDynamicRecord(value.autoApproveOverrides)) return false;
   const entries = Object.entries(value.autoApproveOverrides);
   return (
-    entries.length <= INPUT_LIMITS.agents && entries.every(([id, enabled]) => isIdentifier(id) && isBoolean(enabled))
+    entries.length <= INPUT_LIMITS.hostAgents &&
+    entries.every(([id, enabled]) => isIdentifier(id) && isBoolean(enabled))
   );
 }
 

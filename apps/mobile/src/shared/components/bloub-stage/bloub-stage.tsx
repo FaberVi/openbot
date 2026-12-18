@@ -80,7 +80,7 @@ function StageCaption({
   // and the old ones finished their exit together.
   return (
     <Animated.View
-      key="bloub-status-line"
+      key={`status-${caption.text}`}
       entering={enter}
       exiting={exit}
       pointerEvents="none"

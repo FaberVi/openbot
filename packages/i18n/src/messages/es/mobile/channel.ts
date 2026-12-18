@@ -24,6 +24,10 @@ export const messages = {
   "mobile.channel.task.reassign": "Reasignar",
   "mobile.channel.task.cancel": "Cancelar tarea",
   "mobile.channel.loadFailed": "No se pudieron cargar los canales. Inténtalo de nuevo.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} se pasaron esta tarea demasiadas veces. Se detuvo para evitar un bucle.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "Los miembros se pasaron esta tarea demasiadas veces. Se detuvo para evitar un bucle.",
   "mobile.channel.actions.historyStale": "La tarea cambió, pero no se pudo actualizar el historial del chat.",
   "mobile.channel.actions.refreshFailed": "No se pudo actualizar el historial de la tarea. Inténtalo de nuevo.",
   "mobile.channel.actions.changeFailed": "No se pudo cambiar esta tarea. Inténtalo de nuevo.",
@@ -44,6 +48,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "En espera: {name} está trabajando en {channel}",
   "mobile.channel.chat.waitFull": "En espera: {name} empieza cuando termine una tarea en curso",
   "mobile.channel.records.connect": "Conéctate al servidor para editar este canal.",
+  "mobile.channel.chat.waitPlace": "En espera: {name} empieza cuando haya un lugar libre. Trabajando ahora: {working}",
+  "mobile.channel.chat.waitFolder": "En espera: {holder} usa la carpeta {folder} antes que {name}",
+  "mobile.channel.chat.waitBrowser": "En espera: {holder} usa el navegador antes que {name}",
+  "mobile.channel.chat.waitLimit": "En espera: {name} alcanzó su límite de uso",
+  "mobile.channel.chat.waitLimitReset": "En espera: {name} alcanzó su límite de uso hasta {reset}",
+  "mobile.channel.chat.waitWork": "En espera: {name} empieza cuando termine su trabajo actual",
   "mobile.channel.records.loadFailed": "No se pudieron cargar los ajustes del canal.",
   "mobile.channel.records.gone": "Este elemento ya no está disponible.",
   "mobile.channel.records.enabled": "Activada",

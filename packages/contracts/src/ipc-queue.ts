@@ -38,8 +38,7 @@ export interface QueueDelivery {
   sender:
     | { kind: "user" }
     | { kind: "agent"; agentId: string }
-    | { kind: "routine"; routineId: string; runId: string; routineName: string; scheduledFor: string }
-    | { kind: "remote-agent"; agentId: string; agentName: string; linkId: string; serverName: string };
+    | { kind: "routine"; routineId: string; runId: string; routineName: string; scheduledFor: string };
   text: string;
   attachments: AttachmentSummary[];
   replyToMessageId: string | null;
@@ -53,6 +52,15 @@ export interface QueueDelivery {
   steerFallback?: QueueSteerFallback;
 }
 
+export function isTeammateRequest(delivery: QueueDelivery): boolean {
+  return (
+    delivery.sender.kind === "agent" &&
+    delivery.sender.agentId !== delivery.recipientAgentId &&
+    delivery.expectsReply !== false &&
+    !delivery.replyToMessageId
+  );
+}
+
 export function isQueuedAgentReply(delivery: QueueDelivery): boolean {
   return (
     delivery.status === "queued" &&
@@ -60,6 +68,10 @@ export function isQueuedAgentReply(delivery: QueueDelivery): boolean {
     delivery.replyToMessageId !== null &&
     delivery.expectsReply === false
   );
+}
+
+export function queuedMessageRunsInNewThread(delivery: QueueDelivery): boolean {
+  return delivery.sender.kind === "user";
 }
 
 export function routineRunsTurn(
@@ -103,14 +115,6 @@ function isQueueSender(value: unknown): value is QueueDelivery["sender"] {
   if (!isDynamicRecord(value)) return false;
   if (value.kind === "user") return true;
   if (value.kind === "agent") return isIdentifier(value.agentId);
-  if (value.kind === "remote-agent") {
-    return (
-      isIdentifier(value.agentId) &&
-      isIdentifier(value.linkId) &&
-      isBoundedString(value.agentName, INPUT_LIMITS.agentName) &&
-      isBoundedString(value.serverName, INPUT_LIMITS.agentName)
-    );
-  }
   return (
     value.kind === "routine" &&
     isIdentifier(value.routineId) &&

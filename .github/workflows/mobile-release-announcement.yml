@@ -105,10 +105,12 @@ jobs:
           DISPATCHED_STORES: ${{ inputs.stores }}
           DISPATCHED_AGAIN: ${{ inputs.again }}
         run: |
-          if [[ -n "$DISPATCHED_VERSION" ]]; then
-            again=()
-            [[ "$DISPATCHED_AGAIN" == "true" ]] && again=(--again)
-            bun scripts/discord-mobile-release-announcement.ts announce --version "$DISPATCHED_VERSION" --stores "$DISPATCHED_STORES" "${again[@]}"
+          if [[ -z "$DISPATCHED_VERSION" ]]; then
+            exec bun scripts/discord-mobile-release-announcement.ts announce
+          fi
+          again=()
+          [[ "$DISPATCHED_AGAIN" == "true" ]] && again=(--again)
+          bun scripts/discord-mobile-release-announcement.ts announce --version "$DISPATCHED_VERSION" --stores "$DISPATCHED_STORES" "${again[@]}"
           else
             bun scripts/discord-mobile-release-announcement.ts announce
           fi

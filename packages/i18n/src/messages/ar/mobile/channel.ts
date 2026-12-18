@@ -31,6 +31,10 @@ export const messages = {
   "mobile.channel.task.reassign": "إعادة التعيين",
   "mobile.channel.task.cancel": "إلغاء المهمة",
   "mobile.channel.loadFailed": "تعذّر تحميل القنوات. حاول مرة أخرى.",
+  "mobile.channel.task.assignmentLoop":
+    "تبادل {names} هذه المهمة فيما بينهم مرات كثيرة جدًا. توقفت لمنع تكرارها بلا نهاية.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "تبادل الأعضاء هذه المهمة فيما بينهم مرات كثيرة جدًا. توقفت لمنع تكرارها بلا نهاية.",
   "mobile.channel.actions.historyStale": "تم تغيير المهمة، لكن تعذّر تحديث سجل الدردشة.",
   "mobile.channel.actions.refreshFailed": "تعذّر تحديث سجل المهمة. حاول مرة أخرى.",
   "mobile.channel.actions.changeFailed": "تعذّر تغيير هذه المهمة. حاول مرة أخرى.",
@@ -50,6 +54,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "في الانتظار - {name} يعمل في {channel}",
   "mobile.channel.chat.waitFull": "في الانتظار - يبدأ {name} عند انتهاء مهمة قيد التشغيل",
   "mobile.channel.records.connect": "اتصل بالخادم لتعديل هذه القناة.",
+  "mobile.channel.chat.waitPlace": "في الانتظار - يبدأ {name} عندما يتوفر مكان. يعمل الآن: {working}",
+  "mobile.channel.chat.waitFolder": "في الانتظار - يستخدم {holder} المجلد {folder} قبل {name}",
+  "mobile.channel.chat.waitBrowser": "في الانتظار - يستخدم {holder} المتصفح قبل {name}",
+  "mobile.channel.chat.waitLimit": "في الانتظار - وصل {name} إلى حد الاستخدام",
+  "mobile.channel.chat.waitLimitReset": "في الانتظار - وصل {name} إلى حد الاستخدام حتى {reset}",
+  "mobile.channel.chat.waitWork": "في الانتظار - يبدأ {name} عند انتهاء عمله الحالي",
   "mobile.channel.records.loadFailed": "تعذّر تحميل إعدادات القناة.",
   "mobile.channel.records.gone": "هذا العنصر لم يعد متاحًا.",
   "mobile.channel.records.enabled": "مفعّلة",

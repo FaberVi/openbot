@@ -1,5 +1,9 @@
 import UIKit
 
+#if canImport(OpenBotShortcuts)
+  internal import OpenBotShortcuts
+#endif
+
 /// What happened to a message of the Send Message shortcut.
 enum ShortcutSendOutcome: String {
   case sent
@@ -44,6 +48,13 @@ enum ShortcutMessageSender {
     on server: ShortcutDirectory.Server,
     session: ShortcutSession
   ) async -> ShortcutSendOutcome {
+    let clientMessageId = UUID().uuidString
+    let deadline = Date().addingTimeInterval(limit)
+    if UIApplication.shared.applicationState != .background,
+      let outcome = await sendInApp(text: text, to: agent, clientMessageId: clientMessageId)
+    {
+      return outcome
+    }
     // The web view is in a window. An app that iOS started for the shortcut has none, so it gets one
     // that never shows.
     let window = UIApplication.shared.connectedScenes
@@ -59,7 +70,7 @@ enum ShortcutMessageSender {
       "agentId": agent.id,
       "text": text,
       "files": [[String: String]](),
-      "clientMessageId": UUID().uuidString,
+      "clientMessageId": clientMessageId,
       "timezone": TimeZone.current.identifier,
     ]
     return await withCheckedContinuation { continuation in
@@ -77,9 +88,27 @@ enum ShortcutMessageSender {
         }
       }
       Task { @MainActor in
-        try? await Task.sleep(nanoseconds: UInt64(limit * 1_000_000_000))
+        let remaining = max(0, deadline.timeIntervalSinceNow)
+        try? await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000))
         result.finish(.unconfirmed)
       }
     }
+  }
+
+  private static func sendInApp(
+    text: String,
+    to agent: ShortcutDirectory.Agent,
+    clientMessageId: String
+  ) async -> ShortcutSendOutcome? {
+    let payload = shortcutPayload([
+      "serverId": agent.serverId,
+      "agentId": agent.id,
+      "text": text,
+      "clientMessageId": clientMessageId,
+    ])
+    guard let answer = await ShortcutBridge.shared.send(payload, limit: limit), answer != "declined" else {
+      return nil
+    }
+    return ShortcutSendOutcome(rawValue: answer) ?? .unconfirmed
   }
 }

@@ -93,6 +93,8 @@ const HUE_COLORS: Readonly<Record<AvatarHue, string>> = {
 
 export const AVATAR_EXPRESSIONS: readonly ExpressionId[] = EXPRESSIONS.map((option) => option.id);
 
+export { plushExpression as plushAvatarExpression } from "@norbert_bodziony/bloub/plush/appearance";
+
 export const AVATAR_HUE_CHOICES: ReadonlyArray<{ hue: AvatarHue; label: string }> = [
   { hue: 0, label: "Red" },
   { hue: 30, label: "Orange" },
@@ -170,6 +172,7 @@ export function bloubAvatarProfile(
     shape: silhouette,
     expression,
     color: color ?? (hue === null ? colorHex(automaticColor(seed)) : HUE_COLORS[hue]),
+    color: avatarHeadColor(seed, hue, color),
   };
 }
 
@@ -179,6 +182,7 @@ export function avatarHueSwatch(hue: AvatarHue): string {
 
 export function avatarHeadColor(seed: string, hue: AvatarHue | null, color: AvatarColor | null = null): string {
   return bloubAvatarProfile(seed, hue, color).color;
+  return color ?? (hue === null ? colorHex(automaticColor(seed)) : HUE_COLORS[hue]);
 }
 
 export type ServerPlushColor = (typeof AUTOMATIC_COLORS)[number];

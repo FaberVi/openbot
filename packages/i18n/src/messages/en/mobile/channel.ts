@@ -23,6 +23,10 @@ export const messages = defineMessages("mobile.channel", {
   "mobile.channel.task.reassign": "Reassign",
   "mobile.channel.task.cancel": "Cancel task",
   "mobile.channel.loadFailed": "Could not load channels. Try again.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} passed this task between them too many times. It stopped to prevent a loop.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "The members passed this task between them too many times. It stopped to prevent a loop.",
   "mobile.channel.actions.historyStale": "The task was changed, but chat history could not refresh.",
   "mobile.channel.actions.refreshFailed": "Could not refresh task history. Try again.",
   "mobile.channel.actions.changeFailed": "Could not change this task. Try again.",
@@ -42,6 +46,12 @@ export const messages = defineMessages("mobile.channel", {
   "mobile.channel.chat.waitBusy": "Waiting - {name} is working in {channel}",
   "mobile.channel.chat.waitFull": "Waiting - {name} starts when a running task ends",
   "mobile.channel.records.connect": "Connect to the server to edit this channel.",
+  "mobile.channel.chat.waitPlace": "Waiting - {name} starts when a place is free. Working now: {working}",
+  "mobile.channel.chat.waitFolder": "Waiting - {holder} uses the folder {folder} before {name}",
+  "mobile.channel.chat.waitBrowser": "Waiting - {holder} uses the browser before {name}",
+  "mobile.channel.chat.waitLimit": "Waiting - {name} is at its usage limit",
+  "mobile.channel.chat.waitLimitReset": "Waiting - {name} is at its usage limit until {reset}",
+  "mobile.channel.chat.waitWork": "Waiting - {name} starts when its current work ends",
   "mobile.channel.records.loadFailed": "Could not load channel settings.",
   "mobile.channel.records.gone": "This item is no longer available.",
   "mobile.channel.records.enabled": "Enabled",

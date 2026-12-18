@@ -1,4 +1,4 @@
-import { Clock3, MessageCircleQuestionMark, MousePointer2, ShieldCheck, X } from "@openbot/ui";
+import { Check, Clock3, MessageCircleQuestionMark, MousePointer2, ShieldCheck, X } from "@openbot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 import type { AvatarMood } from "../../bloub-avatar";
@@ -237,7 +237,7 @@ export function SidebarAgentIndicator(props: { state: () => SidebarAgentState | 
             </Show>
             <Show when={current().kind === "responded"}>
               <svg viewBox="0 0 12 12">
-                <title>{t("sidebar.state.responded")}</title>
+              <Check aria-label={t("sidebar.state.responded")} />
                 <path d="m3 6.2 1.8 1.8L9 3.8" />
               </svg>
             </Show>
@@ -290,7 +290,7 @@ export function SidebarWaitIcon(props: { reason: SidebarWaitReason }) {
 export function SidebarWaitChip(props: { reason: SidebarWaitReason }) {
   const { t } = useText();
   return (
-    <span class="agent-row-wait-chip">
+    <span class="agent-row-wait-chip" data-labeled="">
       <SidebarWaitIcon reason={props.reason} />
       <span class="agent-row-wait-chip-label">{t(SIDEBAR_WAIT_ACTION[props.reason])}</span>
     </span>
@@ -303,7 +303,7 @@ export function SidebarWaitTooltip(props: {
   name?: string | undefined;
   children: JSX.Element;
 }) {
-  const { t } = useText();
+  const { t, sourceText } = useText();
   return (
     <SidebarRowTooltip
       openDelay={SIDEBAR_WAIT_TOOLTIP_OPEN_DELAY}
@@ -323,7 +323,7 @@ export function SidebarWaitTooltip(props: {
             {t(SIDEBAR_WAIT_TITLE[props.wait.reason])}
           </span>
           <Show when={props.wait.detail}>
-            {(detail) => <span class="sidebar-wait-tooltip-detail">{detail()}</span>}
+            {(detail) => <span class="sidebar-wait-tooltip-detail">{sourceText(detail())}</span>}
           </Show>
           <span class="sidebar-wait-tooltip-hint">{t(SIDEBAR_WAIT_HINT[props.wait.reason])}</span>
         </>

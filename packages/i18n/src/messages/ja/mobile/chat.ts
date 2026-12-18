@@ -664,4 +664,5 @@ export const messages = {
   "mobile.chat.locationRequest.deniedTitle": "位置情報へのアクセスがオフです",
   "mobile.chat.locationRequest.denied": "位置情報を共有するには、設定で OpenBot に位置情報の使用を許可してください。",
   "mobile.chat.locationRequest.openSettings": "設定を開く",
+  "mobile.chat.liveVoice.sendNow": "今すぐ送信",
 } as const satisfies PartialTranslation<typeof source>;

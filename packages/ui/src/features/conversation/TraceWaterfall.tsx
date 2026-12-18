@@ -5,6 +5,7 @@ import { Badge } from "../../badge";
 import { Button, IconButton } from "../../button";
 import { Dialog } from "../../complex";
 import { createScrollFades } from "../../components/createScrollFades";
+import type { TraceSpan, TraceSpanIcon, TraceSpanKind } from "../../data";
 import { createDigitRoll } from "../../digit-roll";
 import { DigitRuns } from "../../digit-runs";
 import { Input } from "../../form";
@@ -26,7 +27,7 @@ import {
   RotateCcw,
   Search,
   Sparkles,
-  Square,
+  Stop,
   Workflow,
   X,
 } from "../../icons";
@@ -54,6 +55,7 @@ export interface TraceSpan {
   cachedInput?: number;
   costUsd?: number;
 }
+export type { TraceSpan, TraceSpanIcon, TraceSpanKind } from "../../data";
 
 export type TraceKeyboard = "mac" | "pc";
 
@@ -807,7 +809,7 @@ export function TraceWaterfall(props: TraceWaterfallProps) {
           </IconButton>
           <Show when={state.replay !== null}>
             <IconButton label={t("chat.trace.stopReplay")} variant="ghost" size="icon-sm" onClick={stopReplay}>
-              <Square />
+              <Stop />
             </IconButton>
           </Show>
           <Select<SpeedLevel>

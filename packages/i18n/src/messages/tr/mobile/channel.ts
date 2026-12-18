@@ -27,6 +27,10 @@ export const messages = {
   "mobile.channel.task.reassign": "Yeniden ata",
   "mobile.channel.task.cancel": "Görevi iptal et",
   "mobile.channel.loadFailed": "Kanallar yüklenemedi. Tekrar deneyin.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} bu görevi birbirine çok fazla kez aktardı. Döngüyü önlemek için durduruldu.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "Üyeler bu görevi birbirine çok fazla kez aktardı. Döngüyü önlemek için durduruldu.",
   "mobile.channel.actions.historyStale": "Görev değiştirildi, ancak sohbet geçmişi yenilenemedi.",
   "mobile.channel.actions.refreshFailed": "Görev geçmişi yenilenemedi. Tekrar deneyin.",
   "mobile.channel.actions.changeFailed": "Bu görev değiştirilemedi. Tekrar deneyin.",
@@ -47,6 +51,12 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "Bekliyor - {name} {channel} kanalında çalışıyor",
   "mobile.channel.chat.waitFull": "Bekliyor - {name}, devam eden bir görev bitince başlayacak",
   "mobile.channel.records.connect": "Bu kanalı düzenlemek için sunucuya bağlanın.",
+  "mobile.channel.chat.waitPlace": "Bekliyor - {name}, yer açılınca başlayacak. Şu an çalışanlar: {working}",
+  "mobile.channel.chat.waitFolder": "Bekliyor - {folder} klasörünü önce {holder}, sonra {name} kullanacak",
+  "mobile.channel.chat.waitBrowser": "Bekliyor - tarayıcıyı önce {holder}, sonra {name} kullanacak",
+  "mobile.channel.chat.waitLimit": "Bekliyor - {name} kullanım sınırına ulaştı",
+  "mobile.channel.chat.waitLimitReset": "Bekliyor - {name}, {reset} saatine kadar kullanım sınırında",
+  "mobile.channel.chat.waitWork": "Bekliyor - {name}, mevcut işi bitince başlayacak",
   "mobile.channel.records.loadFailed": "Kanal ayarları yüklenemedi.",
   "mobile.channel.records.gone": "Bu öge artık mevcut değil.",
   "mobile.channel.records.enabled": "Etkin",

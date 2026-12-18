@@ -9,10 +9,6 @@ import {
 import * as Crypto from "expo-crypto";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
-import type { LucideIcon } from "lucide-react-native";
-import ImagePlus from "lucide-react-native/icons/image-plus";
-import RotateCcw from "lucide-react-native/icons/rotate-ccw";
-import Trash2 from "lucide-react-native/icons/trash";
 import { type ReactNode, useRef, useState } from "react";
 import { View } from "react-native";
 import { ChoiceCell, HUE_LABELS } from "@/features/agents/components/agent-appearance-picker";
@@ -20,7 +16,9 @@ import type { MobileAgent } from "@/features/workspace/model/workspace-types";
 import { SaveError } from "@/shared/components/save-error";
 import { haptics } from "@/shared/lib/haptics";
 import { pickAvatarPhoto } from "@/shared/lib/pick-avatar-photo";
+import { useSaveFailure } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
+import { ImagePlus, type OpenBotIcon, RotateCcw, Trash2 } from "@/shared/ui/icons";
 import { CHANNEL_ICONS, DEFAULT_CHANNEL_ICON_HUE, knownChannelIcon } from "../model/channel-icons";
 import type { MobileChannelStore } from "../model/channel-store";
 import { ChannelAvatar, ChannelIconTile } from "./channel-avatar";
@@ -46,6 +44,7 @@ export function ChannelPictureEditor({
   const { t, errorMessage } = useText();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { failure, fail, clear } = useSaveFailure();
   const lock = useRef(false);
   const icon = knownChannelIcon(channel.icon);
   const hasImage = Boolean(channel.imageUrl);
@@ -58,12 +57,13 @@ export function ChannelPictureEditor({
     lock.current = true;
     setBusy(true);
     setError(null);
+    clear();
     try {
       await action();
       void haptics.notification("success");
     } catch (cause) {
       void haptics.notification("error");
-      setError(errorMessage(cause, t("mobile.channel.form.saveFailed")));
+      fail(cause, errorMessage(cause, t("mobile.channel.form.saveFailed")));
     } finally {
       lock.current = false;
       setBusy(false);
@@ -181,7 +181,7 @@ export function ChannelPictureEditor({
           ))}
         </View>
       </PictureSection>
-      <SaveError error={error} />
+      <SaveError failure={failure} />
     </View>
   );
 }
@@ -208,7 +208,7 @@ function IconAction({
   small = false,
 }: {
   label: string;
-  icon: LucideIcon;
+  icon: OpenBotIcon;
   disabled: boolean;
   onPress: () => void;
   small?: boolean;

@@ -3,11 +3,13 @@ import { Typography } from "heroui-native";
 import { useEffect, useRef, useState } from "react";
 import { useMobileWorkspace } from "@/features/workspace/context/mobile-workspace-context";
 import { showsOnline } from "@/features/workspace/model/server-status";
+import { SaveError } from "@/shared/components/save-error";
 import { SheetCloseAction } from "@/shared/components/sheet-close-action";
 import { SheetFormField } from "@/shared/components/sheet-form-field";
 import { SheetSaveAction } from "@/shared/components/sheet-save-action";
 import { SheetScrollView } from "@/shared/components/sheet-scroll-view";
 import { haptics } from "@/shared/lib/haptics";
+import { useSaveFailure } from "@/shared/lib/save-failure";
 import { useText } from "@/shared/lib/text";
 import { useDiscardGuard } from "@/shared/lib/use-discard-guard";
 
@@ -28,6 +30,7 @@ export function SectionFormScreen() {
   const [saving, setSaving] = useState(false);
   const [finished, setFinished] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { failure, fail, clear } = useSaveFailure();
   const pending = useRef(false);
   const dirty = name.trim() !== initialName;
   const available =
@@ -45,6 +48,7 @@ export function SectionFormScreen() {
     pending.current = true;
     setSaving(true);
     setError(null);
+    clear();
     try {
       await mutateSidebarLayout(
         serverId,
@@ -61,7 +65,7 @@ export function SectionFormScreen() {
       setFinished(true);
     } catch (cause) {
       void haptics.notification("error");
-      setError(errorMessage(cause, t("mobile.agent.sectionForm.saveFailed")));
+      fail(cause, errorMessage(cause, t("mobile.agent.sectionForm.saveFailed")));
       pending.current = false;
       setSaving(false);
     }
@@ -104,6 +108,7 @@ export function SectionFormScreen() {
         <Typography.Paragraph className="text-muted">{t("mobile.agent.sectionForm.unavailable")}</Typography.Paragraph>
       ) : null}
       {error ? <Typography.Paragraph className="text-danger-text">{error}</Typography.Paragraph> : null}
+      <SaveError failure={failure} />
     </SheetScrollView>
   );
 }

@@ -2,9 +2,6 @@ import { AVATAR_COLOR_CHOICES, type AvatarColorChoice, isAvatarColorChoice } fro
 import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
-import ChevronLeft from "lucide-react-native/icons/chevron-left";
-import ChevronRight from "lucide-react-native/icons/chevron-right";
-import Dices from "lucide-react-native/icons/dices";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { Pressable, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -27,6 +24,7 @@ import { STEP_TOP_GAP, StepHeader } from "@/features/onboarding/components/onboa
 import { haptics } from "@/shared/lib/haptics";
 import { SPLASH_EASE_OUT } from "@/shared/lib/splash-motion";
 import { useText } from "@/shared/lib/text";
+import { ChevronLeft, ChevronRight, Dices } from "@/shared/ui/icons";
 
 const SWIPE_DISTANCE = 70;
 const SWIPE_VELOCITY = 600;

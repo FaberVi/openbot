@@ -102,6 +102,14 @@ export function SidebarSectionHeader(headerProps: { sectionId: string; name: str
             }
             onDragEnd={stopSidebarDragging}
           >
+            <Show when={custom()}>
+              <Show
+                when={collapsed() || empty()}
+                fallback={<FolderOpen class="sidebar-folder-icon size-4" aria-hidden="true" />}
+              >
+                <Folder class="sidebar-folder-icon size-4" aria-hidden="true" />
+              </Show>
+            </Show>
             <span
               class="sidebar-section-name"
               title={custom() ? sectionLabel(headerProps.sectionId) : headerProps.name}
@@ -127,10 +135,10 @@ export function SidebarSectionHeader(headerProps: { sectionId: string; name: str
               <Show
                 when={custom()}
                 fallback={
-                  <ChevronDown
-                    class={`sidebar-section-chevron size-4${collapsed() ? " sidebar-section-chevron-collapsed" : ""}`}
-                    aria-hidden="true"
-                  />
+              <ChevronDown
+                class={`sidebar-section-chevron size-4${collapsed() ? " sidebar-section-chevron-collapsed" : ""}`}
+                aria-hidden="true"
+              />
                 }
               >
                 <Show

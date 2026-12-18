@@ -1,5 +1,4 @@
 import {
-  AudioLines,
   CircleDot,
   DropdownMenu,
   File,
@@ -7,6 +6,7 @@ import {
   MessageCircleQuestionMark,
   Plus,
   Puzzle,
+  Scan,
 } from "@openbot/ui";
 import { useText } from "@openbot/ui/text";
 import { createSignal, Show } from "solid-js";
@@ -19,10 +19,10 @@ export interface ComposerAddMenuProps {
   disabled: boolean;
   attachDisabled?: boolean | undefined;
   onAttach?: (() => void) | undefined;
+  onAskScreen?: (() => void) | undefined;
   onPickSkill?: (() => void) | undefined;
   onTeach?: (() => void) | undefined;
   onSideQuestion?: (() => void) | undefined;
-  onVoice?: (() => void) | undefined;
   newChat?:
     | {
         agent: Pick<AgentProfile, "name" | "avatarSeed" | "avatarHue" | "avatarUrl">;
@@ -75,6 +75,14 @@ export function ComposerAddMenu(props: ComposerAddMenuProps) {
                 <span>{t("composer.add.files")}</span>
               </DropdownMenu.Item>
             </Show>
+            <Show when={props.onAskScreen}>
+              {(ask) => (
+                <DropdownMenu.Item onSelectAfterClose={() => ask()()}>
+                  <Scan aria-hidden="true" />
+                  <span>{t("agent.screenAsk.title")}</span>
+                </DropdownMenu.Item>
+              )}
+            </Show>
             <Show when={props.onPickSkill}>
               <DropdownMenu.Item
                 onPointerDown={(event) => {
@@ -96,10 +104,10 @@ export function ComposerAddMenu(props: ComposerAddMenuProps) {
                 </DropdownMenu.Item>
               )}
             </Show>
-            <Show when={props.onSideQuestion}>
+            <Show when={props.onSideQuestion || props.newChat}>
               {(open) => (
                 <>
-                  <DropdownMenu.Separator />
+              <DropdownMenu.Separator />
                   <DropdownMenu.Item
                     onSelectAfterClose={() => {
                       requestAnimationFrame(() => open()());
@@ -111,15 +119,15 @@ export function ComposerAddMenu(props: ComposerAddMenuProps) {
                 </>
               )}
             </Show>
-            <Show when={props.onVoice}>
+            <Show when={props.onSideQuestion}>
               {(open) => (
                 <DropdownMenu.Item
                   onSelectAfterClose={() => {
                     requestAnimationFrame(() => open()());
                   }}
                 >
-                  <AudioLines aria-hidden="true" />
-                  <span>{t("conversation.sidePanel.pane.voice")}</span>
+                  <MessageCircleQuestionMark aria-hidden="true" />
+                  <span>{t("conversation.sidePanel.pane.question")}</span>
                 </DropdownMenu.Item>
               )}
             </Show>
@@ -127,13 +135,13 @@ export function ComposerAddMenu(props: ComposerAddMenuProps) {
               {(newChat) => (
                 <>
                   <DropdownMenu.Separator />
-                  <DropdownMenu.Item
-                    disabled={newChat().disabled ?? false}
-                    onSelectAfterClose={() => setConfirmingNewChat(true)}
-                  >
-                    <MessageCirclePlus aria-hidden="true" />
-                    <span>{t("composer.newChat.action")}</span>
-                  </DropdownMenu.Item>
+                <DropdownMenu.Item
+                  disabled={newChat().disabled ?? false}
+                  onSelectAfterClose={() => setConfirmingNewChat(true)}
+                >
+                  <MessageCirclePlus aria-hidden="true" />
+                  <span>{t("composer.newChat.action")}</span>
+                </DropdownMenu.Item>
                 </>
               )}
             </Show>

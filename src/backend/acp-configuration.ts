@@ -10,7 +10,7 @@ import { sourceText } from "@openbot/i18n/source";
 import { createOpenBotLogger } from "@openbot/logging";
 import { Effect, Exit, Fiber, Schedule, type Scope, Semaphore } from "effect";
 import type { AcpConnection } from "./acp-connection";
-import { type AgentProvider, ProviderModelNotOfferedError } from "./agent-client";
+import { type AgentProvider, ProviderModelNotOfferedError, ProviderSettingsConflictError } from "./agent-client";
 import { isRecord } from "./protocol";
 import {
   type ProviderClientOperationError,
@@ -30,6 +30,10 @@ const MODEL_REASONING_CLEANUP_MS = 1_000;
 const MODEL_DISCOVERY_RETURN_MS = 250;
 
 const PROBE_START_RETRY_MS = 1_000;
+
+const CONFIG_CONFLICT_RETRIES = 2;
+
+const CONFIG_CONFLICT_RETRY_MS = 250;
 
 export interface AcpModel {
   id: string;
@@ -60,8 +64,11 @@ export interface AcpConfigurationOptions {
   processWideModel?: boolean;
   setsConfigOnlyOnChange?: boolean;
   modelSetUnsaved?: ((error: RequestError) => boolean) | undefined;
+  modelNotOffered?: ((error: RequestError) => boolean) | undefined;
+  listedModelRefused?: ((error: RequestError) => boolean) | undefined;
   modelConfigId?: string | undefined;
   configSetUnsaved?: ((error: RequestError) => boolean) | undefined;
+  configConflict?: ((error: unknown) => boolean) | undefined;
   keepProbeSession?: () => boolean;
   probeCloseDelayMs?: number | undefined;
   effortCategories?: readonly string[] | undefined;
@@ -80,7 +87,7 @@ function isEffortOption(option: SessionConfigOption, categories: readonly string
 }
 
 export class AcpConfiguration {
-  #processModel: { connection: ClientSideConnection; value: string; params: Map<string, string> } | null = null;
+  #processModel: { connection: ClientSideConnection; value: string } | null = null;
   #modelSetsInFlight = 0;
   #modelSetsOverlapped = false;
   #modelSetTimedOut: ClientSideConnection | null = null;
@@ -242,15 +249,7 @@ export class AcpConfiguration {
     const listed = availableModels(probe).length > 0 && !grouped;
     const withoutEfforts =
       !!option && listed && !this.options.processWideModel && listsModelsWithoutEfforts(probe, option);
-    const cursorParameterEfforts =
-      this.options.provider === "cursor" &&
-      option !== undefined &&
-      listed &&
-      !thoughtLevelOption(probe.configOptions ?? []) &&
-      !selectValues(option).every((entry) => modelIdFixesReasoning(entry.value));
-    if (!option || (listed && !withoutEfforts && !cursorParameterEfforts)) {
-      return yield* providerSync(() => speedVariants(models, probe.configOptions ?? []));
-    }
+    if (!option || (listed && !withoutEfforts)) return yield* providerSync(() => models);
     const opening = grouped ? (listedCurrentModel(probe) ?? option.currentValue) : option.currentValue;
     const sweepEnd = Math.min(Date.now() + MODEL_REASONING_PROBE_BUDGET_MS, deadline - MODEL_REASONING_CLEANUP_MS);
     const startedAt = performance.now();
@@ -260,58 +259,23 @@ export class AcpConfiguration {
     if (this.#answeredEfforts?.connection !== connection) this.#answeredEfforts = { connection, models: new Map() };
     const answeredEfforts = this.#answeredEfforts.models;
     this.#processModel = null;
-    const listedValues = selectValues(option).map((entry) => entry.value);
     for (const model of models) {
-      const resolved = resolveListedModel(model.id, listedValues);
-      const modelOptionValue = resolved?.base ?? model.id;
-      type ConfigOptionResponse = { configOptions: SessionConfigOption[] };
-      let probeResponse: ConfigOptionResponse | null = yield* this.#requestBeforeEffect<ConfigOptionResponse>(
-        () =>
-          connection.setSessionConfigOption({
-            sessionId: probe.sessionId,
-            configId: option.id,
-            value: modelOptionValue,
-          }),
+      const response = yield* this.#requestBeforeEffect(
+        () => connection.setSessionConfigOption({ sessionId: probe.sessionId, configId: option.id, value: model.id }),
         Math.min(sweepEnd, Date.now() + MODEL_REASONING_PROBE_TIMEOUT_MS),
         "session/set_config_option",
       );
-      if (probeResponse && resolved && resolved.params.size > 0) {
-        for (const [configId, value] of resolved.params) {
-          if (configId === "reasoning" || configId === "effort") continue;
-          const parameterOption: SessionConfigOption | undefined = probeResponse.configOptions.find(
-            (candidate) => candidate.id === configId,
-          );
-          if (!parameterOption) continue;
-          const nextResponse: ConfigOptionResponse | null = yield* this.#requestBeforeEffect<ConfigOptionResponse>(
-            () =>
-              parameterOption.type === "boolean"
-                ? connection.setSessionConfigOption({
-                    sessionId: probe.sessionId,
-                    configId,
-                    value: value === "true",
-                    type: "boolean",
-                  })
-                : connection.setSessionConfigOption({ sessionId: probe.sessionId, configId, value }),
-            Math.min(sweepEnd, Date.now() + MODEL_REASONING_PROBE_TIMEOUT_MS),
-            "session/set_config_option",
-          );
-          if (!nextResponse) break;
-          probeResponse = nextResponse;
-        }
-      }
-      const response = probeResponse;
       if (response) {
-        selected = modelOptionValue;
+        selected = model.id;
         answered += 1;
       }
       const efforts = response
         ? reasoningFromConfig(response.configOptions, this.#effortCategories)
         : answeredEfforts.get(model.id);
       if (response && efforts) answeredEfforts.set(model.id, efforts);
-      const options = response?.configOptions ?? (withoutEfforts ? probe.configOptions : undefined) ?? [];
-      if (efforts) probed.push(...expandSpeed({ ...model, ...efforts }, options));
-      else if (withoutEfforts) probed.push(...expandSpeed(model, options));
-      else probed.push({ ...model, reasoningEffortConfigurable: true });
+      probed.push(
+        efforts ? { ...model, ...efforts } : withoutEfforts ? model : { ...model, reasoningEffortConfigurable: true },
+      );
     }
     if (selected !== opening) {
       yield* this.#requestBeforeEffect(
@@ -344,20 +308,8 @@ export class AcpConfiguration {
     models: AcpModel[],
     requireModel = false,
   ): Effect.fn.Return<void, ProviderClientOperationError> {
-    const modelOption = thread.configOptions.find(
-      (candidate): candidate is Extract<SessionConfigOption, { type: "select" }> =>
-        candidate.category === "model" && candidate.type === "select",
-    );
-    const resolved =
-      model && modelOption
-        ? resolveListedModel(
-            model,
-            selectValues(modelOption).map((entry) => entry.value),
-          )
-        : null;
-    const modelValue = resolved?.base ?? model;
     for (const [category, value] of [
-      ["model", modelValue],
+      ["model", model],
       ["thought_level", effort],
     ] as const) {
       if (!value) continue;
@@ -369,7 +321,7 @@ export class AcpConfiguration {
             yield* this.#timed("session/set_model", () =>
               this.#connection(thread).request("session/set_model", {
                 sessionId: thread.id,
-                modelId: resolved?.base ?? thread.currentModelId,
+                modelId: thread.currentModelId,
                 _meta: { reasoningEffort: currentModel.reasoningEffortWireValues.get(effort) ?? effort },
               }),
             );
@@ -416,7 +368,7 @@ export class AcpConfiguration {
             thread.configOptions = response.configOptions;
           } else {
             this.#modelConfigMissing.add(connection);
-            yield* this.#setModel(thread, value);
+            yield* this.#setModel(thread, value, models);
           }
         }
         thread.currentModelId = value;
@@ -424,7 +376,7 @@ export class AcpConfiguration {
       }
       if (!option) {
         if (category === "model" && thread.currentModelId !== value) {
-          yield* this.#setModel(thread, value);
+          yield* this.#setModel(thread, value, models);
           thread.currentModelId = value;
         }
         continue;
@@ -432,25 +384,18 @@ export class AcpConfiguration {
       const values = selectValues(option);
       const wanted = category === "thought_level" ? effortWireValue(values, value) : value;
       const listed = values.some((candidate) => candidate.value === wanted);
-      const selected = listed ? wanted : unlisted && option.id === "model" ? value : undefined;
-      if (!selected) {
-        if (
-          category === "model" &&
-          requireModel &&
-          !values.some(
-            (candidate) =>
-              value.startsWith(`${candidate.value}-`) && isReasoningEffort(value.slice(candidate.value.length + 1)),
-          )
-        ) {
-          logger.warn("An agent session does not offer the model of the turn.", {
-            provider: this.options.provider,
-            model: value,
-          });
-          const name = models.find((candidate) => candidate.id === value)?.name ?? value;
-          return yield* providerFailure(new ProviderModelNotOfferedError(this.options.label(), name));
-        }
-        continue;
-      }
+      const offered = listed ? wanted : unlisted && option.id === "model" ? value : undefined;
+      const notListed =
+        !offered &&
+        category === "model" &&
+        requireModel &&
+        !values.some(
+          (candidate) =>
+            value.startsWith(`${candidate.value}-`) && isReasoningEffort(value.slice(candidate.value.length + 1)),
+        );
+      if (notListed && !this.options.modelNotOffered) return yield* this.#modelNotOffered(value, models);
+      const selected = offered ?? (notListed ? value : undefined);
+      if (!selected) continue;
       if (
         this.options.setsConfigOnlyOnChange &&
         listed &&
@@ -474,7 +419,7 @@ export class AcpConfiguration {
       const processWide = category === "model" && this.options.processWideModel === true;
       if (processWide) {
         if (this.#processModel?.connection === connection && this.#processModel.value === selected) {
-          thread.currentModelId = model ?? selected;
+          thread.currentModelId = selected;
           thread.configOptions = thread.configOptions.map((entry) =>
             entry === option ? { ...option, currentValue: selected } : entry,
           );
@@ -490,13 +435,21 @@ export class AcpConfiguration {
           configId: option.id,
           value: selected,
         }),
+      ).pipe(
+        Effect.catch((failure) =>
+          failure.cause instanceof RequestError &&
+          ((notListed && this.options.modelNotOffered?.(failure.cause)) ||
+            (category === "model" && this.options.listedModelRefused?.(failure.cause)))
+            ? this.#modelNotOffered(value, models)
+            : Effect.fail(failure),
+        ),
       );
       const response = processWide
         ? yield* request.pipe(
             Effect.tap(() =>
               Effect.sync(() => {
                 if (!this.#modelSetsOverlapped && this.#modelSetTimedOut !== connection) {
-                  this.#processModel = { connection, value: selected, params: new Map() };
+                  this.#processModel = { connection, value: selected };
                 }
               }),
             ),
@@ -519,76 +472,10 @@ export class AcpConfiguration {
           )
         : yield* this.#confirmingSet(thread, option.id, request);
       thread.configOptions = response.configOptions;
-      if (category === "model") thread.currentModelId = model ?? selected;
+      if (notListed && !listsValue(response.configOptions, option.id, selected))
+        return yield* this.#modelNotOffered(value, models);
+      if (category === "model") thread.currentModelId = selected;
     }
-    if (resolved) {
-      for (const [id, value] of resolved.params) {
-        if (id === "reasoning" || id === "effort") continue;
-        yield* this.#applyModelParameter(thread, id, value);
-      }
-    }
-    yield* this.#applyCursorReasoningParameter(thread, model, effort, models);
-  });
-
-  readonly #applyCursorReasoningParameter = Effect.fn("AcpConfiguration.applyCursorReasoningParameter")(function* (
-    this: AcpConfiguration,
-    thread: AcpConfigurationState,
-    model: string | null,
-    effort: string | null,
-    models: AcpModel[],
-  ): Effect.fn.Return<void, ProviderClientOperationError> {
-    if (this.options.provider !== "cursor" || !model || !effort) return;
-    if (thoughtLevelOption(thread.configOptions)) return;
-    const row = models.find((candidate) => candidate.id === model);
-    if (!row?.reasoningEffortConfigurable) return;
-    const listed = listedEffort(effort, (level) => row.reasoningEffortWireValues.has(level));
-    const wire = listed ? row.reasoningEffortWireValues.get(listed) : undefined;
-    if (!wire) return;
-    yield* this.#applyModelParameter(thread, "reasoning", wire);
-    yield* this.#applyModelParameter(thread, "effort", wire);
-  });
-
-  #rememberParameter(connection: ClientSideConnection, configId: string, value: string): void {
-    if (this.options.processWideModel !== true || this.#processModel?.connection !== connection) return;
-    this.#processModel.params.set(configId, value);
-  }
-
-  readonly #applyModelParameter = Effect.fn("AcpConfiguration.applyModelParameter")(function* (
-    this: AcpConfiguration,
-    thread: AcpConfigurationState,
-    configId: string,
-    value: string,
-  ): Effect.fn.Return<void, ProviderClientOperationError> {
-    const option = thread.configOptions.find((candidate) => candidate.id === configId);
-    if (!option) return;
-    const connection = yield* providerSync(() => this.#connection(thread));
-    const applied =
-      this.options.processWideModel === true && this.#processModel?.connection === connection
-        ? this.#processModel.params.get(configId)
-        : undefined;
-    if (option.type === "boolean") {
-      const flag = value === "true";
-      if (applied !== undefined ? applied === value : option.currentValue === flag) return;
-      const response = yield* this.#timed("session/set_config_option", () =>
-        this.#connection(thread).setSessionConfigOption({
-          sessionId: thread.id,
-          configId,
-          value: flag,
-          type: "boolean",
-        }),
-      );
-      thread.configOptions = response.configOptions;
-      this.#rememberParameter(connection, configId, value);
-      return;
-    }
-    if (option.type !== "select") return;
-    if (!selectValues(option).some((entry) => entry.value === value)) return;
-    if (applied !== undefined ? applied === value : option.currentValue === value) return;
-    const response = yield* this.#timed("session/set_config_option", () =>
-      this.#connection(thread).setSessionConfigOption({ sessionId: thread.id, configId, value }),
-    );
-    thread.configOptions = response.configOptions;
-    this.#rememberParameter(connection, configId, value);
   });
 
   readonly set = Effect.fn("AcpConfiguration.set")(function* (
@@ -615,7 +502,22 @@ export class AcpConfiguration {
     return this.sessionSettings(thread.configOptions);
   });
 
-  #setModel(thread: AcpConfigurationState, value: string): Effect.Effect<void, ProviderClientOperationError> {
+  #modelNotOffered(model: string, models: readonly AcpModel[]): Effect.Effect<never, ProviderClientOperationError> {
+    return Effect.suspend(() => {
+      logger.warn("An agent session does not offer the model of the turn.", {
+        provider: this.options.provider,
+        model,
+      });
+      const name = models.find((candidate) => candidate.id === model)?.name ?? model;
+      return Effect.fail(providerFailure(new ProviderModelNotOfferedError(this.options.label(), name)));
+    });
+  }
+
+  #setModel(
+    thread: AcpConfigurationState,
+    value: string,
+    models: readonly AcpModel[],
+  ): Effect.Effect<void, ProviderClientOperationError> {
     this.#processModel = null;
     return this.#timed("session/set_model", () =>
       this.#connection(thread).request("session/set_model", {
@@ -626,6 +528,8 @@ export class AcpConfiguration {
       Effect.asVoid,
       Effect.catch((failure) => {
         const unsaved = this.options.modelSetUnsaved;
+        if (failure.cause instanceof RequestError && this.options.listedModelRefused?.(failure.cause))
+          return this.#modelNotOffered(value, models);
         if (!(failure.cause instanceof RequestError && unsaved?.(failure.cause))) return Effect.fail(failure);
         logger.warn("An agent changed the session model but did not save it as its default.", {
           provider: this.options.provider,
@@ -669,7 +573,22 @@ export class AcpConfiguration {
   }
 
   #timed<T>(method: string, request: () => Promise<T>): Effect.Effect<T, ProviderClientOperationError> {
-    return providerCall(request).pipe(
+    const conflict = this.options.configConflict;
+    const call = conflict
+      ? providerCall(request).pipe(
+          Effect.retry({
+            times: CONFIG_CONFLICT_RETRIES,
+            while: (failure) => conflict(failure.cause),
+            schedule: Schedule.spaced(CONFIG_CONFLICT_RETRY_MS),
+          }),
+          Effect.mapError((failure) =>
+            conflict(failure.cause)
+              ? providerFailure(new ProviderSettingsConflictError(this.options.label()))
+              : failure,
+          ),
+        )
+      : providerCall(request);
+    return call.pipe(
       Effect.timeoutOrElse({
         duration: this.options.requestTimeoutMs,
         orElse: () => {
@@ -687,7 +606,7 @@ export class AcpConfiguration {
 
 const METHOD_NOT_FOUND = -32601;
 
-function isMethodNotFound(error: unknown): boolean {
+export function isMethodNotFound(error: unknown): boolean {
   return error instanceof RequestError && error.code === METHOD_NOT_FOUND;
 }
 
@@ -712,15 +631,7 @@ function isAdditionalSetting(option: SessionConfigOption, effortCategories: read
   const category = option.category?.toLowerCase();
   if (
     [category, option.id.toLowerCase()].some(
-      (value) =>
-        value === "model" ||
-        value === "thought_level" ||
-        value === "mode" ||
-        value === "fast" ||
-        value === "context" ||
-        value === "thinking" ||
-        value === "reasoning" ||
-        value === "effort",
+      (value) => value === "model" || value === "thought_level" || value === "mode",
     )
   )
     return false;
@@ -787,32 +698,52 @@ export function modelsFromSessionSetup(
 ): AcpModel[] {
   const options = sessionConfigOptions(response);
   const discovered = availableModels(response);
-  if (discovered.length === 0 || groupedModelOption(response)) return modelsFromConfig(options, effortCategories);
+  if (discovered.length === 0 || groupedModelOption(response))
+    return withDistinctNames(modelsFromConfig(options, effortCategories));
   const configReasoning = reasoningFromConfig(options, effortCategories);
-  return discovered.map((model) => {
-    const supportedReasoningEfforts = model.supportedReasoningEfforts ?? configReasoning.supportedReasoningEfforts;
-    const reasoningEffortWireValues = model.reasoningEffortWireValues;
-    const defaultReasoningEffort =
-      model.defaultReasoningEffort && supportedReasoningEfforts.includes(model.defaultReasoningEffort)
-        ? model.defaultReasoningEffort
-        : supportedReasoningEfforts.includes(configReasoning.defaultReasoningEffort)
-          ? configReasoning.defaultReasoningEffort
-          : (supportedReasoningEfforts[0] ?? "medium");
-    return {
-      id: model.id,
-      name: model.name,
-      description: model.description ?? "Model discovered from ACP CLI through ACP.",
-      defaultReasoningEffort,
-      supportedReasoningEfforts,
-      reasoningEffortConfigurable:
-        model.usesModelReasoningEffort ??
-        (model.supportedReasoningEfforts ? true : configReasoning.reasoningEffortConfigurable),
-      reasoningEffortWireValues:
-        reasoningEffortWireValues && reasoningEffortWireValues.size > 0
-          ? reasoningEffortWireValues
-          : configReasoning.reasoningEffortWireValues,
-      usesModelReasoningEffort: model.usesModelReasoningEffort,
-    };
+  return withDistinctNames(
+    discovered.map((model) => {
+      const supportedReasoningEfforts = model.supportedReasoningEfforts ?? configReasoning.supportedReasoningEfforts;
+      const reasoningEffortWireValues = model.reasoningEffortWireValues;
+      const defaultReasoningEffort =
+        model.defaultReasoningEffort && supportedReasoningEfforts.includes(model.defaultReasoningEffort)
+          ? model.defaultReasoningEffort
+          : supportedReasoningEfforts.includes(configReasoning.defaultReasoningEffort)
+            ? configReasoning.defaultReasoningEffort
+            : (supportedReasoningEfforts[0] ?? "medium");
+      return {
+        id: model.id,
+        name: model.name,
+        description: model.description ?? "Model discovered from ACP CLI through ACP.",
+        defaultReasoningEffort,
+        supportedReasoningEfforts,
+        reasoningEffortConfigurable:
+          model.usesModelReasoningEffort ??
+          (model.supportedReasoningEfforts ? true : configReasoning.reasoningEffortConfigurable),
+        reasoningEffortWireValues:
+          reasoningEffortWireValues && reasoningEffortWireValues.size > 0
+            ? reasoningEffortWireValues
+            : configReasoning.reasoningEffortWireValues,
+        usesModelReasoningEffort: model.usesModelReasoningEffort,
+      };
+    }),
+  );
+}
+
+function withDistinctNames(models: AcpModel[]): AcpModel[] {
+  const taken = new Set(models.map((model) => model.name.trim()));
+  const shown = new Set<string>();
+  return models.map((model) => {
+    const name = model.name.trim();
+    if (!name || !shown.has(name)) {
+      shown.add(name);
+      return model;
+    }
+    let distinct = `${name} (${model.id})`;
+    for (let count = 2; taken.has(distinct) || shown.has(distinct); count += 1)
+      distinct = `${name} (${model.id}) ${count}`;
+    shown.add(distinct);
+    return { ...model, name: distinct };
   });
 }
 
@@ -823,22 +754,20 @@ function modelsFromConfig(options: SessionConfigOption[], effortCategories: read
   );
   if (!model) return [];
   const reasoning = reasoningFromConfig(options, effortCategories);
-  return selectValues(model).map((option) => ({
-    id: option.value,
-    name: option.name,
-    description: option.description ?? "Model discovered from ACP CLI through ACP.",
-    ...reasoning,
-    usesModelReasoningEffort: null,
-  }));
-}
-
-function selectOption(
-  options: readonly SessionConfigOption[],
-  match: (option: SessionConfigOption) => boolean,
-): Extract<SessionConfigOption, { type: "select" }> | undefined {
-  return options.find(
-    (option): option is Extract<SessionConfigOption, { type: "select" }> => option.type === "select" && match(option),
-  );
+  const listed = new Set<string>();
+  return selectValues(model).flatMap((option) => {
+    if (listed.has(option.value)) return [];
+    listed.add(option.value);
+    return [
+      {
+        id: option.value,
+        name: option.name,
+        description: option.description ?? "Model discovered from ACP CLI through ACP.",
+        ...reasoning,
+        usesModelReasoningEffort: null,
+      },
+    ];
+  });
 }
 
 function reasoningFromConfig(
@@ -848,20 +777,17 @@ function reasoningFromConfig(
   AcpModel,
   "defaultReasoningEffort" | "supportedReasoningEfforts" | "reasoningEffortConfigurable" | "reasoningEffortWireValues"
 > {
-  const selected =
-    thoughtLevelOption(options) ??
-    selectOption(options, (option) => isEffortOption(option, effortCategories)) ??
-    selectOption(options, (option) => option.id === "reasoning") ??
-    selectOption(options, (option) => option.id === "effort");
+  const thought = options.find((option) => isEffortOption(option, effortCategories));
   const wireValues = reasoningEffortWireValues(
-    selected ? selectValues(selected).map((option) => option.value) : ["medium"],
+    thought && thought.type === "select" ? selectValues(thought).map((option) => option.value) : ["medium"],
   );
   const supported = [...wireValues.keys()];
-  const currentEffort = selected ? (normalizeEffort(selected.currentValue) ?? "medium") : "medium";
+  const currentEffort =
+    thought && thought.type === "select" ? (normalizeEffort(thought.currentValue) ?? "medium") : "medium";
   return {
     defaultReasoningEffort: supported.includes(currentEffort) ? currentEffort : (supported[0] ?? "medium"),
     supportedReasoningEfforts: supported.length > 0 ? supported : ["medium"],
-    reasoningEffortConfigurable: selected !== undefined && supported.length > 0,
+    reasoningEffortConfigurable: thought?.type === "select" && supported.length > 0,
     reasoningEffortWireValues: wireValues.size > 0 ? wireValues : new Map([["medium", "medium"]]),
   };
 }
@@ -893,20 +819,6 @@ function groupedModelOption(response: SessionSetupResponse): Extract<SessionConf
   const values = new Set(selectValues(option).map((entry) => entry.value));
   const ids = new Set(listed.map((model) => model.id));
   return values.size === ids.size && [...values].every((value) => ids.has(value)) ? null : option;
-}
-
-function thoughtLevelOption(
-  options: readonly SessionConfigOption[],
-): Extract<SessionConfigOption, { type: "select" }> | undefined {
-  return options.find(
-    (option): option is Extract<SessionConfigOption, { type: "select" }> =>
-      option.type === "select" && option.category === "thought_level",
-  );
-}
-
-function modelIdFixesReasoning(id: string): boolean {
-  const params = parseModelParameters(id)?.params;
-  return params?.has("reasoning") === true || params?.has("effort") === true;
 }
 
 function listsModelsWithoutEfforts(
@@ -974,74 +886,9 @@ function selectValues(option: Extract<SessionConfigOption, { type: "select" }>) 
   return option.options.flatMap((entry) => ("options" in entry ? entry.options : [entry]));
 }
 
-const SPEED_PARAMETER_ORDER = ["context", "thinking", "fast"] as const;
-
-function speedVariants(models: readonly AcpModel[], options: readonly SessionConfigOption[]): AcpModel[] {
-  return models.flatMap((model) => expandSpeed(model, options));
-}
-
-function expandSpeed(model: AcpModel, options: readonly SessionConfigOption[]): AcpModel[] {
-  const fast = parameterValues(options, "fast");
-  if (!fast.includes("true") || !fast.includes("false")) return [model];
-  const choices = SPEED_PARAMETER_ORDER.flatMap((id) => {
-    const values = parameterValues(options, id);
-    return values.length > 1 ? [{ id, values }] : [];
-  });
-  const parsed = parseModelParameters(model.id);
-  const base = parsed?.base ?? model.id;
-  const kept = new Map(parsed?.params ?? []);
-  kept.delete("reasoning");
-  kept.delete("effort");
-  let rows = [kept];
-  for (const choice of choices) {
-    rows = rows.flatMap((row) => choice.values.map((value) => new Map(row).set(choice.id, value)));
-  }
-  const seen = new Set<string>();
-  return rows.flatMap((params) => {
-    const id = formatModelParameters(base, params);
-    if (seen.has(id)) return [];
-    seen.add(id);
-    return [{ ...model, id }];
-  });
-}
-
-function parameterValues(options: readonly SessionConfigOption[], id: string): string[] {
-  const option = options.find((candidate) => candidate.id === id);
-  if (!option) return [];
-  if (option.type === "boolean") return ["false", "true"];
-  if (option.type !== "select") return [];
-  return [...new Set(selectValues(option).map((entry) => entry.value))];
-}
-
-function parseModelParameters(value: string): { base: string; params: Map<string, string> } | null {
-  const open = value.indexOf("[");
-  if (open <= 0 || !value.endsWith("]")) return null;
-  const params = new Map<string, string>();
-  for (const pair of value.slice(open + 1, -1).split(",")) {
-    if (!pair) continue;
-    const separator = pair.indexOf("=");
-    if (separator <= 0) return null;
-    params.set(pair.slice(0, separator), pair.slice(separator + 1));
-  }
-  return { base: value.slice(0, open), params };
-}
-
-function formatModelParameters(base: string, params: ReadonlyMap<string, string>): string {
-  const parts = SPEED_PARAMETER_ORDER.flatMap((key) => {
-    const value = params.get(key);
-    return value === undefined ? [] : [`${key}=${value}`];
-  });
-  return parts.length > 0 ? `${base}[${parts.join(",")}]` : base;
-}
-
-function resolveListedModel(
-  value: string,
-  listed: readonly string[],
-): { base: string; params: Map<string, string> } | null {
-  if (listed.includes(value)) return { base: value, params: new Map() };
-  const parsed = parseModelParameters(value);
-  if (!parsed || !listed.includes(parsed.base)) return null;
-  return parsed;
+function listsValue(options: readonly SessionConfigOption[], configId: string, value: string): boolean {
+  const option = options.find((candidate) => candidate.id === configId);
+  return option?.type === "select" && selectValues(option).some((entry) => entry.value === value);
 }
 
 function reasoningEffortWireValues(values: string[]): Map<string, string> {

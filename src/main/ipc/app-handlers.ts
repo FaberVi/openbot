@@ -1,3 +1,4 @@
+import { CHROME_EXTENSION_URL } from "@openbot/contracts/browser-extension";
 import { bugReportFormUrl } from "@openbot/contracts/feedback";
 import { HOSTED_SERVER_CONTACT_URL } from "@openbot/contracts/hosted-servers";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
@@ -7,6 +8,8 @@ import {
   type AppSetupState,
   type AppVariant,
   type ChatWindowTarget,
+  type DashboardWindowTarget,
+  type EmailWindowTarget,
   type ExternalDestination,
   type ExternalLinkBrowser,
   externalLinkAppName,
@@ -42,6 +45,7 @@ import type { RemoteSessionCache } from "../remote-session-cache";
 import type { RemoteSessionReusePreferenceStore } from "../remote-session-reuse-preference-store";
 import { readSetupState, writeSetupState } from "../setup-store";
 import { systemHourCycle } from "../system-hour-cycle";
+import type { TelemetrySwitch } from "../telemetry-preference";
 import type { UpdateService } from "../update-service";
 import {
   parseAnalyticsPreference,
@@ -51,12 +55,15 @@ import {
   parseAppLanguagePreference,
   parseAppLogoColorPreference,
   parseChatWindowTarget,
+  parseDashboardWindowTarget,
+  parseEmailWindowTarget,
   parseExternalDestination,
   parseExternalLinkPreference,
   parseRemoteNetworkRoutePreference,
   parseRemoteSessionReusePreference,
   parseRendererTimingReport,
   parseSetup,
+  parseTelemetryPreference,
 } from "./app-inputs";
 import { stringPayload } from "./validation";
 
@@ -67,7 +74,7 @@ function draftPost(translate: AppTranslate): string {
 }
 
 const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: AppTranslate) => string)> = {
-  "agent-setup": "https://github.com/nightly-labs/openbot/blob/main/docs/TROUBLESHOOTING.md",
+  "agent-setup": "https://github.com/openbot-hub/openbot/blob/main/docs/TROUBLESHOOTING.md",
   "opencode-install": "https://opencode.ai/docs/",
   "opencode-auth": "https://opencode.ai/auth",
   "claude-install": "https://code.claude.com/docs",
@@ -78,7 +85,7 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: A
   changelog: "https://openbot.run/changelog",
   guides: "https://openbot.run/guides",
   discord: "https://discord.openbot.run",
-  github: "https://github.com/nightly-labs/openbot",
+  github: "https://github.com/openbot-hub/openbot",
   x: "https://x.com/OpenBot_",
   threads: "https://www.threads.com/@openbot.run",
   instagram: "https://www.instagram.com/openbot.run/",
@@ -97,6 +104,7 @@ const EXTERNAL_DESTINATIONS: Record<ExternalDestination, string | ((translate: A
   "grok-bot-export": GROK_BOT_EXPORT_URL,
   "hosted-server-contact": HOSTED_SERVER_CONTACT_URL,
   download: DOWNLOAD_URL,
+  "chrome-extension": CHROME_EXTENSION_URL,
   "mac-screen-recording": MAC_PERMISSION_URLS["screen-recording"],
 };
 
@@ -135,10 +143,13 @@ export interface AppIpcDependencies {
   appVariant: AppVariant;
   analyticsCaptureUrl: string | null;
   analyticsInstallId: string | null;
+  telemetry: TelemetrySwitch;
   dynamicIslandAvailable: boolean;
   getMainWindow: () => BrowserWindow | null;
   isMainWindow: (sender: WebContents) => boolean;
   openChatWindow: (target: ChatWindowTarget) => void;
+  openEmailWindow: (target: EmailWindowTarget) => void;
+  openDashboardWindow: (target: DashboardWindowTarget) => void;
   chatWindowTargets: () => ChatWindowTarget[];
   trace: TraceFile;
   resources: ResourceMonitor;
@@ -172,10 +183,13 @@ export function appIpcHandlers({
   appVariant,
   analyticsCaptureUrl,
   analyticsInstallId,
+  telemetry,
   dynamicIslandAvailable,
   getMainWindow,
   isMainWindow,
   openChatWindow,
+  openEmailWindow,
+  openDashboardWindow,
   chatWindowTargets,
   trace,
   resources,
@@ -192,6 +206,7 @@ export function appIpcHandlers({
         const softwareRendering = !app.getGPUFeatureStatus().gpu_compositing.startsWith("enabled");
         const hourCycle = systemHourCycle();
         const aboveAppsSupport = aboveAppsScreenSupport();
+        const { off: telemetryOff, installId: analyticsInstallId } = telemetry.state();
         return {
           name: app.getName(),
           version,
@@ -199,7 +214,9 @@ export function appIpcHandlers({
           variant: appVariant,
           ...(analyticsCaptureUrl ? { analyticsCaptureUrl } : {}),
           ...(analyticsInstallId ? { analyticsInstallId } : {}),
+          ...(telemetryOff ? { telemetryOff } : {}),
           ...(softwareRendering ? { softwareRendering } : {}),
+          ...(service.meetEnabled ? { meetEnabled: true } : {}),
           ...(hourCycle ? { hourCycle } : {}),
           ...(aboveAppsSupport ? { aboveAppsSupport } : {}),
           ...(dynamicIslandAvailable ? {} : { dynamicIslandUnavailable: true }),
@@ -221,9 +238,12 @@ export function appIpcHandlers({
       setAnalyticsPreference: payloadHandler(parseAnalyticsPreference, (parsed) =>
         runCauseEffect(analyticsPreferences.set(parsed.enabled, parsed.chosen === true)),
       ),
+      setTelemetryPreference: payloadHandler(parseTelemetryPreference, (parsed) =>
+        runCauseEffect(telemetry.set(parsed.off)),
+      ),
       reportRendererTiming: eventPayloadHandler(parseRendererTimingReport, (event, report) => {
         if (report.workspaceReady && isMainWindow(event.sender)) startup?.workspaceReady();
-        resources.observeRendererTiming(report);
+        resources.observeRendererTiming(report, { contents: event.sender, mainWindow: isMainWindow(event.sender) });
       }),
       getApprovalAutomation: handler(() => approvalAutomation.current()),
       getBusyMessageModePreference: handler(() => busyMessageMode.get()),
@@ -278,6 +298,7 @@ export function appIpcHandlers({
         return state;
       }),
       openExternal: payloadHandler(parseExternalDestination, (parsed) => {
+        if (parsed === "chrome-extension") return runCauseEffect(externalLinks.openInChrome(CHROME_EXTENSION_URL));
         const target = EXTERNAL_DESTINATIONS[parsed];
         return openLink(typeof target === "string" ? target : target(language.translate));
       }),
@@ -308,6 +329,8 @@ export function appIpcHandlers({
       }),
       openChatWindow: payloadHandler(parseChatWindowTarget, openChatWindow),
       getChatWindows: handler(chatWindowTargets),
+      openEmailWindow: payloadHandler(parseEmailWindowTarget, openEmailWindow),
+      openDashboardWindow: payloadHandler(parseDashboardWindowTarget, openDashboardWindow),
     },
     maintenance: {
       exportData: handler(() =>

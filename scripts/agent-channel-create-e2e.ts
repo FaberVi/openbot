@@ -9,6 +9,7 @@ import { uiBlockAnswersFromResponse } from "@openbot/contracts/ui-blocks";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
+import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-channel-create-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-channel-create-"));
@@ -203,7 +204,7 @@ function toolLogs(): ToolLog[] {
   } catch {
     return [];
   }
-  return text
+  return completeLines(text)
     .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));

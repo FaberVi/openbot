@@ -816,4 +816,5 @@ export const messages = {
   "mobile.chat.locationRequest.deniedTitle": "الوصول إلى الموقع متوقف",
   "mobile.chat.locationRequest.denied": "لمشاركة موقعك، اسمح لـ OpenBot باستخدامه في الإعدادات.",
   "mobile.chat.locationRequest.openSettings": "فتح الإعدادات",
+  "mobile.chat.liveVoice.sendNow": "أرسل الآن",
 } as const satisfies PartialTranslation<typeof source>;

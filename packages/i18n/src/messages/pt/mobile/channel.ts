@@ -24,6 +24,10 @@ export const messages = {
   "mobile.channel.task.reassign": "Reatribuir",
   "mobile.channel.task.cancel": "Cancelar tarefa",
   "mobile.channel.loadFailed": "Não foi possível carregar os canais. Tente novamente.",
+  "mobile.channel.task.assignmentLoop":
+    "{names} passaram esta tarefa entre si vezes demais. Ela parou para evitar um loop.",
+  "mobile.channel.task.assignmentLoopMembers":
+    "Os membros passaram esta tarefa entre si vezes demais. Ela parou para evitar um loop.",
   "mobile.channel.actions.historyStale": "A tarefa foi alterada, mas não foi possível atualizar o histórico do chat.",
   "mobile.channel.actions.refreshFailed": "Não foi possível atualizar o histórico da tarefa. Tente novamente.",
   "mobile.channel.actions.changeFailed": "Não foi possível alterar esta tarefa. Tente novamente.",
@@ -44,6 +48,13 @@ export const messages = {
   "mobile.channel.chat.waitBusy": "Aguardando - {name} está trabalhando em {channel}",
   "mobile.channel.chat.waitFull": "Aguardando - {name} começa quando uma tarefa em andamento terminar",
   "mobile.channel.records.connect": "Conecte-se ao servidor para editar este canal.",
+  "mobile.channel.chat.waitPlace":
+    "Aguardando - {name} começa quando houver um lugar livre. Trabalhando agora: {working}",
+  "mobile.channel.chat.waitFolder": "Aguardando - {holder} usa a pasta {folder} antes de {name}",
+  "mobile.channel.chat.waitBrowser": "Aguardando - {holder} usa o navegador antes de {name}",
+  "mobile.channel.chat.waitLimit": "Aguardando - {name} atingiu o limite de uso",
+  "mobile.channel.chat.waitLimitReset": "Aguardando - {name} atingiu o limite de uso até {reset}",
+  "mobile.channel.chat.waitWork": "Aguardando - {name} começa quando o trabalho atual terminar",
   "mobile.channel.records.loadFailed": "Não foi possível carregar as configurações do canal.",
   "mobile.channel.records.gone": "Este item não está mais disponível.",
   "mobile.channel.records.enabled": "Ativado",

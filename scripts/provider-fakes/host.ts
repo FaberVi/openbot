@@ -5,32 +5,25 @@ import type { AgentClient } from "../../src/backend/agent-client";
 import { runCauseEffect } from "../../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../../src/backend/protocol";
 import type { CustomProviderCipher } from "../../src/main/custom-provider-store";
+import { completeLines } from "../complete-lines";
 
 export async function installFakeAgent(
   executable: string,
   agent: string,
   env: Readonly<Record<string, string>> = {},
-): Promise<string> {
+): Promise<void> {
   const file = resolve(import.meta.dirname, "agents", `${agent}.ts`);
   const exports = Object.entries(env)
     .map(([name, value]) => `export ${name}=${JSON.stringify(value)}\n`)
     .join("");
   await mkdir(dirname(executable), { recursive: true });
-  if (process.platform === "win32") {
-    const cmdPath = `${executable}.cmd`;
-    const envLines = Object.entries(env).map(([name, value]) => `set "${name}=${value.replaceAll('"', '""')}"`);
-    await writeFile(cmdPath, `@echo off\r\n${envLines.join("\r\n")}\r\n"${process.execPath}" "${file}" %*\r\n`);
-    return cmdPath;
-  }
   await writeFile(executable, `#!/bin/sh\n${exports}exec "${process.execPath}" "${file}" "$@"\n`);
   await chmod(executable, 0o755);
-  return executable;
 }
 
 export async function readJsonl<T>(path: string): Promise<T[]> {
   const text = await readFile(path, "utf8").catch(() => "");
-  return text
-    .split("\n")
+  return completeLines(text)
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }
@@ -67,7 +60,15 @@ const TURN_TIMEOUT_MS = 300_000;
 export async function runTurn(
   client: AgentClient,
   thread: string,
-  options: { model?: string; effort?: string; text?: string; images?: readonly string[]; timeoutMs?: number } = {},
+  options: {
+    model?: string;
+    effort?: string;
+    text?: string;
+    openBotApiReference?: string;
+    images?: readonly string[];
+    timeoutMs?: number;
+    answerOptional?: boolean;
+  } = {},
 ): Promise<TurnResult> {
   const result: TurnResult = { reply: "", error: null, status: null };
   let finished = false;
@@ -106,6 +107,8 @@ export async function runTurn(
           threadId: thread,
           ...(options.model ? { model: options.model } : {}),
           ...(options.effort ? { effort: options.effort } : {}),
+          ...(options.openBotApiReference ? { openBotApiReference: options.openBotApiReference } : {}),
+          ...(options.answerOptional ? { answerOptional: true } : {}),
           input,
         },
         (value) => value,

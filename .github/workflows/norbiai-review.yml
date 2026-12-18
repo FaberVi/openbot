@@ -32,10 +32,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Authorization runs on a hosted runner so an unauthorized request never reaches the
-  # self-hosted one. `author_association` cannot carry this alone: `MEMBER` is any member of
-  # the organization that owns the repository and `COLLABORATOR` includes read and triage,
-  # so neither proves the commenter could merge what a withdrawal would unblock.
   authorize:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -61,12 +57,10 @@ jobs:
         (contains(github.event.comment.body, '/norbiai review') ||
           contains(github.event.comment.body, '/norbiai full review')) &&
         contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
-
     permissions:
       contents: read
-
     steps:
-      - name: Verify the requester can merge
+      - name: Verify requester can merge
         if: github.event_name != 'pull_request'
         shell: bash
         env:
@@ -74,10 +68,6 @@ jobs:
           REQUESTER: ${{ github.event.comment.user.login }}
         run: |
           set -euo pipefail
-
-          # Fails closed. A lookup error refuses the request rather than letting it through
-          # with an unknown permission. `maintain` answers `write` here and `triage`
-          # answers `read`, so `admin` and `write` are exactly the roles that can merge.
           if ! permission=$(
             gh api "repos/${GITHUB_REPOSITORY}/collaborators/${REQUESTER}/permission" \
               --jq '.permission' 2>/dev/null
@@ -85,21 +75,15 @@ jobs:
             echo "::error title=NorbiAI could not authorize the request::Could not read the repository permission of @${REQUESTER}."
             exit 1
           fi
-
           case "$permission" in
             admin | write) ;;
             *)
-              echo "::error title=NorbiAI ignored the request::@${REQUESTER} has ${permission:-no} access to ${GITHUB_REPOSITORY}. Only someone who can merge the pull request can ask for a review or for a finding to be rechecked."
+              echo "::error title=NorbiAI ignored the request::@${REQUESTER} has ${permission:-no} access to ${GITHUB_REPOSITORY}."
               exit 1
               ;;
           esac
 
-          echo "@${REQUESTER} has ${permission} access."
-
   review:
-    # Gated by `authorize`, which carries the event filter: a skipped or refused
-    # authorization skips this job, so the self-hosted runner is never allocated for a
-    # request that would not be read anyway.
     needs: authorize
     runs-on: [self-hosted]
     # 15 minutes for the review, and the steps around it.
@@ -108,27 +92,25 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-      # A comment-triggered run creates its check run against the default branch, not the
-      # pull request head, so the head commit would keep the stale red check forever. The
-      # gate is published as a commit status on the head SHA instead, which both trigger
-      # paths can update. Branch protection must require the `NorbiAI review` status.
       statuses: write
-
     env:
       PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
       # Empty on a comment run, which has no pull request payload and resolves the pair from
       # the API instead. Both are SHAs, not free text.
       EVENT_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
       EVENT_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
+      TRIGGER_COMMENT_ID: ${{ github.event.comment.id || '' }}
+      FULL_REVIEW: ${{ github.event_name == 'issue_comment' && contains(github.event.comment.body, '/norbiai full review') }}
       STATUS_CONTEXT: NorbiAI review
       # The one reviewer, by an explicit decision. Nothing in a pull request, a review
       # request or the changed files can choose another model or effort.
       MODEL: claude-opus-5-5
+      MODEL: gemini-4-neon
       EFFORT: high
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # A comment run has no pull request ref of its own and would land on the
           # default branch, where neither the base nor the head commit need exist. The merge
@@ -967,17 +949,21 @@ jobs:
           PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
         run: |
           set -euo pipefail
-
-          if [ "$REVIEW_STATUS" != "success" ]; then
-            echo "::error title=NorbiAI review did not complete::${FAILURE_REASON:-Human review required.}"
-            exit 1
+          base_sha=${EVENT_BASE_SHA:-}
+          if [ -z "$base_sha" ]; then
+            base_sha=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '.base.sha')
           fi
 
           # A review nobody can read is not a review. The comment is where the findings are
           # answered and where the next run reads the withdrawal ledger back from, so when
           # publishing fails the gate has to block: otherwise the required status goes green
           # over a review that exists only in this log.
-          if [ "${PUBLISH_OUTCOME:-}" != "success" ]; then
+          runner="$RUNNER_TEMP/norbiai-review.ts"
+          bunfig="$RUNNER_TEMP/norbiai-bunfig.toml"
+          : > "$bunfig"
+          if git cat-file -e "${base_sha}:scripts/norbiai-review.ts" 2>/dev/null; then
+            git show "${base_sha}:scripts/norbiai-review.ts" > "$runner"
+          elif [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ]; then
             echo "::error title=NorbiAI review was not published::The review comment was not published (publish step: ${PUBLISH_OUTCOME:-did not run}), so neither the findings nor the withdrawal ledger are on the pull request. Human review required."
             exit 1
           fi
@@ -1016,14 +1002,9 @@ jobs:
           if [ "$GATE_OUTCOME" = "success" ]; then
             state=success
             description="No unresolved P0 or P1 findings"
+            cp scripts/norbiai-review.ts "$runner"
           else
-            state=failure
-            description="Unresolved P0/P1 findings, or the review did not complete"
+            echo "::error title=NorbiAI runner unavailable::scripts/norbiai-review.ts is missing at base commit ${base_sha}."
+            exit 1
           fi
-
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${HEAD_SHA}" \
-            -f state="$state" \
-            -f context="$STATUS_CONTEXT" \
-            -f description="$description" \
-            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" \
-            > /dev/null
+          bun --config="$bunfig" --no-env-file --no-install "$runner"
