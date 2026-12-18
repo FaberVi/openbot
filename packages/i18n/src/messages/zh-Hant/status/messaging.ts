@@ -41,6 +41,7 @@ export const messages = {
     "OpenBot 未連線到該聊天。要連線，請開啟 OpenBot 應用，前往 市場 → 應用 → Telegram，然後選擇「加入群組」或「開啟私訊」。",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "在 Telegram 中回答並詢問團隊",
+  "status.messaging.whatsappGroupFailed": "我未能完成你的請求。",
   "status.messaging.whatsappNoAgent": "這裡還沒有助手能回答。請在 OpenBot 中新增 WhatsApp 排程助手。",
   "status.messaging.whatsappApprovalMenu": "回覆 1 批准，回覆 2 拒絕。",
   "status.messaging.whatsappStopMenu": "回覆「stop」即可停止。",

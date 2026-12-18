@@ -41,6 +41,7 @@ export const messages = {
     "OpenBot לא מחובר לצ'אט הזה. כדי לחבר אותו, יש לפתוח את אפליקציית OpenBot, לעבור אל חנות ← אפליקציות ← Telegram ולבחור „הוספה לקבוצה” או „פתיחת צ'אט ישיר”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "עונה ב-Telegram ושואל את הצוות",
+  "status.messaging.whatsappGroupFailed": "לא הצלחתי להשלים את הבקשה שלך.",
   "status.messaging.whatsappNoAgent": "עדיין אין סוכן שיכול לענות כאן. יש להוסיף את WhatsApp Orchestrator ב-OpenBot.",
   "status.messaging.whatsappApprovalMenu": "יש להשיב 1 לאישור או 2 לדחייה.",
   "status.messaging.whatsappStopMenu": "יש להשיב stop כדי לעצור.",

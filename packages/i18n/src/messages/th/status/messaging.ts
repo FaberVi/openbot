@@ -40,6 +40,7 @@ export const messages = {
     "OpenBot ยังไม่ได้เชื่อมต่อกับแชทนี้ หากต้องการเชื่อมต่อ ให้เปิดแอป OpenBot ไปที่ มาร์เก็ตเพลส → แอป → Telegram แล้วเลือก “เพิ่มในกลุ่ม” หรือ “เปิดแชทส่วนตัว”",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "ตอบใน Telegram และส่งงานให้ทีม",
+  "status.messaging.whatsappGroupFailed": "ฉันดำเนินการตามคำขอของคุณไม่สำเร็จ",
   "status.messaging.whatsappNoAgent": "ยังไม่มีเอเจนต์ที่ตอบที่นี่ได้ เพิ่ม WhatsApp Orchestrator ใน OpenBot",
   "status.messaging.whatsappApprovalMenu": "ตอบ 1 เพื่ออนุมัติ หรือ 2 เพื่อปฏิเสธ",
   "status.messaging.whatsappStopMenu": "ตอบ stop เพื่อหยุด",
