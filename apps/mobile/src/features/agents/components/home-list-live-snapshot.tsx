@@ -16,7 +16,7 @@ import { selectLiveState } from "@/features/workspace/components/use-live-worksp
 import { useMobileWorkspaceSelector } from "@/features/workspace/context/mobile-workspace-context";
 import type { MobileAgentActivity } from "@/features/workspace/model/agent-activity";
 import { type QueryScope, queryKeys } from "@/features/workspace/model/query-keys";
-import { agentThreadWaitReason } from "@/features/workspace/model/thread-waits";
+import { agentThreadWait, type MobileThreadWait } from "@/features/workspace/model/thread-waits";
 
 export interface HomeListAgentLiveSlice {
   activity: MobileAgentActivity | undefined;
@@ -32,7 +32,7 @@ const EMPTY_SLICE: HomeListAgentLiveSlice = {
 
 function mergeAgentListActivity(
   own: MobileAgentActivity | undefined,
-  threadWait: ReturnType<typeof agentThreadWaitReason>,
+  threadWait: MobileThreadWait["reason"] | undefined,
   threadRunning: boolean,
 ): MobileAgentActivity | undefined {
   if (own?.phase === "waiting") return own;
@@ -127,7 +127,7 @@ export function HomeListLiveSnapshotProvider({
       const snapshot = liveState.get();
       const own = online ? snapshot.activityByServer[serverId]?.[agentId] : undefined;
       const threadWait = online
-        ? agentThreadWaitReason(snapshot.threadWaitsByServer[serverId] ?? [], agentId)
+        ? agentThreadWait(snapshot.threadWaitsByServer[serverId] ?? [], agentId)?.reason
         : undefined;
       const tasks = queryClient.getQueryData<AgentTasksSnapshot>(queryKeys.agentTasks(queryScope, serverId, agentId));
       const threadRunning = online === true && tasks?.tasks.some((task) => task.state === "running") === true;
