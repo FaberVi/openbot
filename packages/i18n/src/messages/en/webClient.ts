@@ -99,4 +99,7 @@ export const messages = defineMessages("webClient", {
   "webClient.error.removeEndpointOffline": "Connect to your server to remove an endpoint.",
   "webClient.error.hostNotConnected": "The server is not connected.",
   "webClient.error.memberNotFound": "The member does not exist.",
+  "webClient.pane.navigation": "Workspace navigation",
+  "webClient.pane.chat": "Chat",
+  "webClient.pane.workspace": "Workspace",
 });

@@ -294,4 +294,5 @@ export const messages = defineMessages("browser", {
   "browser.elementNotes.message.source": "Source",
   "browser.elementNotes.message.hint":
     "To act on an element, call openbot_browser on this tab with the target css: and the selector of the note.",
+  "browser.signIn.stillSignedOut": "{server} still shows a sign-in page for {site}. Finish the sign-in in the window.",
 });

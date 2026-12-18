@@ -558,4 +558,30 @@ export const messages = defineMessages("sitePage", {
   "sitePage.site.footer.available": "Available for macOS, Windows, Linux, iOS and Android",
   "sitePage.site.footer.made": "Made with {love} in Poland",
   "sitePage.site.footer.love": "love",
+  "sitePage.credits.video.unit": "One 5-second clip at 720p, without sound",
+  "sitePage.credits.image.unit": "One image at the smallest size",
+  "sitePage.credits.avatar.unit": "5 seconds of video at 720p",
+  "sitePage.credits.edit.unit": "One image or 5 seconds of video",
+  "sitePage.credits.audio.unit": "5 seconds of audio",
+  "sitePage.credits.perClip": "per 5 s",
+  "sitePage.landing.network.title": "Your agents work together.",
+  "sitePage.landing.network.description":
+    "Each agent has its own role, instructions and workspace. They message one another, hand off tasks, share files and review results.",
+  "sitePage.landing.network.eggs.greetings":
+    "Hi!\nHello.\nHey there.\nOh, hi.\nGood to see you.\nHello, human.\nWelcome back.",
+  "sitePage.landing.network.eggs.konami": "Cheat code accepted.\nThirty extra agents.\nAchievement unlocked.",
+  "sitePage.landing.network.eggs.party": "Party mode.\nWho brought the confetti?\nDance break.",
+  "sitePage.landing.network.eggs.sudo": "This incident will be reported.\nNice try.\nYou are not in the sudoers file.",
+  "sitePage.landing.network.eggs.tickle": "That tickles.\nHey.\nI felt that.",
+  "sitePage.landing.network.eggs.awake": "Okay, okay. I am awake.\nYes? Can I help you?\nI am listening.",
+  "sitePage.landing.network.eggs.busy": "Please. I am routing messages.\nI have work to do.\nStop that, please.",
+  "sitePage.landing.network.eggs.wonder": "What was that?\nDid you feel that?\nIs the hub okay?",
+  "sitePage.landing.network.eggs.sneeze": "Achoo!\nAh… choo!",
+  "sitePage.landing.network.eggs.blessings": "Bless you.\nGesundheit.\nSalud.\nBless you!",
+  "sitePage.landing.network.eggs.wake":
+    "I was not asleep.\nJust resting my tokens.\nBack to work.\nWho turned off the lights?\nFive more minutes.",
+  "sitePage.landing.network.eggs.chats":
+    "On it.\nGot it. Starting now.\nTests pass on my side.\nI can take the review.\nI pushed a fix.\nWho has the Safari task?\nDone. Over to you.\nI need one more file.\nMerged.\nThe build is green.\nI found the bug.\nCan someone review my branch?\nShip it.\nGive me five minutes.\nI wrote the release notes.",
+  "sitePage.landing.network.eggs.hover":
+    "I only look busy.\nAsk me about the Safari task.\nI read the whole repository. Twice.\nMy context window has room for you.\nPlease do not close this tab.\nI fixed one bug and found three.\nI run on your computer, not in a cloud.",
 });

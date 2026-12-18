@@ -134,4 +134,8 @@ export const messages = defineMessages("mobile.marketplace", {
   "mobile.marketplace.try.skillNotAdded": "Add the skill to an agent to try it.",
   "mobile.marketplace.try.skillNotReady": "Turn on or update this skill on an agent to try it.",
   "mobile.marketplace.try.appNotConnected": "Connect the app to try it.",
+  "mobile.marketplace.permission.unavailable":
+    "This server is offline, or its OpenBot is too old for this. Update OpenBot on the computer that runs it.",
+  "mobile.marketplace.app.pasteHint":
+    "At the end, the page opens an address that does not load. Copy that address and paste it below.",
 });

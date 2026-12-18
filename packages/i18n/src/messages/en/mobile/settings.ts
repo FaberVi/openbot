@@ -978,4 +978,27 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.voice.elevenLabs.model.v3": "Expressive · slow",
   "mobile.settings.voice.elevenLabs.model.v4Turbo": "90+ languages · fast",
   "mobile.settings.voice.elevenLabs.model.v4": "Best quality · 90+ languages · slow",
+  "mobile.settings.credits.servers": "Server credits",
+  "mobile.settings.credits.emptyServers": {
+    one: "{count} server has no credits",
+    other: "{count} servers have no credits",
+  },
+  "mobile.settings.credits.role.owner": "Owner",
+  "mobile.settings.credits.role.admin": "Admin",
+  "mobile.settings.credits.role.member": "Member",
+  "mobile.settings.credits.activity.title": "Activity",
+  "mobile.settings.credits.activity.recent": "Recent activity",
+  "mobile.settings.credits.activity.seeAll": "See all activity",
+  "mobile.settings.credits.steps.title": "How credits work",
+  "mobile.settings.credits.steps.move": "Move credits to a server",
+  "mobile.settings.credits.steps.moveDetail": "The agents on that server can then use them",
+  "mobile.settings.credits.steps.use": "Agents make pictures and videos",
+  "mobile.settings.credits.steps.useDetail": "Each one shows here",
+  "mobile.settings.agents.title": "Agents",
+  "mobile.settings.agents.serversFooter":
+    "Choose a server. Only the servers where you are an owner or admin show here.",
+  "mobile.settings.agents.defaultsFooter": "Agents follow these defaults, unless you change them for an agent.",
+  "mobile.settings.agents.value": "Default: {value}",
+  "mobile.settings.shortcuts.footer":
+    "Send Message in the Shortcuts app sends to this agent. The app does not open. Open Agent opens its chat.",
 });

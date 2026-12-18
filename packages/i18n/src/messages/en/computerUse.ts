@@ -47,4 +47,9 @@ export const messages = defineMessages("computerUse", {
   "computerUse.help.revealFailed": "The application could not be shown in Finder.",
   "computerUse.help.dragFailed": "The application could not be dragged.",
   "computerUse.highlight.working": "OpenBot is working in {title}",
+  "computerUse.help.paneOpen": "System Settings is open at {pane}.",
+  "computerUse.help.dragToAdd": "Drag to add",
+  "computerUse.help.findInList": "Find {name} in the list.",
+  "computerUse.help.dragIntoList": "Drag {name}.app into the list.",
+  "computerUse.help.turnOn": "Turn the switch on.",
 });

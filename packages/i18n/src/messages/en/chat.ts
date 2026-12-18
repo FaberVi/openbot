@@ -637,4 +637,5 @@ export const messages = defineMessages("chat", {
   "chat.remoteContent.pageStatic":
     "Shown without scripts and remote content, because remote content is off on this server.",
   "chat.remoteContent.runPage": "Run page",
+  "chat.exchange.remoteSender": "{name} on {server}",
 });

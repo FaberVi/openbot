@@ -1049,4 +1049,28 @@ export const messages = defineMessages("server", {
   "server.settings.computerName": "Computer name",
   "server.settings.computerNameDescription":
     "Agents use this name for this computer. All servers that you share it with see the same name. Leave it empty to use the system name.",
+  "server.settings.remoteAgentsTitle": "Linked servers",
+  "server.settings.remoteAgentsDescription":
+    "Agents on this server can message agents on a linked server, and send files.",
+  "server.settings.remoteAgentsCreate": "Create link code",
+  "server.settings.remoteAgentsPaste": "Redeem a code",
+  "server.settings.remoteAgentsRevoke": "Remove",
+  "server.settings.remoteAgentsExpires": "Expires {date}",
+  "server.settings.remoteAgentsEmpty": "No linked servers.",
+  "server.settings.remoteAgentsCode": "Link code",
+  "server.settings.remoteAgentsCrossNetworkTitle": "Link across networks",
+  "server.settings.remoteAgentsCrossNetworkDescription":
+    "Use Tailscale on this computer. OpenBot exposes only the linked-server routes on your tailnet, then puts that address in link codes.",
+  "server.settings.remoteAgentsCrossNetworkPrepare": "Prepare link across networks",
+  "server.settings.remoteAgentsCrossNetworkReady": "Ready for another network",
+  "server.settings.remoteAgentsCrossNetworkPending": "Tailscale is on; prepare is not done",
+  "server.settings.remoteAgentsCrossNetworkNoTailscale": "Tailscale is not connected",
+  "server.settings.signalHomePlaceSanJose": "San Jose",
+  "server.roles.title": { other: "Roles – {count}" },
+  "server.roles.noAgents": "This server has no agents.",
+  "server.roles.open": "Open {name}",
+  "server.roles.agentList": "Agents: {names}",
+  "server.roles.changeInEveryone": "Change in Everyone",
+  "server.roles.setAll": "Set all",
+  "server.roles.setAllLabel": "Set all: access of {role} to all agents",
 });

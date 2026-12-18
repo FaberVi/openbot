@@ -31,4 +31,6 @@ export const messages = defineMessages("queue", {
   "queue.deleteHeld.title": "Delete queued message?",
   "queue.deleteHeld.body": "Another device is editing this message. The agent will not receive it.",
   "queue.deleteHeld.keep": "Keep",
+  "queue.item.steerFallback.providerUnsupported":
+    "This provider cannot steer a running turn, so the message waits in the queue.",
 });
