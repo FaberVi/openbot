@@ -153,9 +153,4 @@ export const messages = defineMessages("account", {
   "account.extensionSignIn.expiredBody": "The extension stopped waiting. Start again in the extension.",
   "account.extensionSignIn.failed": "Could not answer the sign-in request.",
   "account.extensionSignIn.undo": "Undo",
-  "account.usage.refresh": "Refresh",
-  "account.usage.loading": "Loading usage…",
-  "account.usage.empty": "No usage to show",
-  "account.usage.providers": "Provider usage",
-  "account.usage.value.loading": "Loading…",
 });
