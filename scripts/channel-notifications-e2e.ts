@@ -361,7 +361,6 @@ async function wire(
     Accept: "application/json",
     [TEAM_PROTOCOL_VERSION_HEADER]: String(input.protocol ?? TEAM_PROTOCOL_V8),
     [TEAM_APP_VERSION_HEADER]: APP_VERSION,
-    [TEAM_CAPABILITIES_HEADER]: input.capabilities.join(","),
     ...teamCapabilityHeaders(input.protocol ?? TEAM_PROTOCOL_V8, input.capabilities),
   });
   if (input.body !== undefined) headers.set("Content-Type", "application/json");

@@ -293,7 +293,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 const prompts = (): string[] =>
   existsSync(logPath)
     ? completeLines(readFileSync(logPath, "utf8"))
-        .split("\n")
         .filter(Boolean)
         .flatMap((line) => {
           const entry = JSON.parse(line);

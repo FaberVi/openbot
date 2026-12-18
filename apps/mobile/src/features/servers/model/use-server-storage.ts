@@ -7,7 +7,6 @@ import {
 import { queryKeys } from "@/features/workspace/model/query-keys";
 
 export function useServerStorage(serverId: string) {
-  const { canReadServerStorage } = useMobileWorkspace();
   const available = useMobileWorkspaceSelector((workspace) => workspace.canReadServerStorage(serverId));
   const { loadServerStorage } = useMobileWorkspaceActions();
   const queryScope = useQueryScope();

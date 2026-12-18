@@ -173,7 +173,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
       queryClient.removeQueries({ queryKey: queryKeys.credits() });
       queryClient.removeQueries({ queryKey: queryKeys.creditActivity() });
       queryClient.removeQueries({ queryKey: queryKeys.referrals() });
-      deleteComposerDrafts();
       queryClient.removeQueries({ queryKey: queryKeys.extensionSignIn() });
       openAccountComposerDrafts(session ? `${session.apiUrl}:${session.user.id}` : null);
       deleteSideQuestions();
@@ -365,7 +364,6 @@ export function MobileSessionProvider({ children }: PropsWithChildren) {
       requestLiveTicket,
       requestLiveHosts,
     }),
-    [sessionState, setCurrentSession, signOut, updateProfile, sendUnsentAnalytics, handleSessionError, refreshProfile],
     [
       sessionState,
       setCurrentSession,

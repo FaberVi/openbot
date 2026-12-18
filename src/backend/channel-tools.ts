@@ -30,7 +30,6 @@ const PERSON_ONLY =
 export const CHANNEL_TOOL_DEFINITIONS: readonly { name: string; description: string; shape: z.ZodRawShape }[] = [
   {
     name: "channel_history",
-    description: "Read earlier shared channel messages. This never starts another agent.",
     description:
       "Read earlier shared channel messages, newest first. after and before (ISO times) and taskIds and excludeTaskIds (runs) filter them. Give olderCursor as beforeSequence with the same filters for the next page. This never starts another agent.",
     shape: {

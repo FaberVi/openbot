@@ -92,11 +92,6 @@ export const readCapturedSteps = Effect.fn("ProviderHistory.readCapturedSteps")(
       for (const item of fragment.items) {
         const step = renderStep(item);
         if (step) append(step);
-        kept.push(step);
-        size += step.length + 1;
-        while (size > TURN_LIMIT - 100 && kept.length) {
-          size -= (kept.shift()?.length ?? 0) + 1;
-          omitted += 1;
       }
       if (!fragment.complete) return true;
       const root = fragment.rootTurnId ?? fragment.turnId;
@@ -113,7 +108,6 @@ export const readCapturedSteps = Effect.fn("ProviderHistory.readCapturedSteps")(
         continuations.delete(root);
         if (kept.length) {
           captured.set(
-            fragment.turnId,
             root,
             [
               "[work steps]",
@@ -127,8 +121,6 @@ export const readCapturedSteps = Effect.fn("ProviderHistory.readCapturedSteps")(
       kept = [];
       size = 0;
       omitted = 0;
-        if (fragment.turnId === turnId) return false;
-      }
       return fragment.turnId !== turnId && captured.size < CAPTURED_TURNS;
     }),
   );

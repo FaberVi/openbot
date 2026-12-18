@@ -46,19 +46,11 @@ export function useServerTaskLists(
     current.servers.some((server) => server.id === serverId && server.state === "online"),
   );
   const supported = useMobileWorkspaceSelector((current) => current.canUseTasks(serverId));
-  const agents = useMobileWorkspaceSelector((current) => current.agents);
   const agentIdsKey = useMobileWorkspaceSelector((current) =>
-    current.activeServer.id === serverId ? current.hiddenAgents : null,
-  );
-  const serverAgents = useMemo(() => {
-    const hiddenIds = hiddenAgents ? new Set(hiddenAgents.map((agent) => agent.id)) : null;
-    return agents.filter(
-      (agent) => agent.serverId === serverId && !hiddenIds?.has(agent.id) && (!agentId || agent.id === agentId),
     serverAgentsOf(current, serverId, agentId)
       .map((agent) => agent.id)
       .join("\n"),
   );
-  }, [agents, hiddenAgents, serverId, agentId]);
   const agentIds = useMemo(() => (agentIdsKey ? agentIdsKey.split("\n") : NO_AGENT_IDS), [agentIdsKey]);
   const lists = useQueries({
     queries: agentIds.map((id) => ({
@@ -71,7 +63,6 @@ export function useServerTaskLists(
   const known = new Set(agentIds);
   const failed = lists.filter((list) => list.isError);
   return {
-    agents: serverAgents,
     tasks: lists
       .flatMap((list) => list.data?.tasks ?? [])
       .filter((task) => known.has(task.agentId) && isAgentTaskListed(task)),

@@ -247,7 +247,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function spawns(): { pid: number; resume: string | null; sessionId: string }[] {
   try {
     return completeLines(readFileSync(spawnLog, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line));
   } catch {

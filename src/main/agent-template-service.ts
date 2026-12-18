@@ -419,7 +419,6 @@ function assertNoSecrets(snapshot: AgentTemplateSnapshot): void {
       ];
     }),
     ...snapshot.skills.flatMap((skill): SecretField[] =>
-      (skill): Array<[string, string]> =>
       skill.kind === "embedded"
         ? [
             [

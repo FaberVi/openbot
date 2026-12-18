@@ -47,7 +47,6 @@ export function resolveLocale(language: AppLanguage, systemLocale: string): Tran
   if (language !== "system") {
     return isTranslatedLocale(language) ? language : "en";
   }
-  const subtag = systemLocale.split("-")[0]?.toLowerCase() ?? "";
   return systemTranslatedLocale(systemLocale);
 }
 
@@ -77,7 +76,6 @@ function withScriptOf(systemTag: string, locale: TranslatedLocale): string {
 
 function dateLocale(language: AppLanguage, systemLocale: string): string {
   const locale = resolveLocale(language, systemLocale);
-  const subtag = systemLocale.split("-")[0]?.toLowerCase() ?? "";
   if (language !== "system" && languageFamily(systemLocale) !== languageFamily(locale)) return locale;
   const systemTranslated = systemTranslatedLocale(systemLocale);
   try {

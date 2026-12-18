@@ -144,7 +144,6 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app behavior with no quit guard",
     decodeAppBehaviorPreference,
-    { launchAtLogin: true, keepRunningInBackground: false, keepAwake: null, keepAwakeOnBattery: null, quitGuard: null },
     {
       launchAtLogin: true,
       keepRunningInBackground: false,
@@ -539,7 +538,6 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "a missing quit guard",
     decodeAppBehaviorPreference,
-    { launchAtLogin: true, keepRunningInBackground: false, keepAwake: null, keepAwakeOnBattery: null },
     {
       launchAtLogin: true,
       keepRunningInBackground: false,

@@ -331,7 +331,6 @@ async function runCase(
       client: {
         client_id: storedClient,
         token_endpoint_auth_method: "none",
-        redirect_uris: DROPBOX_REDIRECTS,
         redirect_uris: storedClientRedirects,
         issuer: new URL(server.url).origin,
       },
@@ -626,13 +625,6 @@ async function main(): Promise<void> {
     check(dropbox, dropbox.attempts[0]?.toolCount === 1, "the tools were not listed after the sign-in");
     check(
       dropbox,
-      dropbox.redirects.join() ===
-        [
-          "register http://127.0.0.1:28417/mcp-auth",
-          `register ${callback}`,
-          `page ${callback}`,
-          `token ${callback}`,
-        ].join(),
       dropbox.redirects.join() === [`register ${callback}`, `page ${callback}`, `token ${callback}`].join(),
       `the addresses were ${dropbox.redirects.join()}`,
     );
@@ -731,13 +723,6 @@ async function main(): Promise<void> {
     check(namecheap, namecheap.attempts[0]?.error === null, `the sign-in failed: ${namecheap.attempts[0]?.error}`);
     check(
       namecheap,
-      namecheap.redirects.join() ===
-        [
-          "register http://127.0.0.1:28417/mcp-auth",
-          `register ${callback}`,
-          `page ${callback}`,
-          `token ${callback}`,
-        ].join(),
       namecheap.redirects.join() === [`register ${callback}`, `page ${callback}`, `token ${callback}`].join(),
       `the addresses were ${namecheap.redirects.join()}`,
     );

@@ -161,7 +161,6 @@ function running(pid: number): boolean {
 
 async function entries(file: string): Promise<Entry[]> {
   return completeLines(await readFile(file, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line: string) => JSON.parse(line));
 }

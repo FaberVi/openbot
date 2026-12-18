@@ -257,7 +257,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 const standInLog = (): { pid: number; start?: true; prompt?: string }[] =>
   existsSync(logPath)
     ? completeLines(readFileSync(logPath, "utf8"))
-        .split("\n")
         .filter(Boolean)
         .map((line) => JSON.parse(line))
     : [];

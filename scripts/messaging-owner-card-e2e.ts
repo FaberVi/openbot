@@ -86,13 +86,11 @@ const answer = (message) => {
       write({ id: message.id, result: { turn: { id: turnId, status: "inProgress", items: [] } } });
       write({ method: "turn/started", params: { threadId: params.threadId, turn: { id: turnId } } });
       const calls = text.includes(${JSON.stringify(CALL_MARK)}) ? [...text.matchAll(/<<ARGS([\\s\\S]*?)ARGS>>/g)] : [];
-      const match = calls.at(-1);
       if (!calls.length) return setTimeout(() => finish(params.threadId, turnId), 20);
       const call = (index) => {
         if (index >= calls.length) return finish(params.threadId, turnId);
         const match = calls[index];
         const id = "tool-" + turnId + "-" + index;
-      waiting.set(id, { threadId: params.threadId, turnId });
         const { __tool, ...args } = JSON.parse(match[1].replace(/\\\\"/g, '"'));
         waiting.set(id, { turnId, next: () => call(index + 1) });
         return write({
@@ -132,7 +130,6 @@ process.stdin.on("data", (chunk) => {
         const turn = waiting.get(message.id);
         waiting.delete(message.id);
         log({ turnId: turn.turnId, result: message.result ?? null, error: message.error ?? null });
-        finish(turn.threadId, turn.turnId);
         turn.next();
       }
     }
@@ -187,7 +184,6 @@ function toolLogs(): ToolLog[] {
     return [];
   }
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }
@@ -235,7 +231,6 @@ const agents = new AgentService({
           status: "sent" as const,
           url: "https://github.com/openbot-hub/openbot/issues/9001",
           number: 9001,
-          comment: false,
           comment: feedback.sameAs !== null,
         };
       }),

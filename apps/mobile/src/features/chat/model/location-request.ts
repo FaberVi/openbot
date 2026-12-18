@@ -92,14 +92,6 @@ export async function readCurrentLocation(mayAskPermission: boolean): Promise<Lo
   const permission = await foregroundPermission(mayAskPermission);
   if (permission !== "granted") return { status: permission };
   const fix =
-    (await Location.getLastKnownPositionAsync({
-      maxAge: LAST_KNOWN_MAX_AGE,
-      requiredAccuracy: LAST_KNOWN_ACCURACY,
-    }).catch(() => null)) ??
-    (await withTimeout(
-      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null),
-      FIX_TIMEOUT,
-    ));
     (await readStandardFix()) ?? (Platform.OS === "android" ? await readAndroidSystemFix().catch(() => null) : null);
   if (!fix) return { status: "unavailable" };
   const accuracy = fix.accuracy;

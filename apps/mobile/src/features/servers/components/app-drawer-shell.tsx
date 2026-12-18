@@ -234,7 +234,6 @@ export function AppDrawerShell({ children }: PropsWithChildren) {
         );
       },
     }),
-    [commitDrawerState, drawerOpenOnUI, drawerProgress, drawerWidth, finishOpening, openingEnabled],
     [
       commitDrawerState,
       dragStart,
@@ -322,7 +321,6 @@ export function AppDrawerShell({ children }: PropsWithChildren) {
       triggerDrawerHaptic();
       drawerProgress.set(withSpring(0, drawerSpring, finishClosingAndNavigate));
     },
-    [closeDrawer, drawerOpenOnUI, drawerProgress, finishClosingAndNavigate, navigatePending, reducedMotion],
     [
       closeDrawer,
       drawerOpenOnUI,

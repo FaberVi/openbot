@@ -101,11 +101,6 @@ export function ElevenLabsKeyScreen() {
           }}
           returnKeyType="done"
         />
-        {state.error ? (
-          <Typography.Paragraph accessibilityRole="alert" type="body-xs" className="px-4 text-danger-text">
-            {state.error}
-          </Typography.Paragraph>
-        ) : null}
         <SaveError error={state.error?.text ?? null} cause={state.error?.cause} className="px-4" />
       </View>
       <SettingsSection

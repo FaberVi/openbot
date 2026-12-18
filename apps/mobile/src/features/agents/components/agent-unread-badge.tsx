@@ -50,13 +50,9 @@ export function AgentUnreadBadge({
       <View
         className="items-center justify-center rounded-full"
         style={{
-        right: -Math.round(avatarSize * END_OFFSET) - ring,
-        bottom: -Math.round(avatarSize * BOTTOM_OFFSET) - ring,
           minWidth: felt,
           height: felt,
           paddingHorizontal: Math.round(baseFelt * 0.2) + extraPadding,
-        borderWidth: ring,
-        borderColor: ringColor ?? String(background),
           backgroundColor: String(plum),
         }}
       >

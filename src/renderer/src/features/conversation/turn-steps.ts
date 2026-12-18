@@ -3,7 +3,6 @@ import { analyticsTokens, type ConversationTurnTrace } from "@openbot/contracts/
 import { markdownPreviewSource, markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
 import type { AgentMessage, AgentStep, AgentStepsFacts, TraceSpan } from "@openbot/ui/data";
 import { silentAgentAnswer } from "@openbot/ui/features/conversation/new-message-tally";
-import type { TraceSpan } from "@openbot/ui/features/conversation/TraceWaterfall";
 import { createMemo } from "solid-js";
 import type { TurnStepLines } from "./turn-step-lines";
 

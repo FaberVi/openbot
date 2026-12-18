@@ -28,13 +28,11 @@ export function pinnedThreadMessages(
         `WITH chosen AS MATERIALIZED (
            SELECT pins.rowid AS pin_rowid, pins.thread_id, pins.message_id, pins.pinned_at,
              pins.pinned_by_kind, pins.pinned_by_id, pins.pinned_by_name
-           messages.message_json
            FROM projection_pinned_thread_messages AS pins
            WHERE pins.thread_id IN (SELECT value FROM json_each(?))
              AND EXISTS (
                SELECT 1 FROM projection_thread_messages AS messages
                WHERE messages.thread_id = pins.thread_id AND messages.message_id = pins.message_id
-         WHERE pins.thread_id IN (SELECT value FROM json_each(?))
              )
            ORDER BY pins.pinned_at DESC, pins.rowid DESC
            LIMIT ?
@@ -102,7 +100,6 @@ export function threadMessagesContaining(
   db: DatabaseSync,
   threadId: string,
   quote: string,
-  limit: number,
   options: { limit: number; pinnedOnly: boolean },
 ): ConversationMessage[] {
   const pinnedFilter = options.pinnedOnly

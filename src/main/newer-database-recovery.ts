@@ -220,7 +220,6 @@ async function showDownloadRequired(translate: AppTranslate, { title, body, guid
   const { response } = await dialog.showMessageBox({
     type: "warning",
     message: translate(title),
-    detail: translate("startup.newerDataBody", { version: app.getVersion() }),
     detail: body,
     buttons: [
       translate("startup.newerDataDownload"),

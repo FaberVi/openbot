@@ -49,15 +49,6 @@ export function canPreviewAttachment(attachment: AttachmentSummary): boolean {
   );
 }
 
-export function canPreviewAttachment(attachment: AttachmentSummary): boolean {
-  return (
-    attachment.previewKind !== "none" ||
-    playableMediaKind(attachment.mimeType) !== null ||
-    isXlsxMimeType(attachment.mimeType) ||
-    isDocxMimeType(attachment.mimeType)
-  );
-}
-
 export type DraftAttachment = AttachmentSummary;
 
 export interface ChooseAttachmentsInput {

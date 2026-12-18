@@ -244,7 +244,6 @@ process.stdin.on("data", (chunk) => {
 interface FakeTurn {
   turnId: string;
   model: string;
-  kind: "result" | "calls" | "question" | "empty" | "step-empty" | "chat" | "narration";
   kind:
     | "result"
     | "calls"
@@ -312,7 +311,6 @@ function fakeTurns(): FakeTurn[] {
     return [];
   }
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

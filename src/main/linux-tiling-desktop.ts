@@ -25,8 +25,6 @@ function currentDesktopNames(environment: NodeJS.ProcessEnv): string[] {
 function isTilingLinuxDesktop(platform: NodeJS.Platform, environment: NodeJS.ProcessEnv): boolean {
   if (platform !== "linux") return false;
   if (TILING_DESKTOP_SOCKETS.some((name) => Boolean(environment[name]?.trim()))) return true;
-  return (environment.XDG_CURRENT_DESKTOP ?? "")
-    .split(":")
   return currentDesktopNames(environment).some((desktop) => TILING_DESKTOPS.has(desktop));
 }
 

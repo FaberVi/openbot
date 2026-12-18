@@ -113,7 +113,6 @@ const clients: AgentClient[] = [];
 async function readLog(): Promise<LogEntry[]> {
   const text = await readFile(log, "utf8").catch(() => "");
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }
@@ -202,7 +201,6 @@ try {
     runCauseEffect(
       warm.generate("antigravity", model, prompt, workflowUsageObserver(database.usage, "antigravity", modelId)),
     ).then(
-    () => false,
       () => null,
       (cause: unknown) => workflowGenerationError(cause, "antigravity"),
     );

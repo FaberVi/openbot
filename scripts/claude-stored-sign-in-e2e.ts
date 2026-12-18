@@ -43,7 +43,6 @@ function authStatusStarts(): number {
     return 0;
   }
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .filter((line) => JSON.parse(line).args[0] === "auth").length;
 }

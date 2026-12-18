@@ -35,15 +35,6 @@ export async function pickZipFile(): Promise<PickedZip | null> {
     name: asset.name,
     size: file.size,
     readAll: () => readFileBase64(file),
-    async readPart(offset, length) {
-      const handle = file.open();
-      try {
-        handle.offset = offset;
-        return bytesToBase64(await handle.readBytes(length));
-      } finally {
-        handle.close();
-      }
-    },
     readPart: (offset, length) => readFileBase64Part(file, offset, length),
     readBytes: (offset, length) => readFileBytes(file, offset, length),
     release,

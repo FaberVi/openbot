@@ -99,7 +99,6 @@ const report: Report = { passed: false };
 function protocol(): ProtocolLine[] {
   try {
     return completeLines(readFileSync(logPath, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line): ProtocolLine => JSON.parse(line));
   } catch {

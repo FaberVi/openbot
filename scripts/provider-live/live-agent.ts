@@ -114,7 +114,6 @@ async function removeLeftAgents(browser: Browser): Promise<void> {
               mainTurnId,
               busyTasks: busyTasks.map((task) => task.state),
             };
-  return { provider, model };
           },
           { id: agentId, unfinished: UNFINISHED_DELIVERIES },
         ),

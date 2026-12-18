@@ -36,7 +36,6 @@ import { catalogPluginSlug, loadCatalogPluginServers } from "../src/main/analyti
 const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-mcp-tools-e2e");
 const URL_SECRET = "url-secret-7f3a91";
 const HEADER_SECRET = "header-secret-2c8d40";
-const HTML_LOGIN_TOKEN = "html-login-token-4b6e12";
 
 type Mode = "open" | "sign-in" | "key" | "guarded";
 
@@ -788,7 +787,6 @@ process.stdin.on("data", (chunk) => {
   await rm(root, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await writeFile(join(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-  await rm(root, { recursive: true, force: true }).catch(() => undefined);
 }
 
 process.stdout.write(`${report.passed ? "PASS" : "FAIL"} ${calls.length} calls. Report: ${join(OUT, "report.json")}\n`);

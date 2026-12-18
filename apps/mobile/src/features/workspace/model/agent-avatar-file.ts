@@ -121,7 +121,6 @@ function writeMissingAvatars(
         fail(error);
       }
     }
-  for (const entry of folder.list()) if (!named.has(entry.name)) entry.delete();
 }
 
 export async function avatarFolderWritten(folder: Directory): Promise<void> {

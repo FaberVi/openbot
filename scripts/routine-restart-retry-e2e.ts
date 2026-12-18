@@ -182,7 +182,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function turns(instruction: string): TurnEntry[] {
   if (!existsSync(fakeLog)) return [];
   return completeLines(readFileSync(fakeLog, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line): unknown => JSON.parse(line))
     .filter((entry): entry is TurnEntry => isTurnStart(entry) && entry.text.includes(instruction));

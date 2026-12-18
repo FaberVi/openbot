@@ -142,7 +142,6 @@ export interface AppIpcDependencies {
   initializeAgent: () => Promise<void>;
   appVariant: AppVariant;
   analyticsCaptureUrl: string | null;
-  analyticsInstallId: string | null;
   telemetry: TelemetrySwitch;
   dynamicIslandAvailable: boolean;
   getMainWindow: () => BrowserWindow | null;
@@ -182,7 +181,6 @@ export function appIpcHandlers({
   initializeAgent,
   appVariant,
   analyticsCaptureUrl,
-  analyticsInstallId,
   telemetry,
   dynamicIslandAvailable,
   getMainWindow,

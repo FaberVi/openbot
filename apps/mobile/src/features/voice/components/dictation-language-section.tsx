@@ -36,7 +36,6 @@ export function DictationLanguageSection({
     if (!module) return;
     let active = true;
     void recognitionLocales(module)
-      ?.getSupportedLocales({})
       .then(({ locales }) => {
         if (active) setSupported(locales);
       })

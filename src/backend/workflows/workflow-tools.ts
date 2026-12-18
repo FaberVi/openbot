@@ -945,7 +945,6 @@ export const handleWorkflowTool = Effect.fn("WorkflowTools.handle")(function* (
       ).pipe(Effect.map((entries): SavedSettings => new Map(entries)));
     if (input.runId !== undefined) {
       const run = yield* workflows.run(input.runId);
-      if (detail.run.workflowId !== input.workflowId)
       if (run.run.workflowId !== input.workflowId) return openBotToolFailure(`No run ${input.runId} in this workflow.`);
       const detail = { ...run, steps: run.steps.filter(memberSees) };
       return openBotToolResult(compactRun(detail, nodes, yield* settingsOf(detail.steps)));

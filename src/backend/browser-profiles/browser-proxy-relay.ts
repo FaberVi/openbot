@@ -401,7 +401,6 @@ export const openBrowserProxyRelay = Effect.fn("openBrowserProxyRelay")(function
     open.clear();
     for (const stop of stops) stop();
   });
-  return { host: "127.0.0.1", port, username: RELAY_USERNAME, password, exitFailure: () => exitFailure, close };
   return {
     host: "127.0.0.1",
     port,

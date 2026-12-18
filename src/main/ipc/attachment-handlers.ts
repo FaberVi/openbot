@@ -369,46 +369,6 @@ export function attachmentIpcHandlers({
           return filePreviewFromBytes(downloaded.name, downloaded.bytes, generation);
         },
       }),
-      previewSharedFile: scopedHandler(parsePreviewSharedFile, {
-        local: async (parsed) => {
-          const generation = filePreviewPages.generation;
-          const sharedFile = await runCauseEffect(service.resolveSharedFile(parsed.path, { followLinks: true }));
-          return runCauseEffect(
-            localFilePreview(sharedFile.path, sharedFile.name, sharedFile.size, generation, parsed.maxBytes),
-          );
-        },
-        remote: async (parsed, serverId) => {
-          const generation = filePreviewPages.generation;
-          const downloaded = await runCauseEffect(
-            remoteServers.downloadSharedFile(parsed.path, serverId, parsed.maxBytes),
-          );
-          return filePreviewFromBytes(downloaded.name, downloaded.bytes, generation);
-        },
-      }),
-      previewWorkspaceFile: scopedHandler(parsePreviewWorkspaceFile, {
-        local: async (parsed) => {
-          const generation = filePreviewPages.generation;
-          const workspaceFile = await runCauseEffect(
-            service.resolveLocalWorkspaceFile(parsed.agentId, parsed.path, { exactPath: parsed.exactPath === true }),
-          );
-          return runCauseEffect(
-            localFilePreview(workspaceFile.path, workspaceFile.name, workspaceFile.size, generation, parsed.maxBytes),
-          );
-        },
-        remote: async (parsed, serverId) => {
-          const generation = filePreviewPages.generation;
-          const downloaded = await runCauseEffect(
-            remoteServers.downloadWorkspaceFile(
-              parsed.agentId,
-              parsed.path,
-              serverId,
-              parsed.maxBytes,
-              parsed.exactPath === true,
-            ),
-          );
-          return filePreviewFromBytes(downloaded.name, downloaded.bytes, generation);
-        },
-      }),
       readSpreadsheetCell: scopedHandler(parseSpreadsheetCell, {
         local: async (parsed) =>
           readSpreadsheetCell(await spreadsheetFilePath(parsed.file), parsed.sheet, parsed.row, parsed.column),
@@ -620,7 +580,6 @@ const uploadRemotePaths = Effect.fn("AttachmentIpc.uploadRemotePaths")(function*
         Effect.map((bytes) => ({
           name: basename(path),
           mimeType: mimeTypeForName(path),
-          bytes: new Uint8Array(bytes),
           bytes,
         })),
       ),
@@ -650,7 +609,6 @@ const uploadRemoteImports = Effect.fn("AttachmentIpc.uploadRemoteImports")(funct
         Effect.map((bytes) => ({
           name: basename(path),
           mimeType: mimeTypeForName(path),
-          bytes: new Uint8Array(bytes),
           bytes,
         })),
       ),

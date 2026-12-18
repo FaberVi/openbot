@@ -120,12 +120,6 @@ const browser = await chromium.connectOverCDP(endpoint);
 try {
   const context = browser.contexts()[0];
   assert.ok(context, "Chrome has no window.");
-  const ours = (worker: { url(): string }) =>
-    worker.url().endsWith("/background.js") &&
-    !worker.url().startsWith("chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/");
-  const worker =
-    context.serviceWorkers().find(ours) ??
-    (await context.waitForEvent("serviceworker", { predicate: ours, timeout: WAIT_MS }));
   const extensions = await context.newPage();
   await extensions.goto("chrome://extensions");
   const extensionId = await extensions.evaluate<string | undefined>(`(async () => {
@@ -136,12 +130,9 @@ try {
   {
     await context.newPage();
     const restarted = context.waitForEvent("serviceworker", {
-      predicate: (next) => ours(next) && next !== worker,
       predicate: (next) => next.url() === `chrome-extension://${extensionId}/background.js`,
       timeout: WAIT_MS,
     });
-    const extensions = await context.newPage();
-    await extensions.goto("chrome://extensions");
     await extensions.evaluate(`(async () => {
       await chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true });
       await chrome.management.setEnabled(${JSON.stringify(extensionId)}, true);

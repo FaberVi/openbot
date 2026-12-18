@@ -266,7 +266,6 @@ function claudeSpawns(): { pid: number; resume: string | null; sessionId: string
     return [];
   }
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => spawnEntry(JSON.parse(line)));
 }

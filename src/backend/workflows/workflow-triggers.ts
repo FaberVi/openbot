@@ -74,7 +74,6 @@ export class WorkflowTriggers implements RoutineDueSource {
           Effect.sync(() =>
             logger.warn("A workflow schedule trigger did not start its run.", {
               workflowId,
-              nodeId: trigger.nodeId,
               nodeId,
               cause: String(failure.cause),
             }),
@@ -86,17 +85,6 @@ export class WorkflowTriggers implements RoutineDueSource {
         forkRun(fire.pipe(Effect.ensuring(Effect.sync(() => this.#starting.delete(workflowId)))));
       } else yield* fire;
     }
-  });
-
-  readonly #fire = Effect.fn("WorkflowTriggers.fire")(function* (
-    this: WorkflowTriggers,
-    trigger: DueWorkflowTrigger,
-    now: Date,
-  ) {
-    const scheduledFor = yield* Effect.try({ try: () => this.#advance(trigger, now), catch: (cause) => ({ cause }) });
-    this.#changed(trigger.workflowId);
-    if (scheduledFor === null) return;
-    yield* this.#start({ workflowId: trigger.workflowId, nodeId: trigger.nodeId, scheduledFor });
   });
 
   #advance(trigger: DueWorkflowTrigger, now: Date): string | null {

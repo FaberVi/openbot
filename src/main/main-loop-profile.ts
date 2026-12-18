@@ -28,7 +28,6 @@ const MAX_STACK_LENGTH = 900;
 
 interface CpuProfileNode {
   id: number;
-  callFrame: { functionName: string; url: string; lineNumber: number };
   callFrame: CpuProfileCallFrame;
   children?: readonly number[];
 }
@@ -258,7 +257,6 @@ const post = (session: Session, method: string, params?: { interval: number }) =
 
 const ProfileNode = Schema.Struct({
   id: Schema.Number,
-  callFrame: Schema.Struct({ functionName: Schema.String, url: Schema.String, lineNumber: Schema.Number }),
   callFrame: Schema.Struct({
     functionName: Schema.String,
     url: Schema.String,
@@ -309,7 +307,6 @@ export class MainLoopProfiler {
     const session = this.#session;
     if (!session) return null;
     return yield* post(session, "Profiler.stop").pipe(
-      Effect.map((result): CpuProfile | null => Option.getOrNull(decodeStopResult(result))?.profile ?? null),
       Effect.map(decodeProfileStop),
       Effect.ensuring(Effect.sync(() => this.discard())),
     );

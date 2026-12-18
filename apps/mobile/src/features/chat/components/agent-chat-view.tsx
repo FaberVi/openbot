@@ -136,7 +136,6 @@ export function MobileChatView({
   const projected = useMemo(
     () =>
       withQuestionContext(
-        projectChatMessages(conversation?.messages ?? [], memberId, accountUserId, progressUpdates),
         projectChatMessages(
           conversation?.messages ?? [],
           memberId,
@@ -146,7 +145,6 @@ export function MobileChatView({
         ),
         conversation?.activeTurnId,
       ),
-    [conversation?.messages, conversation?.activeTurnId, memberId, accountUserId, progressUpdates],
     [
       conversation?.messages,
       conversation?.activeTurnId,
@@ -289,13 +287,6 @@ export function MobileChatView({
       if (pending?.unread && stored()) {
         setFocus((current) => (current?.messageId === pending.messageId ? { ...current, loaded: true } : current));
         await readLatest();
-        if (
-          request.current === id &&
-          !stored() &&
-          !(await loadConversationAround(agent.id, pending.messageId, agent.serverId)) &&
-          request.current === id
-        )
-          setFocus(null);
         if (stillFocused() && !stored() && !(await readAround(pending.messageId)) && stillFocused()) setFocus(null);
         return;
       }
@@ -524,7 +515,6 @@ export function MobileChatView({
       workChannel && workActivity ? (
         <>
           {signInProvider ? <ChatProviderSignInRow serverId={agent.serverId} provider={signInProvider} /> : null}
-          <ChatChannelWorkRow channel={workChannel} activity={workActivity} serverId={agent.serverId} />
           <ChatChannelWorkRow
             channel={workChannel}
             activity={workActivity}
@@ -587,7 +577,6 @@ export function MobileChatView({
       loadOlder={loadOlder}
       focusMessageId={focus && (!focus.unread || focus.loaded) ? focus.messageId : null}
       focusUnread={focus?.unread ?? false}
-      holdOpening={focus !== null && online}
       holdOpening={online && Boolean(canPlaceFocus)}
       catchingUp={catchingUp}
       onFocusPlaced={clearFocus}

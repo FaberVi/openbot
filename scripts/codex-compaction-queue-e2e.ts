@@ -229,7 +229,6 @@ const browser: AgentBrowserHost = {
 function protocol(): ProtocolEntry[] {
   try {
     return completeLines(readFileSync(logPath, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => protocolEntry(JSON.parse(line)));
   } catch {

@@ -107,7 +107,6 @@ const shellQuote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
 async function readLog(path: string): Promise<LogEntry[]> {
   const content = await readFile(path, "utf8").catch(() => "");
   return completeLines(content)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

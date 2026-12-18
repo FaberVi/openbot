@@ -6,8 +6,8 @@ import {
   canAdministerServer,
 } from "@openbot/contracts/ipc";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { useRef, useState } from "react";
+import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {
   useMobileWorkspaceActions,
@@ -77,7 +77,6 @@ export function useServerRoles(serverId: string) {
       edit(change);
       return action.mutateAsync(change).then(
         () => true,
-        () => false,
         (cause: unknown) => {
           if (report === "form") {
             setFormFailure(cause);

@@ -507,7 +507,6 @@ export class LocalMcpBridge {
     let transport: StreamableHTTPServerTransport | null = null;
     yield* Effect.gen({ self: this }, function* () {
       try {
-        mcpResult(yield* Effect.result(mcpCall(() => mcp.connect(transport))));
         const body = mcpResult(yield* Effect.result(readJsonBody(request)));
         exchange.rpcMethods = rpcMethods(body);
         if (isJSONRPCRequest(body) && body.method === DISCOVER_METHOD) {

@@ -163,7 +163,6 @@ const browser: AgentBrowserHost = {
 
 function turnStarts(threadId: string): number {
   return completeLines(readFileSync(logPath, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line): unknown => JSON.parse(line))
     .filter(

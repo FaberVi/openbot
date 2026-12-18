@@ -92,7 +92,6 @@ interface EventsRemoteServers {
 }
 
 interface EventsIpcDependencies {
-  events: HostEventsApi;
   events: HostEventsApi & { connectAgain(): Effect.Effect<void, HostEventsFailure> };
   remoteServers: EventsRemoteServers;
 }

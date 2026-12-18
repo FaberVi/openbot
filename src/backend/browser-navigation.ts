@@ -37,7 +37,6 @@ export function waitForLoading(
   timeoutMs: number,
   documentCommitted?: () => boolean,
 ): Effect.Effect<void, BrowserOperationError> {
-  return Effect.suspend(() => (contents.isLoading() ? watchNavigation(contents, undefined, timeoutMs) : Effect.void));
   return Effect.suspend(() =>
     contents.isLoading()
       ? watchNavigation(contents, undefined, timeoutMs, documentCommitted ? "keep" : "stop", "load", documentCommitted)

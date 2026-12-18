@@ -85,7 +85,6 @@ export function accountIpcHandlers({
       }),
       cancelMobileConnect: handler(() => runCauseEffect(centralAuth.cancelMobileConnect(mobileHost()))),
       getMobileConnectLink: handler(() => centralAuth.getMobileConnectLink(mobileHost())),
-      createMobileConnectLink: handler(() => runCauseEffect(createHostedMobileConnectLink({ centralAuth, host }))),
       createMobileConnectLink: handler(() => {
         const selected = pairingHost();
         return runCauseEffect(

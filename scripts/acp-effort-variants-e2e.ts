@@ -175,7 +175,6 @@ process.env.GEMINI_HOME = join(root, "gemini");
 async function readLog(): Promise<LogEntry[]> {
   const text = await readFile(log, "utf8").catch(() => "");
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

@@ -155,7 +155,6 @@ const report: {
 const promptEntries = (): { text: string; sessionFile: string }[] =>
   existsSync(logPath)
     ? completeLines(readFileSync(logPath, "utf8"))
-        .split("\n")
         .filter(Boolean)
         .flatMap((line) => {
           const entry = JSON.parse(line);

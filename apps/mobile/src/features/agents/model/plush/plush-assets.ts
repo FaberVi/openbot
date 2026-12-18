@@ -86,10 +86,6 @@ function resized(image: SkImage, width: number, height: number): SkImage {
   return surface.makeImageSnapshot();
 }
 
-function tinted(image: SkImage, hex: string, pixels: number): SkImage {
-  return tintedGrey(resized(image, pixels, pixels), hex);
-}
-
 function tintedGrey(grey: SkImage, hex: string, avatarBody = false): SkImage {
   const width = grey.width();
   const height = grey.height();
@@ -104,7 +100,6 @@ function tintedGrey(grey: SkImage, hex: string, avatarBody = false): SkImage {
   const paint = Skia.Paint();
   paint.setShader(
     tint().makeShaderWithChildren(
-      [],
       [avatarBody ? BODY_EDGE_ALPHA / 255 : 0],
       [
         grey.makeShaderOptions(TileMode.Clamp, TileMode.Clamp, FilterMode.Nearest, MipmapMode.None),

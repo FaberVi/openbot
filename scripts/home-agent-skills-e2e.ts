@@ -73,7 +73,6 @@ try {
       apiKeyHelper: "/usr/local/bin/key-helper",
       forceLoginMethod: "unknown-method",
       enabledPlugins: { "personal@market": true, "disabled@market": false },
-      hooks: { Stop: [] },
       hooks: { SessionStart: [{ hooks: [{ type: "command", command: `echo fired >> "${hookMarker}"` }] }] },
     }),
   );
@@ -114,7 +113,6 @@ try {
       undefined,
       undefined,
       state,
-      () => ({}),
       (): Readonly<Record<string, string>> => (account ? { CLAUDE_CONFIG_DIR: account } : {}),
       undefined,
       undefined,
@@ -165,7 +163,6 @@ try {
   const signInSettings = JSON.parse(await readFile(settingsFile, "utf8"));
   const { apiKeyHelper, env, enabledPlugins, hooks, forceLoginMethod } = signInSettings;
   assert.deepEqual(
-    signInSettings,
     { apiKeyHelper, env, enabledPlugins, hooks, forceLoginMethod },
     {
       apiKeyHelper: "/usr/local/bin/key-helper",
@@ -180,7 +177,6 @@ try {
 
   const argv = await claudeArguments(true);
   await assert.rejects(stat(settingsFile), "The settings file is deleted when its query closes.");
-  assert.deepEqual(flagValues(argv, "--settings"), [], "The user's setup loads the settings file itself.");
   assert.ok(
     flagValues(argv, "--settings").every((value) => value.startsWith("{") && !value.includes("hooks")),
     "The default account reads ~/.claude itself: no settings file and no copied hooks.",

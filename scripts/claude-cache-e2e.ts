@@ -210,7 +210,6 @@ for (const variant of variants) {
   const threadParams = {
     cwd: workspace,
     model: MODEL,
-    developerInstructions: "You are Ada, a careful assistant in an end-to-end cache test.",
     ...agentParams(AGENT, AGENT_OPTIONS),
     sectionTeammates: { name: "Research", members: [{ id: "agent-1", name: "Ben", title: "Analyst" }] },
   };

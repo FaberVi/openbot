@@ -4,11 +4,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
-import { completeLines } from "./complete-lines";
 import { AGENT_PROVIDERS, LIBRARY_FOLDER_LIMITS, libraryFolderPath, STORAGE_LIMITS } from "@openbot/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
+import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
+import { completeLines } from "./complete-lines";
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/library-folders-e2e");
 const root = await mkdtemp(join(tmpdir(), "openbot-library-folders-"));
@@ -195,7 +195,6 @@ function toolLogs(): ToolLog[] {
     return [];
   }
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

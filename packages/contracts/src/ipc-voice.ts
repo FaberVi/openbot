@@ -839,7 +839,6 @@ export function isSpeechSpeed(value: unknown): value is SpeechSpeed {
 }
 
 export function isVoiceTurnPause(value: unknown): value is VoiceTurnPause {
-  return isOneOf(VOICE_TURN_PAUSES, value);
   const { minimum, maximum } = VOICE_TURN_PAUSE_LIMITS;
   return isNumber(value) && Number.isInteger(value) && value >= minimum && value <= maximum;
 }

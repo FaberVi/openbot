@@ -127,7 +127,6 @@ export const ChatHeader = memo(function ChatHeader({
         disconnected={disconnected}
       />
     ) : (
-      <AgentPinAvatar agentId={target.id} location="chat" size={32}>
       <BloubAvatar
         agentId={target.id}
         serverId={target.serverId}
@@ -136,7 +135,6 @@ export const ChatHeader = memo(function ChatHeader({
         seed={target.avatarSeed}
         size={32}
       />
-      </AgentPinAvatar>
     );
   const identity =
     threadSubtitle === null ? (

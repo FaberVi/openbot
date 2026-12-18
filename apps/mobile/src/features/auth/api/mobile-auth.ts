@@ -591,7 +591,6 @@ async function writeMobileProfile(session: MobileSession, change: MobileProfileF
     const request = await fetchMobileAccount(session, isName ? "/v1/me/profile" : "/v1/me/avatar", {
       method: isName ? "PATCH" : change.avatar ? "PUT" : "DELETE",
       headers: {
-        Authorization: `Bearer ${session.sessionToken}`,
         ...(isName
           ? { "Content-Type": "application/json" }
           : change.avatar
@@ -744,7 +743,6 @@ export async function requestMobileAccount<T>(
         response = await fetchMobileAccount(session, path, {
           method: init.method ?? "GET",
           headers: {
-            Authorization: `Bearer ${session.sessionToken}`,
             ...(init.body === undefined ? {} : { "Content-Type": "application/json" }),
             ...init.headers,
           },
@@ -900,7 +898,6 @@ function decodeUser(value: unknown): CentralAuthUser {
   if (analyticsEnabled !== null && !isBoolean(analyticsEnabled)) {
     throw new Error("The account service returned an invalid user.");
   }
-  return { id: value.id, email: value.email, name: value.name, avatarUrl: value.avatarUrl, analyticsEnabled };
   const chatColor = isAvatarColor(value.chatColor) ? value.chatColor : null;
   return {
     id: value.id,

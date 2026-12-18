@@ -119,10 +119,6 @@ const readDpapiSecret = Effect.fn("Cursor.readDpapiSecret")(function* (dpapiFile
     catch: (cause) => new CursorUsageFailed({ cause }),
   }).pipe(Effect.option);
   const file = Option.isSome(text) ? decodeDpapiFile(text.value) : Option.none();
-  const auth = secret === undefined ? Option.none() : decodeCursorAuth(secret);
-  const accessToken = Option.isSome(auth) && auth.value.accessToken ? auth.value.accessToken : null;
-  secretServiceRead = { authFile, modifiedMs, readAt: Date.now(), accessToken };
-  return accessToken;
   if (Option.isNone(file)) return undefined;
   const secret = yield* Effect.tryPromise({
     try: (signal) => unprotectDpapiBlob(file.value.dpapi, signal),

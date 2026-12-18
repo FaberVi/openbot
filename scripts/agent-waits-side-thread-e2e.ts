@@ -128,7 +128,6 @@ const scheduler = new RoutineScheduler({
     excludedAgents: () => new Set(),
     isRunning: () => false,
     usageLimited: () => false,
-    routineThread: () => null,
     routineThread: tasks.routineThread.bind(tasks),
     archiveFinishedRoutine: tasks.archiveFinishedRoutine.bind(tasks),
     waitThread: (agentId, taskId) => tasks.waitThread(agentId, taskId),

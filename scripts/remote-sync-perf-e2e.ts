@@ -16,7 +16,6 @@ import { addNetworkLatency, delay, instrumentRemotePeer, readSyncSink, signInDev
 
 const NAME = "remote-sync-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
 const MARK_PREFIX = "openbot:remote-";
 const SYNC_FILE = "dev-sync-profile.ndjson";
 const SETTLE_GAP_MS = 500;

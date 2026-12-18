@@ -223,7 +223,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function logged(): LoggedMessage[] {
   try {
     return completeLines(readFileSync(messageLog, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line));
   } catch {

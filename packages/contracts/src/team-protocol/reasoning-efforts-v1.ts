@@ -14,7 +14,6 @@ export const TEAM_REASONING_EFFORTS = [
   "ultra",
 ] as const satisfies readonly AgentReasoningEffort[];
 
-type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 export type TeamReasoningEffortJson =
   | string
   | number

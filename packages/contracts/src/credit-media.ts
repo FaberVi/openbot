@@ -394,7 +394,6 @@ export function parseCreditMediaJob(value: unknown): CreditMediaJob | null {
     value.failure === null ? null : isOneOf(CREDIT_MEDIA_FAILURES, value.failure) ? value.failure : undefined;
   if (credits === null || pollAfterSeconds === null || failure === undefined) return null;
   const outputs = value.outputs.map(parseOutput).filter((output): output is CreditMediaOutput => output !== null);
-  return { jobId: value.jobId, model: value.model, status: value.status, credits, pollAfterSeconds, outputs, failure };
   const reason = isOneOf(CREDIT_MEDIA_FAILURE_REASONS, value.reason) ? value.reason : null;
   return {
     jobId: value.jobId,

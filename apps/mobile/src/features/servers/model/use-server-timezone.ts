@@ -8,7 +8,6 @@ import {
 import { queryKeys } from "@/features/workspace/model/query-keys";
 
 export function useServerTimezone(serverId: string) {
-  const { canManageServerTimezone } = useMobileWorkspace();
   const available = useMobileWorkspaceSelector((workspace) => workspace.canManageServerTimezone(serverId));
   const { loadServerTimezone, setServerTimezone } = useMobileWorkspaceActions();
   const queryScope = useQueryScope();

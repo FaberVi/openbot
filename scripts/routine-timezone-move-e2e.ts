@@ -70,7 +70,6 @@ const scheduler = new RoutineScheduler({
     excludedAgents: () => new Set(),
     isRunning: () => false,
     usageLimited: () => false,
-    routineThread: () => null,
     routineThread: routineTestThreads(store, mailbox, conversation),
     waitThread: () => null,
     queueHold: () => null,

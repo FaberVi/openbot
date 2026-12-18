@@ -1,5 +1,3 @@
-import { useMobileWorkspaceActions } from "@/features/workspace/context/mobile-workspace-context";
-import { currentText } from "@/shared/lib/text";
 import type {
   BrowserViewContextMenu,
   BrowserViewCursor,
@@ -9,6 +7,8 @@ import { type SkImage, Skia } from "@shopify/react-native-skia";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
+import { useMobileWorkspaceActions } from "@/features/workspace/context/mobile-workspace-context";
+import { currentText } from "@/shared/lib/text";
 import type { RemoteBrowserViewSession } from "../model/browser-view-bridge";
 import type { Size } from "../model/live-view-geometry";
 import { createLiveViewInputQueue } from "../model/live-view-input-queue";

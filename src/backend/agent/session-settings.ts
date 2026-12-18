@@ -188,7 +188,6 @@ export class SessionSettings {
     }
     let snapshot: AgentSessionSettingsSnapshot = { options: [] };
     if (threadId && client?.readSessionSettings) {
-      snapshot = yield* client
       const provider = client.provider;
       snapshot = yield* client.readSessionSettings(threadId).pipe(
         Effect.catchIf(

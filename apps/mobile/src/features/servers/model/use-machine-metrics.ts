@@ -11,7 +11,6 @@ import { useAppForeground } from "@/shared/lib/use-app-foreground";
 const MACHINE_REFRESH_MS = 5_000;
 
 export function useMachineMetrics(serverId: string) {
-  const { canReadMachineMetrics } = useMobileWorkspace();
   const available = useMobileWorkspaceSelector((workspace) => workspace.canReadMachineMetrics(serverId));
   const { loadMachineMetrics } = useMobileWorkspaceActions();
   const queryScope = useQueryScope();

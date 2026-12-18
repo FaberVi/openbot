@@ -4,7 +4,6 @@ import { mkdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { Readable, Writable } from "node:stream";
-import { CLAUDE_USER_CONFIG_DIR_VARIABLE, claudeUserConfigDirectory } from "../../backend/claude-user-config";
 import {
   type AgentSummary,
   isAgentSummary,
@@ -15,6 +14,7 @@ import {
 import { sourceText } from "@openbot/i18n/source";
 import { registerSecretValue } from "@openbot/logging";
 import { Deferred, Duration, Effect, Exit, Schema, Scope, Semaphore } from "effect";
+import { CLAUDE_USER_CONFIG_DIR_VARIABLE, claudeUserConfigDirectory } from "../../backend/claude-user-config";
 import { causeHelpers } from "../../backend/effect-boundary";
 import type { RemoteMemberRecord } from "../central-auth-records";
 import {
@@ -952,14 +952,6 @@ export class LocalServers {
     yield* this.#stopChild(entry);
     const paths = this.#paths(entry);
     for (const path of [paths.userData, paths.agentRoot]) {
-      const exists = yield* localIO(() => stat(path)).pipe(
-        Effect.as(true),
-        Effect.catch(({ cause }) =>
-          cause instanceof Error && "code" in cause && cause.code === "ENOENT"
-            ? Effect.succeed(false)
-            : Effect.fail(new LocalServerFailure({ cause })),
-        ),
-      );
       if (yield* pathExists(path)) yield* localIO(() => this.#options.trash(path));
     }
     const serverId = this.#registry.find(entry.id)?.serverId ?? null;

@@ -167,7 +167,6 @@ export function checkWorkflowAnswer(
     if (checked !== undefined && typeof checked === "object" && "problem" in checked)
       problems.push({ name: field.name, problem: checked.problem });
     else if (checked !== undefined && !isBlank(checked)) entries.push([field.name, checked]);
-      if (!field.optional) problems.push({ name: field.name, problem: "missing" });
     else if (field.optional) continue;
     else if (emptyList === "given" && isEmptyList(raw) && typeof checked === "object")
       entries.push([field.name, checked]);

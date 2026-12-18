@@ -295,7 +295,6 @@ async function scenario(
             : "Old routine",
         instruction: "Run the old routine.",
         active: true,
-        timezone,
         timezone: options.keptRoutine ? "Europe/Warsaw" : timezone,
         schedule: { kind: "interval", amount: 1, unit: "hours", anchorAt: "2026-10-01T00:00:00.000Z" },
       });

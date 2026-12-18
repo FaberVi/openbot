@@ -34,7 +34,6 @@ function linuxDesktopEntry(executablePath: string, icon: string, ownsWindow: boo
     "Terminal=false",
     "StartupNotify=true",
     ...(ownsWindow ? ["Categories=Development;", `StartupWMClass=${WM_CLASS}`] : ["NoDisplay=true"]),
-    "MimeType=x-scheme-handler/openbot;",
     `MimeType=${SCHEME_MIME_TYPE};`,
   ].join("\n")}\n`;
 }
@@ -210,7 +209,6 @@ const installThemeIcon = Effect.fn("LinuxDesktopEntry.installThemeIcon")(functio
       yield* desktopEntryIO(() => mkdir(directory, { recursive: true }));
       yield* desktopEntryIO(() => writeFile(path, icon, { mode: 0o644 }));
       logger.info(`Installed the launcher icon at ${path}.`);
-      return path;
     }),
   );
   if (result._tag === "Success") {
@@ -255,7 +253,7 @@ class DesktopEntryFailure extends Schema.TaggedError<DesktopEntryFailure>()("Des
   cause: Schema.Defect(),
 }) {}
 
-const { io: desktopEntryIO, sync: desktopEntrySync } = causeHelpers();
+const { io: desktopEntryIO, sync: desktopEntrySync } = causeHelpers(DesktopEntryFailure);
 
 function quoteExecutable(path: string): string {
   return `"${path.replace(/(["`$\\])/gu, "\\$1")}"`;

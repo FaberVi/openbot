@@ -4,7 +4,6 @@ import { useUniwind } from "uniwind";
 import { showFailureAlert } from "@/features/analytics/failure-reports";
 import { SettingsContent, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";
 import { SettingsSwitch } from "@/features/settings/components/settings-controls";
-import { haptics } from "@/shared/lib/haptics";
 import { useText } from "@/shared/lib/text";
 import {
   loadQuickActionChoice,
@@ -33,10 +32,8 @@ export function QuickActionsSettingsScreen() {
   }, []);
   const full = (kinds?.length ?? 0) >= QUICK_ACTION_LIMIT;
   function save(kind: QuickActionKind, enabled: boolean) {
-    setError(null);
     void saveQuickActionKind(kind, enabled).catch((error: unknown) => {
       showFailureAlert(error, "settings", t("mobile.settings.saveFailed"));
-      void haptics.notification("error");
     });
   }
   return (

@@ -63,7 +63,6 @@ export interface ChatDragScreen {
   items: readonly MobileSidebarItem[];
   pins: readonly SidebarPin[];
   collapsedSectionIds: ReadonlySet<string> | undefined;
-  sections: boolean;
   drops: ListDrops;
   canPin: boolean;
   scrollInsets: { top: number; bottom: number };
@@ -119,7 +118,6 @@ function sameTarget(left: ChatDropTarget | null, right: ChatDropTarget | null): 
   if (left.area === "pins" && right.area === "pins") return left.beforeKey === right.beforeKey;
   if (left.area === "list" && right.area === "list")
     return left.sectionId === right.sectionId && left.beforeChatId === right.beforeChatId;
-  return false;
   if (left.area === "folder" && right.area === "folder") return left.sectionId === right.sectionId;
   return left.area === "unpin" && right.area === "unpin";
 }

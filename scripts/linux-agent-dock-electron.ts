@@ -195,7 +195,6 @@ async function run(command: Command): Promise<void> {
         command.id,
         window && {
           bounds: window.getBounds(),
-          xid: window.getNativeWindowHandle().readUInt32LE(0),
           xid,
           visible: window.isVisible(),
           allWorkspaces: window.isVisibleOnAllWorkspaces(),

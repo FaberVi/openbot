@@ -17,7 +17,6 @@ const MIN_SHARE_WIDTH = 6;
 const CREDITS_HREF: Href = "/settings/credits";
 
 interface DrawerCreditsProps {
-  serverId: string | null;
   server: Pick<MobileServer, "id" | "role"> | null;
   open: boolean;
   onNavigate: (href: Href) => void;
@@ -43,7 +42,6 @@ export function DrawerCredits({ server, open, onNavigate }: DrawerCreditsProps) 
   const balance = primaryCreditServer(state)?.balance ?? state.balance;
   const elsewhere = showsPersonal && !wallet?.balance ? serverCreditHint(state, text) : undefined;
   const accessibilityLabel = single
-    wallet && serverAmount
     ? t("mobile.settings.credits.amount", { count: balance, amount: format.number(balance) })
     : !wallet
       ? t("mobile.server.drawer.credits.labelPersonal", { personal })

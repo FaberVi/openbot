@@ -11,7 +11,6 @@ import {
 import { retryNotSent } from "@/features/workspace/model/connection-waits";
 import { queryKeys } from "@/features/workspace/model/query-keys";
 import { showsOnline } from "@/features/workspace/model/server-status";
-import { haptics } from "@/shared/lib/haptics";
 import { currentText } from "@/shared/lib/text";
 
 type WorkflowStepFailure =
@@ -23,7 +22,6 @@ type WorkflowStepFailure =
 const NOT_SENT_RETRY_DELAYS_MS = [1_000, 2_000, 4_000, 8_000];
 
 export function showWorkflowFailure(error: unknown, title: MobileTextKey) {
-  void haptics.notification("error");
   const text = currentText();
   showFailureAlert(error, "routine", text.t(title), text.errorMessage(error, text.t("mobile.workflow.alert.tryAgain")));
 }
@@ -39,7 +37,6 @@ export function useWorkflowStepActions(serverId: string, workflowId: string) {
   const act = async <T>(operation: () => Promise<T>, failure: WorkflowStepFailure): Promise<T | undefined> => {
     setSending(true);
     try {
-      await operation();
       const result = await retryNotSent(operation, NOT_SENT_RETRY_DELAYS_MS);
       void queryClient.invalidateQueries({ queryKey: queryKeys.workflow(queryScope, serverId, workflowId) });
       return result;
@@ -51,7 +48,6 @@ export function useWorkflowStepActions(serverId: string, workflowId: string) {
     }
   };
   return {
-    busy,
     busy: sending || !online,
     decide: (step: WorkflowStep, approved: boolean) =>
       void act(() => decideWorkflowStep({ stepId: step.id, approved }, serverId), "mobile.workflow.run.decideFailed"),

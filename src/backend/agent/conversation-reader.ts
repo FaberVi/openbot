@@ -112,16 +112,10 @@ export class ConversationReader {
 
   searchFiles(
     query: string,
-    agentId?: string,
     cursor?: string,
     limit = 50,
-    includeSideThreads = false,
     excludedAgentIds: ReadonlySet<string> = new Set(),
   ): ConversationFileSearchPage {
-    return this.#store.database.searchConversationMessages(query, agentId, cursor, limit, includeSideThreads);
-  }
-
-  searchFiles(query: string, cursor?: string, limit = 50): ConversationFileSearchPage {
     return this.#store.database.searchConversationFiles(query, cursor, limit, excludedAgentIds);
   }
 

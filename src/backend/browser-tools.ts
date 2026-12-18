@@ -292,8 +292,6 @@ export const BROWSER_TOOL_DEFINITIONS = [
   }),
   browserTool({
     name: "list_logins",
-    description:
-      "List password manager and OpenBot Vault logins for the tab's site: id, title, username and hasOneTimePassword. No passwords or codes. Type the username, then call submit_secret with loginId.",
     description: `List saved logins from ${PASSWORD_MANAGER_BRAND_NAMES.join(", ")} and OpenBot Vault for this tab. Type the matching username. Pass id as loginId to submit_secret via tool_call. No secrets.`,
     shape: { tabId },
   }),

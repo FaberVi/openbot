@@ -218,7 +218,6 @@ interface LoggedEntry {
 function logged(): LoggedEntry[] {
   try {
     return completeLines(readFileSync(fakeLog, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line): LoggedEntry => JSON.parse(line));
   } catch {

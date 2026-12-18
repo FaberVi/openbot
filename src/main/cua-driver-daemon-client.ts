@@ -129,7 +129,6 @@ export class CuaDriverDaemonClient {
       });
     }).pipe(
       Effect.timeoutOrElse({
-        duration: REQUEST_TIMEOUT_MS,
         duration: this.#limits.timeoutMs,
         orElse: () =>
           Effect.fail(new CuaDriverFailure({ cause: new Error("The Computer Use driver did not answer in time.") })),
@@ -192,8 +191,6 @@ export class CuaDriverDaemonClient {
       return;
     }
     if (!isDynamicRecord(parsed)) {
-      const message =
-        isDynamicRecord(parsed) && typeof parsed.error === "string" ? parsed.error : "the request was refused";
       pending.reject(new Error("The Computer Use driver answered with no JSON."));
       return;
     }

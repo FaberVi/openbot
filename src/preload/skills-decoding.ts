@@ -405,7 +405,6 @@ export function decodeAgentTemplatePreview(value: unknown): AgentTemplatePreview
     agentId: requiredString(item, "agentId"),
     avatarColor: item.avatarColor ?? null,
     avatarUrl: nullableString(item, "avatarUrl"),
-    avatarImage: decodePreviewAvatarImage(item.avatarImage),
     updatedAt: nullableString(item, "updatedAt"),
     publication: item.publication === null ? null : decodeAgentTemplatePublication(item.publication),
     skillsError: nullableString(item, "skillsError"),

@@ -188,18 +188,10 @@ export function createAgentFolders({ service, userDataPath }: AgentFoldersDepend
     const agent = requireAgent(agentId);
     const current = agent.additionalFolders ?? [];
     const others = current.filter((folder) => folder !== replace);
-    if (!(await isDirectory(picked)))
-      return { outcome: "refused", path: picked, refusal: "missing", list: await list(agent) };
     const checked = await checkAdd(agent, picked, others);
-    const [workspace, shared] = await Promise.all([realFolder(agent.workspacePath), realFolder(service.sharedRoot)]);
-    const coverage = agentFolderCoverage(path, { workspace, shared, folders: others });
     if (checked.outcome !== "ready") return { ...checked, list: await list(agent) };
-    if (await isProtected(path, [workspace, shared]))
-      return { outcome: "refused", path, refusal: "protected", list: await list(agent) };
     const path = checked.path;
     const kept = others.filter((folder) => !folderInside(path, folder));
-    if (kept.length >= AGENT_FOLDER_LIMIT)
-      return { outcome: "refused", path, refusal: "limit", list: await list(agent) };
     const replacing = replace !== undefined && current.includes(replace);
     const next = replacing
       ? current.flatMap((folder) => (folder === replace ? [path] : kept.includes(folder) ? [folder] : []))

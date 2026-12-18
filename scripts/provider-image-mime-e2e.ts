@@ -183,7 +183,6 @@ async function entries(path: string): Promise<object[]> {
     throw error;
   });
   return completeLines(content)
-    .split("\n")
     .filter(Boolean)
     .map((line) => {
       const value = JSON.parse(line);

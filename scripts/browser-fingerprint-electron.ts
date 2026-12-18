@@ -99,7 +99,6 @@ const PRINT_PAGE = `<!doctype html><meta charset="utf-8"><title>print</title>
 
 const server = createServer((request, response) => {
   response.setHeader("Content-Type", "text/html; charset=utf-8");
-  response.end(PAGE);
   response.end(request.url === "/print" ? PRINT_PAGE : PAGE);
 });
 
@@ -130,7 +129,6 @@ async function main(): Promise<void> {
     phase("electron-ready");
     window = new BrowserWindow({
       show: false,
-      opacity: 0,
       opacity: process.platform === "linux" ? 1 : 0,
       width: 1024,
       height: 768,

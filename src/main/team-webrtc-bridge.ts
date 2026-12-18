@@ -449,10 +449,6 @@ export class TeamWebRtcBridge extends EventEmitter<TeamWebRtcBridgeEvents> {
           if (command.type === "send") return yield* Deferred.await(pending);
           yield* Deferred.await(pending).pipe(
             Effect.timeoutOrElse({
-              duration:
-                command.type === "send" || command.type === "send-egress"
-                  ? SEND_COMMAND_TIMEOUT_MS
-                  : COMMAND_TIMEOUT_MS,
               duration: command.type === "send-egress" ? EGRESS_SEND_COMMAND_TIMEOUT_MS : COMMAND_TIMEOUT_MS,
               orElse: () =>
                 Effect.fail(

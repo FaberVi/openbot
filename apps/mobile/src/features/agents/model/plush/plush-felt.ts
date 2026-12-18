@@ -74,12 +74,6 @@ export function enterLook(from: Look, state: PlushState, t: number): Look {
   return look;
 }
 
-function expression(id: ExpressionId): BotExpression {
-  const face = EXPRESSION_BY_ID.get(id);
-  if (!face) throw new Error("The plush expression is unknown.");
-  return face;
-}
-
 const NEUTRAL = plushAvatarExpression("neutre");
 const SAD = plushAvatarExpression("triste");
 const SLEEPY = plushAvatarExpression("somnolent");
@@ -392,22 +386,12 @@ export function sleepZs(track: DecorTrack, t: number): PlushZ[] {
   return zs;
 }
 
-const GREY = 0.55;
-const TINT = { gamma: 0.6, sheen: 0.08 };
-const toLinear = (value: number) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
-const toSrgb = (value: number) => (value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055);
-
 export function tintRamp(hex: string, avatarBody = false): Uint8Array {
   const color = hex.slice(0, 7);
-  const ink = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) => toLinear(channel / 255));
-  const median = toLinear(GREY);
   const rgb = avatarBody ? bodyTintRamp(color) : baseTintRamp(color);
   const ramp = new Uint8Array(256 * 4);
   for (let grey = 0; grey < 256; grey += 1) {
-    const light = (toLinear(grey / 255) / median) ** TINT.gamma;
-    const sheen = TINT.sheen * Math.max(0, (grey / 255 - GREY) / (1 - GREY)) ** 2;
     for (let channel = 0; channel < 3; channel += 1) {
-      const tinted = Math.min(1, (ink[channel] ?? 0) * light);
       ramp[grey * 4 + channel] = rgb[grey * 3 + channel] ?? 0;
     }
     ramp[grey * 4 + 3] = 255;

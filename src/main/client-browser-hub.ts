@@ -67,7 +67,6 @@ export class ClientBrowserHub implements ClientBrowser {
     if (kept) clearTimeout(kept.expiry);
     const expiry = setTimeout(() => this.sessionEnded(sessionId), this.#timing.presenceMs);
     expiry.unref?.();
-    this.#presence.set(sessionId, { memberId, tabs: presence.tabs, order: kept?.order ?? ++this.#order, expiry });
     this.#presence.set(sessionId, {
       memberId,
       tabs: presence.tabs,
@@ -161,13 +160,10 @@ export class ClientBrowserHub implements ClientBrowser {
         if (this.#send(memberId, sessionId, event)) return;
         if (this.#presence.get(sessionId)?.reconnecting) {
           pending.undelivered = event;
-        for (const deliver of this.#deliver) delivered = deliver(memberId, sessionId, event) || delivered;
-        if (!delivered) {
           return;
         }
         this.#pending.delete(event.id);
         resume(Effect.succeed(refused(event.id, "not-shared")));
-        }
       }).pipe(
         Effect.timeoutOrElse({
           duration: this.#timing.commandMs,

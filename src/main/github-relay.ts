@@ -75,7 +75,6 @@ export class GitHubRelay {
       .issueGitHubRoute(hostId, tokens, repositories)
       .pipe(toRemoteWorkflowError);
     const routed = new Map(issued.repositories.map((repository) => [repository.fullName.toLowerCase(), repository]));
-    return issued.ticket;
     this.#routed = routed;
     return { ticket: issued.ticket, complete: repositories.every((name) => routed.has(name)) };
   }).bind(this);

@@ -79,34 +79,6 @@ function usageWindows(limit: Pick<AccountUsageLimit, "primary" | "secondary" | "
   return [limit.primary, limit.secondary, limit.tertiary];
 }
 
-function normalizeUsageGroup(group: AccountRateLimitGroupResult): AccountUsageGroup {
-  return {
-    name: group.name.slice(0, INPUT_LIMITS.identifier),
-    models: group.models.slice(0, MAX_USAGE_GROUPS).map((model) => model.slice(0, INPUT_LIMITS.identifier)),
-    primary: normalizeUsageWindow(group.primary),
-    secondary: normalizeUsageWindow(group.secondary),
-  };
-}
-
-export function usageWindowHasReset(limit: AccountUsageLimit): boolean {
-  const now = Date.now() / 1_000;
-  return [limit, ...(limit.groups ?? [])].some((group) =>
-    usageWindows(group).some((window) => window?.resetsAt != null && window.resetsAt <= now),
-  );
-}
-
-export function usageWindowResetSince(limit: AccountUsageLimit, sinceMs: number): boolean {
-  const now = Date.now() / 1_000;
-  const since = sinceMs / 1_000;
-  return [limit, ...(limit.groups ?? [])].some((group) =>
-    usageWindows(group).some((window) => window?.resetsAt != null && window.resetsAt > since && window.resetsAt <= now),
-  );
-}
-
-function usageWindows(limit: Pick<AccountUsageLimit, "primary" | "secondary" | "tertiary">) {
-  return [limit.primary, limit.secondary, limit.tertiary];
-}
-
 function selectModelRateLimits(
   entries: Array<[string, AccountRateLimitResult]>,
   model: string,

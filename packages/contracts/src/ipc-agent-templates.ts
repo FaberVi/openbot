@@ -258,7 +258,6 @@ export function decodeHostAgentTemplatePreview(value: unknown): AgentTemplatePre
     agentId: value.agentId,
     avatarColor: value.avatarColor ?? null,
     avatarUrl: null,
-    avatarImage: decodeHostAvatarImage(value.avatarImage),
     updatedAt: value.updatedAt,
     publication: value.publication === null ? null : decodeHostAgentTemplatePublication(value.publication),
     skillsError: value.skillsError,

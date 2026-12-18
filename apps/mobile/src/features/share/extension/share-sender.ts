@@ -315,17 +315,6 @@ async function send(request: ShareSendRequest): Promise<void> {
     const message = messageRequest(request, draftIds, capabilities);
     const receipt = await teamRequest("message", {
       method: "POST",
-      path: TEAM_API_ROUTES.agent.messages(request.agentId),
-      body: {
-        text: request.text,
-        attachmentDraftIds: draftIds,
-        replyToMessageId: null,
-        timezone: request.timezone,
-        // A host with this capability stores a repeat of the message once.
-        ...(capabilities.includes(TEAM_MESSAGE_CLIENT_ID_CAPABILITY)
-          ? { clientMessageId: request.clientMessageId }
-          : {}),
-      },
       path: message.path,
       body: message.body,
       timeoutMs: MESSAGE_TIMEOUT_MS,

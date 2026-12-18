@@ -119,7 +119,6 @@ const registryHost = {
       snapshot.revision += 1;
     },
   },
-  browser: { listTabs: () => [], toolCanUseTab: () => false, beginTakeover: () => Effect.void, endTakeover: () => {} },
   browser: {
     listTabs: () => [],
     toolCanUseTab: () => false,

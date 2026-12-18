@@ -117,12 +117,10 @@ function writeDraft({ serverId }: ChatDraftTarget, key: string, value: SetStateA
 export function useComposerDraftSetter(chat: ChatDraftTarget): (value: SetStateAction<string>) => void {
   const key = outboxChatKey(chat);
   const { kind, serverId, id } = chat;
-  const draft = useComposerDrafts((state) => state.drafts[key]?.text ?? "");
   return useCallback(
     (value: SetStateAction<string>) => writeDraft({ kind, serverId, id }, key, value),
     [key, kind, serverId, id],
   );
-  return [draft, setDraft];
 }
 
 export function useComposerDraftText(chat: ChatDraftTarget): string {

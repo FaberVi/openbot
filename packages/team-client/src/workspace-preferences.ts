@@ -10,11 +10,6 @@ const WorkspacePreferences = Schema.Struct({
   hiddenChannels: Schema.mutableKey(Schema.optional(Schema.mutable(Schema.Array(Schema.String)))),
   pinnedWorkflows: Schema.mutableKey(Schema.optional(Schema.mutable(Schema.Array(Schema.String)))),
   collapsedSections: Schema.mutableKey(Schema.optional(Schema.mutable(Schema.Array(Schema.String)))),
-  pinOrder: Schema.mutableKey(
-    Schema.optional(
-      Schema.mutable(Schema.Array(Schema.Struct({ kind: Schema.Literals(["agent", "channel"]), id: Schema.String }))),
-    ),
-  ),
   pinOrder: Schema.mutableKey(Schema.optional(Schema.mutable(Schema.Array(SidebarPinEntry)))),
   folderPins: Schema.mutableKey(Schema.optional(Schema.mutable(Schema.Array(SidebarPinEntry)))),
   pinsPending: Schema.mutableKey(Schema.optional(Schema.Boolean)),

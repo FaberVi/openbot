@@ -18,9 +18,7 @@ function pinKey(taskId: string | null, messageId: string): string {
 
 function useServerOnline(serverId: string): boolean {
   return useMobileWorkspaceSelector((current) =>
-    (current) =>
     current.servers.some((server) => server.id === serverId && server.state === "online"),
-      current.canPinMessages(serverId),
   );
 }
 

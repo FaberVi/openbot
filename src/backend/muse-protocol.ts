@@ -127,7 +127,6 @@ export function museThreadItem(item: MuseItem): ThreadItem {
       return {
         ...common,
         type: "reasoning",
-        summary: (item.summary ?? []).map((value) => ({ type: "summaryText", text: value })),
         summary: item.summary ?? [],
       };
     case "userShell":

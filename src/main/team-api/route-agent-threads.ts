@@ -208,7 +208,6 @@ export async function routeAgentThreadReplies(
   };
   return json(
     202,
-    await runCauseEffect(tasks.sendMessage(message, memberSender(member), undefined, context.fromChrome)),
     countSentMessage(
       context,
       body,

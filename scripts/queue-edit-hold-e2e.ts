@@ -234,7 +234,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function turnTexts(): string[] {
   if (!existsSync(processLog)) return [];
   return completeLines(readFileSync(processLog, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line) => {
       const entry = JSON.parse(line);

@@ -17,7 +17,6 @@ function keyName(apiUrl: string, userId: string, hostId: string) {
 export function prefetchTrustedHostKeys(apiUrl: string, userId: string, hostIds: readonly string[]) {
   for (const hostId of hostIds) {
     const name = keyName(apiUrl, userId, hostId);
-  const key = (hostId: string) => `openbot.host-key.v1.${scope}.${remoteHostFingerprint(hostId)}`;
     if (earlyReads.has(name)) continue;
     const read = LockedKeychain.getItemAsync(name);
     read.catch(() => undefined);

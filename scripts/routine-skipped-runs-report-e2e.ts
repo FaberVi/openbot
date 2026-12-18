@@ -109,7 +109,6 @@ async function openFixture(): Promise<Fixture> {
       excludedAgents: () => new Set(),
       isRunning: () => false,
       usageLimited: () => false,
-      routineThread: () => null,
       routineThread: routineTestThreads(store, mailbox, conversation),
       waitThread: () => null,
       queueHold: () => null,

@@ -44,18 +44,10 @@ export function WorkspaceContexts({
   const [valueStore] = useState(() => createWorkspaceValueStore(value));
   useLayoutEffect(() => valueStore.publish(value), [valueStore, value]);
   return (
-    <MobileWorkspaceContext.Provider value={value}>
     <MobileWorkspaceStoreContext.Provider value={valueStore}>
       <MobileWorkspaceActionsContext.Provider value={actions}>{children}</MobileWorkspaceActionsContext.Provider>
     </MobileWorkspaceStoreContext.Provider>
-    </MobileWorkspaceContext.Provider>
   );
-}
-
-export function useMobileWorkspace(): MobileWorkspaceContextValue {
-  const value = useContext(MobileWorkspaceContext);
-  if (!value) throw new Error("useMobileWorkspace must be used within MobileWorkspaceProvider.");
-  return value;
 }
 
 export function useMobileWorkspaceActions(): MobileWorkspaceActions {

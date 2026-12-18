@@ -54,7 +54,6 @@ import type { VoiceAudioControl } from "./voice-audio-preference-store";
 export class MemorySourceAccountError extends Error {}
 
 export interface AgentHostSettingsDependencies {
-  agents: Pick<AgentService, "listAgents" | "listModels" | "updateAgent">;
   agents: Pick<
     AgentService,
     "listAgents" | "listModels" | "updateAgent" | "listMcpServers" | "listMcpSignIns" | "removeMcpServer"

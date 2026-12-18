@@ -24,7 +24,6 @@ serveFakeAcpAgent({
     peer.reply(request, {
       protocolVersion: 1,
       agentInfo: { name: "fake", title: mode, version: "1.0.0" },
-      agentCapabilities: { loadSession: true, sessionCapabilities: { resume: {} } },
       agentCapabilities: {
         loadSession: true,
         sessionCapabilities: process.env.FAKE_CLOSE === "1" ? { resume: {}, close: {} } : { resume: {} },

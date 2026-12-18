@@ -276,12 +276,9 @@ export class LiveActivityPushService {
             push: {
               token: target.value.token,
               environment: target.value.environment,
-      event: props ? "update" : "end",
-      sealed: props ? this.#sealToFit(props, registration.keys) : null,
               event,
               sealed,
               timestamp,
-      staleAt: props ? Math.floor((now + STALE_AFTER_MS) / 1000) : null,
               staleAt,
               priority: urgent ? 10 : 5,
               alert,
@@ -372,7 +369,6 @@ export class LiveActivityPushService {
     const colors = new Map(this.#options.agents.listAgents().map((agent) => [agent.id, agent.avatarColor ?? null]));
     const props = liveActivityView(presentation, {
       t: phoneText(value.locale),
-      agentColor: avatarHeadColor,
       agentColor: (agent) => avatarHeadColor(agent.avatarSeed, agent.avatarHue, colors.get(agent.id) ?? null),
       avatar: (_serverId, agent, mood) =>
         registration.photos.get(agent.id) ?? liveActivityBloubFile(agent.avatarSeed, agent.avatarHue, mood),

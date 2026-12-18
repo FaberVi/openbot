@@ -160,7 +160,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function fakeEntries(): LogEntry[] {
   if (!existsSync(fakeLog)) return [];
   return completeLines(readFileSync(fakeLog, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

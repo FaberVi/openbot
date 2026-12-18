@@ -245,7 +245,6 @@ function text(value: unknown, label: string): string {
 }
 
 function assertRefused(response: Awaited<ReturnType<typeof call>>, reason: string, label: string): void {
-  assert.ok(status >= 400 && status < 500, `${label} returned ${status}, not a refusal.`);
   assert.equal(response.status, 400, label);
   assert.equal(record(response.body, label).error, reason, label);
 }

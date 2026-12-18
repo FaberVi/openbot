@@ -302,7 +302,6 @@ const LATEST_RELEASES: Record<
     latestGitHubAsset(
       fetch,
       "google-antigravity/antigravity-cli",
-      () => `agy_cli_${ANTIGRAVITY_TARGETS[target]}.${target === "win32-x64" ? "zip" : "tar.gz"}`,
       () => antigravityAssetName(target),
       providerRuntimeDescriptor("antigravity").spec(target, lock),
       "",

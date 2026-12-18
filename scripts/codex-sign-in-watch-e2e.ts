@@ -86,7 +86,6 @@ const report: Report = { passed: false };
 function starts(): string[] {
   try {
     return completeLines(readFileSync(logPath, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line).executable);
   } catch {

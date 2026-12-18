@@ -129,7 +129,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function reads(): { pid: number; failed: boolean }[] {
   if (!existsSync(readLog)) return [];
   return completeLines(readFileSync(readLog, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

@@ -279,5 +279,4 @@ export function preparePlushTransition(
 
 export function plushStillSequence(geometry: PlushGeometry): PlushSequence {
   return rest(geometry).still;
-  return { frames: [frame], sources: [source] };
 }

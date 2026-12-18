@@ -101,7 +101,6 @@ function prompts(): Prompt[] {
     return [];
   }
   return completeLines(text)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line))
     .filter((entry) => entry.event === "prompt");

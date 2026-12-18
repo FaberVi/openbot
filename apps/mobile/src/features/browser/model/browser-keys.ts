@@ -4,7 +4,6 @@ import {
 } from "@openbot/contracts/team-protocol/browser-view-v1";
 import { graphemes } from "../../../shared/lib/graphemes";
 
-type NamedKey = "Backspace" | "Enter" | "Tab";
 const HARDWARE_NAMED_KEYS = [
   "Backspace",
   "Delete",

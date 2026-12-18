@@ -128,7 +128,6 @@ export function setDevelopmentOverrides(
   }
 }
 
-const ADDED_SECRET_NAMES = ["COMPANY_SIGN_IN_SECRET"] as const;
 const ADDED_DEFAULTS: Record<string, () => string> = {
   COMPANY_SIGN_IN_SECRET: developmentSecret,
   TURNSTILE_SITE_KEY: () => TURNSTILE_TEST_SITE_KEY,

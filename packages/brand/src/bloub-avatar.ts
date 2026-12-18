@@ -171,7 +171,6 @@ export function bloubAvatarProfile(
   return {
     shape: silhouette,
     expression,
-    color: color ?? (hue === null ? colorHex(automaticColor(seed)) : HUE_COLORS[hue]),
     color: avatarHeadColor(seed, hue, color),
   };
 }
@@ -181,7 +180,6 @@ export function avatarHueSwatch(hue: AvatarHue): string {
 }
 
 export function avatarHeadColor(seed: string, hue: AvatarHue | null, color: AvatarColor | null = null): string {
-  return bloubAvatarProfile(seed, hue, color).color;
   return color ?? (hue === null ? colorHex(automaticColor(seed)) : HUE_COLORS[hue]);
 }
 

@@ -115,13 +115,11 @@ function messageEvent(
   if (reply && replyFrom && !replyToBot && isNumber(reply.message_id)) {
     const replyAuthor = String(replyFrom.id);
     state.rememberName(replyAuthor, personName(replyFrom));
-    const replyFiles = inboundFiles(reply);
     state.rememberMessage({
       id: String(reply.message_id),
       threadKey,
       authorId: replyAuthor,
       authorName: state.name(replyAuthor) ?? replyAuthor,
-      text: (isString(reply.text) ? reply.text : isString(reply.caption) ? reply.caption : "") || fileNames(replyFiles),
       text: replyText,
       sentAt: sentAt(reply.date),
       ...(replyFiles.length ? { files: replyFiles } : {}),

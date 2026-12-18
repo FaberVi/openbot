@@ -269,7 +269,6 @@ function isEventRoutine(value: unknown): value is EventRoutine {
 }
 
 function isSaveEventRoutineResult(value: unknown): value is SaveEventRoutineResult {
-  return isDynamicRecord(value) && isEventRoutine(value.routine) && isNullableString(value.secret);
   return (
     isDynamicRecord(value) &&
     isEventRoutine(value.routine) &&
@@ -279,7 +278,6 @@ function isSaveEventRoutineResult(value: unknown): value is SaveEventRoutineResu
 }
 
 function isWebhookSecret(value: unknown): value is WebhookSecret {
-  return isDynamicRecord(value) && isString(value.secret) && value.secret.length > 0;
   return (
     isDynamicRecord(value) &&
     isString(value.secret) &&

@@ -177,7 +177,6 @@ function turnInputs(): string[] {
 function turnModels(): string[] {
   try {
     return completeLines(readFileSync(modelLog, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line));
   } catch {
@@ -188,7 +187,6 @@ function turnModels(): string[] {
 function consumed(): { idempotencyKey: unknown; outcome: string }[] {
   try {
     return completeLines(readFileSync(consumeLog, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line));
   } catch {

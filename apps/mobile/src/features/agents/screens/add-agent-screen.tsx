@@ -34,7 +34,6 @@ export function AddAgentScreen() {
   const pending = useRef(false);
   const [finished, setFinished] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const { failure, fail, clear } = useSaveFailure();
   const [triedCreate, setTriedCreate] = useState(false);
   const nameMissing = name.trim().length === 0;
@@ -75,7 +74,6 @@ export function AddAgentScreen() {
       void haptics.notification("success");
       setFinished(true);
     } catch (cause) {
-      void haptics.notification("error");
       if (!showProviderSetupFailure(cause, serverId, workspace().canManageProviders(serverId)))
         fail(cause, errorMessage(cause, t("mobile.agent.add.failed")));
       pending.current = false;
@@ -148,11 +146,6 @@ export function AddAgentScreen() {
         onChange={(value) => setRuntime((current) => ({ ...current, ...value }))}
       />
 
-      {error ? (
-        <Typography.Paragraph accessibilityRole="alert" align="center" className="text-danger-text">
-          {error}
-        </Typography.Paragraph>
-      ) : null}
       <SaveError failure={failure} align="center" />
     </SheetScrollView>
   );

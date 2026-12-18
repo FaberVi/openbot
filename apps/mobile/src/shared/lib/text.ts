@@ -1,8 +1,8 @@
-import { phoneCalendar, phoneLanguages } from "./phone-languages";
-import { useAppLanguage } from "@/features/settings/model/app-language";
 import { type AppLanguage, formatLocale, resolveLocale, type TranslatedLocale } from "@openbot/i18n/mobile";
 import { useSyncExternalStore } from "react";
 import { AppState } from "react-native";
+import { useAppLanguage } from "@/features/settings/model/app-language";
+import { phoneCalendar, phoneLanguages } from "./phone-languages";
 import { type MobileText, textFor } from "./text-value";
 
 export type { MobileText } from "./text-value";
@@ -21,19 +21,15 @@ const phoneSettingsListeners = new Set<() => void>();
 
 function phoneSettingsNow(): PhoneSettings {
   if (phoneSettings === null) {
-    systemLocale = phoneLocale();
     phoneSettings = readPhoneSettings();
     AppState.addEventListener("change", (state) => {
       if (state !== "active") return;
       const next = readPhoneSettings();
-      if (next === systemLocale) return;
-      systemLocale = next;
       if (next.locale === phoneSettings?.locale && next.calendar === phoneSettings?.calendar) return;
       phoneSettings = next;
       for (const notify of phoneSettingsListeners) notify();
     });
   }
-  return systemLocale;
   return phoneSettings;
 }
 

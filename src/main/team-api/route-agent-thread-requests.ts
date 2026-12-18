@@ -1,6 +1,5 @@
 import {
   AGENT_THREAD_REQUESTS_CAPABILITY,
-  AGENT_THREAD_REQUESTS_LIMIT,
   AGENT_THREAD_REQUESTS_ROUTES,
   agentThreadRequestsOf,
 } from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
@@ -23,14 +22,5 @@ export async function routeAgentThreadRequests(
   if (hiddenAgentIds.has(agentId)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireListedAgent(tasks, agentId);
   requireAgentLevel(context, agentId, "chat");
-  const threads = tasks
-    .listTasks(agentId)
-    .tasks.flatMap((task) =>
-      task.awaitedReplies?.length
-        ? [{ taskId: task.id, requests: task.awaitedReplies.slice(0, AGENT_THREAD_REQUESTS_LIMIT) }]
-        : [],
-    )
-    .slice(0, AGENT_THREAD_REQUESTS_LIMIT);
-  return json(200, { agentId, threads });
   return json(200, agentThreadRequestsOf(tasks.listTasks(agentId)));
 }

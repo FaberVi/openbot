@@ -180,7 +180,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function codexLog(): Array<{ method: string; params: unknown }> {
   try {
     return completeLines(readFileSync(fakeLog, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line));
   } catch {
@@ -933,7 +932,6 @@ try {
   assert.ok(manifestBytes, "The file has no manifest.");
   const manifest: {
     agents: { name: string; preferences?: { hidden?: boolean; hiddenWorks?: boolean } }[];
-    serverPreferences?: { timezone?: unknown; promptCacheTtl?: unknown; ownerNotificationLevel?: unknown };
     serverPreferences?: {
       timezone?: unknown;
       promptCacheTtl?: unknown;

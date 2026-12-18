@@ -133,7 +133,6 @@ process.stdout.on("error", (error) => {
 const write = (message) => process.stdout.write(JSON.stringify(message) + "\\n");
 const answer = (message) => {
   const params = message.params || {};
-  log({ method: message.method, threadId: params.threadId ?? null });
   const reference=params.input?.find?.(item=>item.text?.startsWith("<openbot_api_reference>"));
   log({ method: message.method, threadId: params.threadId ?? null, reference: Boolean(reference), member: reference?.text.includes("workspace_mode"), choices: reference?.text.includes("compact-view") && reference?.text.includes("expanded-view") });
   switch (message.method) {
@@ -368,7 +367,6 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
 function entries<T>(path: string): T[] {
   try {
     return completeLines(readFileSync(path, "utf8"))
-      .split("\n")
       .filter(Boolean)
       .map((line) => JSON.parse(line));
   } catch {

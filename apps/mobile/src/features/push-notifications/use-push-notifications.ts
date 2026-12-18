@@ -30,9 +30,9 @@ import { supportLog, supportLogValue } from "@/features/support/model/support-lo
 import type { MobileServer } from "@/features/workspace/model/workspace-types";
 import { isAndroid } from "@/shared/lib/platform";
 import { usePushEnvironment } from "@/shared/lib/push-environment";
+import { currentLocale, useText } from "@/shared/lib/text";
 import { drainPushNotificationInbox } from "./push-notification-inbox";
 import type { PushNotificationPreview } from "./push-notification-inbox-model";
-import { currentLocale, useText } from "@/shared/lib/text";
 import { pushNotificationsNative as native } from "./push-notifications-native";
 
 interface PushNotificationsInput {
@@ -225,7 +225,6 @@ export function usePushNotifications({
           secret: encodeLiveActivityBytes(liveActivityHostKeys(secret, server.id).secret),
           locale: currentLocale(),
           away: !foreground,
-          level: setting.level,
           level,
           mutedUntil: muted === null ? null : Math.ceil(muted / 1_000),
           preview: preference.preview,

@@ -269,7 +269,6 @@ function logEntries(): Array<{
 }> {
   if (!existsSync(processLog)) return [];
   return completeLines(readFileSync(processLog, "utf8"))
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

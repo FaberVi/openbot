@@ -50,16 +50,6 @@ export function isAgentMemory(value: unknown): value is AgentMemory {
   );
 }
 
-export function isAgentMemory(value: unknown): value is AgentMemory {
-  return (
-    isDynamicRecord(value) &&
-    isMemoryEntry(value) &&
-    isString(value.agentId) &&
-    value.agentId.length > 0 &&
-    value.agentId.length <= INPUT_LIMITS.identifier
-  );
-}
-
 export interface ArchivedAgentMemory extends AgentMemory {
   archivedAt: string;
 }

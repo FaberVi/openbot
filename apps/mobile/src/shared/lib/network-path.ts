@@ -39,9 +39,6 @@ function record(state: Network.NetworkState): void {
     const change = previous ? networkChange(previous, next) : null;
     previous = rememberedPoint(previous, next);
     if (!change) return;
-  const moved = previous !== undefined && type !== previous;
-  previous = type;
-  if (moved) for (const notify of listeners) notify();
     pending = strongerChange(pending, change);
     if (pending === "moved") emit();
     else settleTimer ??= setTimeout(emit, SETTLE_MS);

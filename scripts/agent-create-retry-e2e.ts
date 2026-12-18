@@ -317,7 +317,6 @@ function turns(): { turnId: string; text: string }[] {
     return [];
   }
   return completeLines(log)
-    .split("\n")
     .filter(Boolean)
     .map((line) => JSON.parse(line));
 }

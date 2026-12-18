@@ -65,7 +65,6 @@ export class TurnTraces {
   readonly #turns = new Map<string, RunningTrace>();
 
   begin(turnId: string, startedAt: string, provider: AgentProviderId): void {
-    this.#turns.set(turnId, { startedAt, steps: new Map(), outcomes: new Map() });
     this.#turns.set(turnId, {
       provider,
       startedAt,

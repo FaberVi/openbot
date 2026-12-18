@@ -17,8 +17,6 @@ const PREVIEW_FORMAT = `v1-${ATTACHMENT_PREVIEW_EDGE}`;
 const PREVIEW_CACHE_BYTES = 512 * 1024 * 1024;
 const PREVIEW_MAX_AGE_MS = 30 * 24 * 60 * 60_000;
 const PRUNE_EVERY = 64;
-const PREVIEW_SOURCE_BYTES = 40 * 1024 * 1024;
-const PREVIEW_SOURCE_PIXELS = 40_000_000;
 const SMALL_FILE_BYTES = 256 * 1024;
 const JPEG_QUALITY = 82;
 const KNOWN_ENTRIES = 4096;
@@ -52,14 +50,12 @@ function decodedPicture(bytes: Uint8Array, maxPixels = ATTACHMENT_PREVIEW_SOURCE
   const facts = jpeg ? jpegFacts(file) : { orientation: 1, pixels: file.readUInt32BE(16) * file.readUInt32BE(20) };
   if (facts.pixels === 0 || facts.pixels > maxPixels) return null;
   const source = nativeImage.createFromBuffer(file);
-  if (source.isEmpty()) return null;
   return source.isEmpty() ? null : { file, png, orientation: facts.orientation, source };
 }
 
 function fittedPicture(source: NativeImage, edge: number, orientation: number): NativeImage {
   const { width, height } = source.getSize();
   const scale = Math.min(1, edge / Math.max(width, height));
-  if (scale === 1 && file.length <= SMALL_FILE_BYTES && facts.orientation === 1) return null;
   const resized =
     scale < 1
       ? source.resize({

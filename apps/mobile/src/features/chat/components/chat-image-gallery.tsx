@@ -390,7 +390,7 @@ export function ChatGalleryTile({
 }) {
   const { t } = useText();
   const muted = useThemeColor("muted");
-  const { pending, localUri, uri, dimensions, query } = useAttachmentFile();
+  const { pending, localUri, uri, dimensions, query } = useAttachmentFile(serverId, attachment, true, false, true);
   const [loaded, setLoaded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const source = useChatImageSource(attachment.id, TILE_RADIUS);
