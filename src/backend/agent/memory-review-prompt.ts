@@ -116,10 +116,8 @@ export function memoryReviewPrompt(
         ]
       : []),
     '- Write each memory as a short declarative fact with one fact per entry, such as "The user prefers short answers.", not as an instruction such as "Always answer briefly." Start a memory of more than one sentence with a short label and a colon, such as "Release notes: ...".',
-    "- Write the text of each memory that you add or update in the language of the user's messages in the chat, not in the language of these rules or of messages from other agents. When the chat has no message from the user, use the language of the agent's answers. Keep names, numbers, paths and dates as they are written.",
     "- Only the searchable memories that relate most to this chat are listed; the count includes the others.",
     "- Do not add what a memory already says. Update or merge an existing memory before you add a new one, and forget a memory that the chat shows is wrong.",
-    "- When the memories are at the limit, merge or forget memories in the same answer to make room.",
     "- Archive a memory that is still true but no longer in use, such as a finished plan or an old release. At the limit, the least recently used memories go to the archive by themselves. Search finds archived memories and restores them.",
     "- Do not change, forget or archive a memory whose userControlled is true or whose origin is manual: the user wrote or chose it.",
     '- Use "essential" only for a fact that the agent needs in almost every chat. The essential memories share the budget below; use "searchable" for the rest.',

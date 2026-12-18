@@ -41,11 +41,9 @@ export function withTransaction<T>(db: DatabaseSync, work: () => T): T {
 }
 
 export async function withTransactionAsync<T>(db: DatabaseSync, work: () => Promise<T>): Promise<T> {
-  db.exec("BEGIN IMMEDIATE");
   beginTransaction(db);
   try {
     const result = await work();
-    db.exec("COMMIT");
     commitTransaction(db);
     return result;
   } catch (error) {

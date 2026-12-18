@@ -432,7 +432,6 @@ export class ProviderHistoryStore {
         const row = databaseRow(value);
         if (!row) continue;
         rows.push(row);
-        lastRowId = requiredNumberColumn(row, "row_id");
         bytes += Buffer.byteLength(requiredStringColumn(row, "item_json"));
         if (rows.length >= COMPACTION_BATCH_ROWS || bytes >= COMPACTION_BATCH_BYTES) {
           lastRowId = requiredNumberColumn(row, "row_id");

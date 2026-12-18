@@ -86,7 +86,6 @@ export function moveReadCursorsBeforeRemoval(db: DatabaseSync, threadId: string,
   db.prepare(
     "UPDATE projection_thread_read_baselines SET through_message_id = ? WHERE thread_id = ? AND through_message_id = ?",
   ).run(previous, threadId, messageId);
-  scrubDeletedMessageEvents(db, threadId, messageId);
 }
 
 function previousShownMessageId(db: DatabaseSync, threadId: string, messageId: string): string | null {

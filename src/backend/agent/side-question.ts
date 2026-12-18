@@ -84,7 +84,6 @@ export function sideQuestionPrompt(
 ): string {
   const earlier = earlierTurns(input);
   return [
-    "You are the agent in this profile. The user asks a side question about your chat with them. The question and your answer stay out of the chat, and you cannot use tools here. Answer from the chat and from what you know. Give the shortest complete answer in plain text or Markdown.",
     openBotSideQuestionPersonality(agent.name, agent.title),
     "<agent_profile>",
     promptJson({
