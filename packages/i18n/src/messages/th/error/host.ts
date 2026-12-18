@@ -24,13 +24,11 @@ export const messages = {
   "error.host.timezoneInvalid": "ไม่รู้จักเขตเวลานี้",
   "error.host.signalHomeUnknown": "ไม่สามารถใช้เซิร์ฟเวอร์ Signal นี้ได้",
   "error.host.turnLimitInvalid": "ขีดจำกัดเธรดนี้ไม่ถูกต้อง",
-  "error.host.agentLimitInvalid": "ขีดจำกัดเอเจนต์นี้ไม่ถูกต้อง",
   "error.host.maintenanceInterrupted": "การบำรุงรักษาโฮสต์ถูกขัดจังหวะ ตรวจสอบแอปพลิเคชันและรีเซ็ตสถานะโฮสต์ก่อนลองอีกครั้ง",
   "error.host.updateFailed":
     "อัปเดตโฮสต์ไม่สำเร็จระหว่าง {phase} ตรวจสอบความเป็นเจ้าของบันเดิล การลงนาม สถานะของผู้เช่า และพื้นที่ว่างในดิสก์ก่อนรีเซ็ตสถานะ",
   "error.host.tenantsNotIdle": "ผู้เช่าไม่ได้อยู่ในสถานะว่างต่อเนื่องห้านาทีภายในสองชั่วโมง",
   "error.host.tenantShutdownTimeout": "การปิดผู้เช่าหมดเวลา ยังไม่ได้เริ่มแทนที่แอปพลิเคชัน",
   "error.host.tenantHealthMissing": "รายงานสถานะของผู้เช่าหายไปหรือผิดปกติหลังรีสตาร์ต ตรวจสอบเซสชันของผู้เช่าก่อนอัปเดตครั้งถัดไป",
-  "error.host.sharedInstructionsInvalid": "ข้อความนี้ไม่ถูกต้องหรือยาวเกินไป",
   "error.host.personalityInvalid": "ไม่รู้จักรูปแบบการตอบนี้",
 } as const satisfies PartialTranslation<typeof source>;

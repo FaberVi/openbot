@@ -62,10 +62,6 @@ export const messages = {
   "error.import.transferEmpty": "該檔案不包含任何助手和設定。",
   "error.import.transferTooLarge":
     "傳輸檔案必須小於 2 GB，且不超過 50,000 個檔案。請關閉工作區檔案，或匯出更少的助手。",
-  "error.import.transferOverLimit":
-    "傳輸檔案必須小於 64 GB，且不超過 500,000 個檔案。請關閉工作區檔案，或匯出更少的助手。",
-  "error.import.transferHostUpdate":
-    "此伺服器只接受小於 2 GB 且不超過 50,000 個檔案的傳輸檔案。請更新伺服器以傳送更大的檔案。",
   "error.import.transferAgentInvalid": "檔案中的助手 {number} 無效，因此已跳過。",
   "error.import.transferSettingsInvalid": "檔案中的應用設定無效，因此沒有匯入。",
   "error.import.transferModelMissing":
@@ -93,7 +89,6 @@ export const messages = {
   "error.import.transferAgentEnv": "{name}：請在「設定」中重新輸入 {names} 的值。",
   "error.import.transferMcpValues":
     "{name}：該 MCP 伺服器已新增，但處於關閉狀態。請檢查它的命令，重新輸入它的值和完整地址，並在「市場 > 應用」中開啟它。",
-  "error.import.transferMcpSignIn": "{name}：應用以關閉狀態新增。請重新連線，然後在 市場、應用 中開啟。",
   "error.import.transferValuesCleared": "{name}：它的引數或地址中可能含有機密的值已被移除。請在「設定」中重新輸入。",
   "error.import.transferSharedKept": "共享資料夾中有 {number} 個檔案在這裡已經存在，因此保持原樣。",
   "error.import.transferPartSkipped": "檔案的部分內容無法匯入。其他部分已在此伺服器上，請不要再次匯入該檔案。",

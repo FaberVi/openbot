@@ -47,18 +47,6 @@ export const messages = {
   "mobile.settings.billing.footer":
     "Open Instellingen → Facturering in OpenBot op je computer om een abonnement of de betaalmethode te wijzigen of facturen te bekijken.",
   "mobile.settings.credits.title": "Credits",
-  "mobile.settings.credits.useLoadFailed": "Kan de creditinstellingen van deze server niet laden.",
-  "mobile.settings.credits.balances": "Serversaldi",
-  "mobile.settings.credits.search": "Servers zoeken",
-  "mobile.settings.credits.noMatches": "Geen overeenkomende servers",
-  "mobile.settings.credits.current": "Deze server",
-  "mobile.settings.credits.switch": "Naar deze server wisselen",
-  "mobile.settings.credits.settings": "Creditinstellingen",
-  "mobile.settings.credits.viewAll": "Alle saldo’s bekijken",
-  "mobile.settings.credits.onServers": {
-    one: "{amount} server heeft credits",
-    other: "{amount} servers hebben credits",
-  },
   "mobile.settings.credits.yours": "Persoonlijk account",
   "mobile.settings.credits.move.serverHas": {
     one: "{name} heeft {amount} credit",

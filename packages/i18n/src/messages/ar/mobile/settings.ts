@@ -54,22 +54,6 @@ export const messages = {
   "mobile.settings.billing.footer":
     "لتغيير خطة أو طريقة الدفع، أو لعرض الفواتير، افتح الإعدادات ← الفوترة في OpenBot على حاسوبك.",
   "mobile.settings.credits.title": "الأرصدة",
-  "mobile.settings.credits.useLoadFailed": "تعذر تحميل إعدادات الرصيد لهذا الخادم.",
-  "mobile.settings.credits.balances": "أرصدة الخوادم",
-  "mobile.settings.credits.search": "البحث عن خادم",
-  "mobile.settings.credits.noMatches": "لا توجد خوادم مطابقة",
-  "mobile.settings.credits.current": "هذا الخادم",
-  "mobile.settings.credits.switch": "التبديل إلى هذا الخادم",
-  "mobile.settings.credits.settings": "إعدادات الرصيد",
-  "mobile.settings.credits.viewAll": "عرض كل الأرصدة",
-  "mobile.settings.credits.onServers": {
-    zero: "لا يوجد رصيد على أي خادم",
-    one: "يوجد رصيد على خادم واحد",
-    two: "يوجد رصيد على خادمين",
-    few: "يوجد رصيد على {amount} خوادم",
-    many: "يوجد رصيد على {amount} خادمًا",
-    other: "يوجد رصيد على {amount} خادم",
-  },
   "mobile.settings.credits.yours": "الحساب الشخصي",
   "mobile.settings.credits.move.serverHas": {
     zero: "لا يوجد رصيد على {name}",

@@ -25,13 +25,11 @@ export const messages = {
   "error.host.timezoneInvalid": "無法識別該時區。",
   "error.host.signalHomeUnknown": "此 Signal 伺服器不可用。",
   "error.host.turnLimitInvalid": "此執行緒數上限無效。",
-  "error.host.agentLimitInvalid": "此助手數上限無效。",
   "error.host.maintenanceInterrupted": "主機維護被中斷。請先驗證應用並重置主機狀態，再重試。",
   "error.host.updateFailed":
     "主機更新在「{phase}」階段失敗。請先驗證軟體包所有權、簽名、租戶狀態和可用磁碟空間，再重置狀態。",
   "error.host.tenantsNotIdle": "租戶未能在兩小時內保持五分鐘的空閒。",
   "error.host.tenantShutdownTimeout": "租戶關閉超時。沒有開始替換應用。",
   "error.host.tenantHealthMissing": "重新啟動後租戶的健康報告缺失或不正常。請先檢查租戶會話，再進行下一次更新。",
-  "error.host.sharedInstructionsInvalid": "此文字無效或過長。",
   "error.host.personalityInvalid": "此回覆風格未知。",
 } as const satisfies PartialTranslation<typeof source>;

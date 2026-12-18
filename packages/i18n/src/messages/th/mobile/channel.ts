@@ -2,19 +2,6 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
-  "mobile.channel.parallel.label": "เอเจนต์ที่ทำงานพร้อมกัน",
-  "mobile.channel.parallel.hint": "จำนวนสมาชิกที่ทำงานได้พร้อมกัน",
-  "mobile.channel.parallel.default": "{count} (ค่าเริ่มต้น)",
-  "mobile.channel.retry.when": "เมื่อเอเจนต์ไม่ตอบ",
-  "mobile.channel.retry.wait": "รอฉัน",
-  "mobile.channel.retry.backup": "ลองใหม่สูงสุด 3 ครั้ง แล้วใช้โมเดลสำรอง",
-  "mobile.channel.retry.lead": "ลองใหม่สูงสุด 3 ครั้ง แล้วมอบหมายให้หัวหน้าช่อง",
-  "mobile.channel.retry.now": "ลองใหม่ตอนนี้",
-  "mobile.channel.retry.pause": "หยุดชั่วคราว",
-  "mobile.channel.retry.all": "ทำต่อทั้งหมด",
-  "mobile.channel.retry.pauseAll": "หยุดการลองใหม่ทั้งหมดชั่วคราว",
-  "mobile.channel.retry.settings": "ตั้งค่าการลองใหม่",
-  "mobile.channel.retry.cost": "หากรอบนั้นมีค่าใช้จ่ายเกิน 0.25 ดอลลาร์สหรัฐ ให้ลองใหม่เพียงครั้งเดียว",
   "mobile.channel.route.info": "ข้อมูล",
   "mobile.channel.route.memories": "ความจำ",
   "mobile.channel.route.memory": "ความจำ",
@@ -155,8 +142,4 @@ export const messages = {
   "mobile.channel.picture.icon.store": "ร้านค้า",
   "mobile.channel.picture.icon.workflow": "เวิร์กโฟลว์",
   "mobile.channel.picture.icon.card": "การ์ด",
-  "mobile.channel.list.loadFailed": "โหลดช่องไม่สำเร็จ",
-  "mobile.channel.actions.loadFailed": "โหลดการทำงานของงานไม่สำเร็จ",
-  "mobile.channel.actions.refreshFailedTitle": "รีเฟรชประวัติไม่ได้",
-  "mobile.channel.actions.changeFailedTitle": "เปลี่ยนงานไม่ได้",
 } as const satisfies PartialTranslation<typeof source>;

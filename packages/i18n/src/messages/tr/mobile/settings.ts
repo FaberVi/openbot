@@ -47,15 +47,6 @@ export const messages = {
   "mobile.settings.billing.footer":
     "Bir planı veya ödeme yöntemini değiştirmek ya da faturaları görmek için bilgisayarınızdaki OpenBot'ta Ayarlar → Faturalandırma bölümünü açın.",
   "mobile.settings.credits.title": "Krediler",
-  "mobile.settings.credits.useLoadFailed": "Bu sunucunun kredi ayarları yüklenemedi.",
-  "mobile.settings.credits.balances": "Sunucu bakiyeleri",
-  "mobile.settings.credits.search": "Sunucu ara",
-  "mobile.settings.credits.noMatches": "Eşleşen sunucu yok",
-  "mobile.settings.credits.current": "Bu sunucu",
-  "mobile.settings.credits.switch": "Bu sunucuya geç",
-  "mobile.settings.credits.settings": "Kredi ayarları",
-  "mobile.settings.credits.viewAll": "Tüm bakiyeleri göster",
-  "mobile.settings.credits.onServers": { one: "{amount} sunucuda kredi var", other: "{amount} sunucuda kredi var" },
   "mobile.settings.credits.yours": "Kişisel hesap",
   "mobile.settings.credits.move.serverHas": {
     one: "{name} sunucusunda {amount} kredi var",

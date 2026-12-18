@@ -6,16 +6,10 @@ export const messages = {
   "status.messaging.working": "處理中…",
   "status.messaging.queued": "等待中：之前的請求尚未完成，回答會發到這裡。",
   "status.messaging.busy": "等待中的請求太多。請稍後重試。",
-  "status.messaging.requestRefused":
-    "來自 {name} 的一條訊息沒有送達智慧體，因為等待中的請求太多。請在智慧體空閒時重新發送。",
   "status.messaging.failed": "OpenBot 無法完成此請求。詳情請見 OpenBot 主機。",
-  "status.messaging.stalled": "代理長時間沒有進展，因此 OpenBot 結束了此請求。請再次傳送訊息。",
   "status.messaging.noAnswer": "OpenBot 已結束，但沒有文字回答。",
   "status.messaging.noAgent": "這裡還沒有可以回答的助手。請在 OpenBot 中新增 Slack 排程助手。",
   "status.messaging.delegated": "一位隊友正在處理。答案會發到這裡。",
-  "status.messaging.delegatedBehindOtherWork": "團隊成員完成目前工作後會開始處理，回答會發到這裡。",
-  "status.messaging.delegatedTo": "團隊成員 {agent} 正在處理，回答會發到這裡。",
-  "status.messaging.delegatedToBusy": "團隊成員 {agent} 完成目前工作後會開始處理，回答會發到這裡。",
   "status.messaging.stopped": "已經停下。",
   "status.messaging.stop": "停下",
   "status.messaging.approvalTitle": "OpenBot 請求批准後繼續。",
@@ -45,16 +39,6 @@ export const messages = {
   "status.messaging.telegramLinked": "OpenBot 已連線到此聊天。提及 {bot} 或回覆 OpenBot 的訊息，即可向助手提問。",
   "status.messaging.telegramNotLinked":
     "OpenBot 未連線到該聊天。要連線，請開啟 OpenBot 應用，前往 市場 → 應用 → Telegram，然後選擇「加入群組」或「開啟私訊」。",
-  "status.messaging.telegramLinkTaken":
-    "另一個 OpenBot 帳戶已連線到該聊天。要將其連線到你的 OpenBot，請先在另一個帳戶中斷開連線：市場 → 應用 → Telegram →「斷開連線」。",
-  "status.messaging.telegramLinkLimit":
-    "該 OpenBot 伺服器的 Telegram 聊天數已達上限。要連線該聊天，請在 OpenBot 中斷開另一個聊天：市場 → 應用 → Telegram。",
-  "status.messaging.telegramLinkExpired":
-    "該連結已過期或已被使用。請在 OpenBot 中前往 市場 → 應用 → Telegram，然後再次選擇「開啟私訊」或「加入群組」。",
-  "status.messaging.telegramLinkFailed":
-    "OpenBot 無法連線該聊天。請等待幾分鐘，然後在 OpenBot 中前往 市場 → 應用 → Telegram，再次選擇「加入群組」或「開啟私訊」。",
-  "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot 無法連線該群組。可能的原因：連結已過期、OpenBot 伺服器的聊天數已達上限，或另一個 OpenBot 帳戶已連線到該群組。請在 OpenBot 中前往 市場 → 應用 → Telegram，然後再次選擇「加入群組」。",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "在 Telegram 中回答並詢問團隊",
   "status.messaging.whatsappNoAgent": "這裡還沒有助手能回答。請在 OpenBot 中新增 WhatsApp 排程助手。",
@@ -71,8 +55,6 @@ export const messages = {
     "此 WhatsApp 號碼還關聯了另一個 OpenBot，所以你可能會收到兩條回覆。要解決此問題，請在手機上的 WhatsApp 中開啟「已關聯裝置」，然後登出你不用的 OpenBot。",
   "status.messaging.whatsappPaused":
     "短時間內收到的訊息太多，OpenBot 已在此暫停回覆 10 分鐘。如果此號碼還關聯了另一個 OpenBot，請在手機上的 WhatsApp 中開啟「已關聯裝置」，然後登出你不用的 OpenBot。",
-  "status.messaging.whatsappNotDelivered": "WhatsApp 沒有接受這條回答，所以對方沒有收到。",
-  "status.messaging.whatsappPartlyDelivered": "WhatsApp 沒有接受這條回答的全部內容，所以對方只收到了一部分。",
   "status.messaging.whatsappOrchestratorName": "WhatsApp 排程助手",
   "status.messaging.whatsappOrchestratorTitle": "在 WhatsApp 中回答並排程團隊",
 } as const satisfies PartialTranslation<typeof source>;

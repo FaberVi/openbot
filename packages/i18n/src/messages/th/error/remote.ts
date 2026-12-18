@@ -16,7 +16,6 @@ export const messages = {
   "error.remote.testPanelFailed": "โฮสต์ไม่สามารถเปิดแผงทดสอบได้",
   "error.remote.sessionCapacity": "โฮสต์มีเซสชันที่ใช้งานอยู่สี่เซสชันแล้ว",
   "error.remote.linuxNeedsX11": "รีโมตเดสก์ท็อปบน Linux ต้องใช้เซสชัน X11 ไม่รองรับ Wayland",
-  "error.remote.macosUpdateRequired": "รีโมตเดสก์ท็อปต้องใช้ macOS {version} ขึ้นไปบนโฮสต์ อัปเดต macOS บนโฮสต์ แล้วลองอีกครั้ง",
   "error.remote.runtimeMissing":
     "ไม่มีรันไทม์ Sunshine และ Moonlight Web หรือโฮสต์นี้ไม่รองรับ ติดตั้ง OpenBot รุ่นเต็มบน Mac, โฮสต์ Windows x64 หรือโฮสต์ Linux x64 แล้วรีสตาร์ต OpenBot",
   "error.remote.testActive": "มีการทดสอบรีโมตเดสก์ท็อปอยู่ ลองอีกครั้งเมื่อการทดสอบสิ้นสุด",
@@ -88,11 +87,7 @@ export const messages = {
   "error.remote.connectionNotStarted": "OpenBot ไม่สามารถเริ่มการเชื่อมต่อกับเซิร์ฟเวอร์นี้ได้ หากยังเกิดขึ้น ให้ปิด OpenBot แล้วเปิดอีกครั้ง",
   "error.remote.connectionServiceUnreachable":
     "คอมพิวเตอร์นี้เข้าถึงบริการเชื่อมต่อของ OpenBot ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต OpenBot จะเชื่อมต่อใหม่โดยอัตโนมัติ",
-  "error.remote.deviceConnectionServiceUnreachable":
-    "อุปกรณ์นี้เข้าถึงบริการเชื่อมต่อของ OpenBot ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและ VPN OpenBot จะเชื่อมต่อใหม่โดยอัตโนมัติ",
   "error.remote.serverAnswerTimeout": "เซิร์ฟเวอร์ไม่ตอบกลับภายในเวลาที่กำหนด OpenBot จะเชื่อมต่อใหม่โดยอัตโนมัติ",
-  "error.remote.signInConnectionClosed":
-    "การเชื่อมต่อกับเซิร์ฟเวอร์ปิดลงระหว่างลงชื่อเข้าใช้ หากยังเกิดขึ้น ตรวจสอบว่าวันที่และเวลาบนเซิร์ฟเวอร์และบนอุปกรณ์นี้ถูกต้อง",
   "error.remote.connectionCancelled": "การเชื่อมต่อระยะไกลถูกยกเลิก",
   "error.remote.hostDisconnected": "การเชื่อมต่อกับเซิร์ฟเวอร์ขาดหาย ตรวจสอบว่าการดำเนินการเสร็จแล้วหรือไม่ แล้วลองอีกครั้ง",
   "error.remote.eventGap": "ลำดับเหตุการณ์ของโฮสต์ขาดช่วง",
@@ -100,7 +95,6 @@ export const messages = {
   "error.remote.fileTransportIsStopped": "การรับส่งไฟล์ผ่าน WebRTC หยุดอยู่",
   "error.remote.fileTooLarge": "ไฟล์มีขนาดใหญ่กว่า 100 MB",
   "error.remote.fileSetTooLarge": "ชุดไฟล์ที่กำลังใช้งานมีขนาดใหญ่กว่า 250 MB",
-  "error.remote.fileSetBusy": "มีไฟล์ขนาดใหญ่กำลังย้ายพร้อมกันมากเกินไป รอให้เสร็จ แล้วลองอีกครั้ง",
   "error.remote.fileTransferTimeout": "การโอนไฟล์ผ่าน WebRTC หมดเวลา",
   "error.remote.fileTransferFailed": "การโอนไฟล์ผ่าน WebRTC ไม่สำเร็จ",
   "error.remote.fileResumeFailed": "ไม่สามารถดำเนินการโอนไฟล์ผ่าน WebRTC ต่อได้ก่อนหมดเวลา",
@@ -186,8 +180,6 @@ export const messages = {
   "error.remote.signalClosed": "การเชื่อมต่อกับ Signal ปิดลงก่อนที่โฮสต์จะตอบ",
   "error.remote.relayUnavailable": "Signal ไม่ได้ส่งเซิร์ฟเวอร์รีเลย์สำหรับการเชื่อมต่อนี้ ลองอีกครั้งภายหลัง",
   "error.remote.iceFailed": "ไม่สามารถเชื่อมต่อกับโฮสต์โดยตรงได้ ไฟร์วอลล์ VPN หรือพร็อกซีอาจบล็อกไว้",
-  "error.remote.hostPrivateNetwork":
-    "โฮสต์เสนอเฉพาะที่อยู่ในเครือข่ายส่วนตัว (Tailscale หรือ Wi-Fi เดียวกัน) และอุปกรณ์นี้เข้าถึงไม่ได้ เชื่อมต่ออุปกรณ์นี้กับเครือข่ายนั้น หากโฮสต์ใช้ เครือข่ายส่วนตัว ให้ตั้ง Mobile Connect > วิธีที่อุปกรณ์เชื่อมต่อ เป็น ผ่าน OpenBot ที่โฮสต์",
   "error.remote.iceDisconnected": "การเชื่อมต่อโดยตรงกับโฮสต์ขาดหาย",
   "error.remote.webrtcBlocked":
     "อุปกรณ์นี้บล็อกการเชื่อมต่อที่ OpenBot ต้องใช้ หากเปิดโหมดล็อกดาวน์อยู่ ให้ปิดสำหรับ OpenBot ใน การตั้งค่า > ความเป็นส่วนตัวและความปลอดภัย > โหมดล็อกดาวน์",
@@ -217,10 +209,6 @@ export const messages = {
   "error.remote.serverNotLoaded": "OpenBot โหลดเซิร์ฟเวอร์ไม่สำเร็จ ลองอีกครั้ง",
   "error.remote.localServerNotStarted":
     "เซิร์ฟเวอร์ในคอมพิวเตอร์นี้ไม่เริ่มทำงาน ลองอีกครั้ง หากยังไม่เริ่ม ให้รีสตาร์ต OpenBot ในคอมพิวเตอร์นี้",
-  "error.remote.restoreConflict": "ไฟล์เซิร์ฟเวอร์บางไฟล์หายไปหรือมีการเปลี่ยนแปลง OpenBot จึงกู้คืนเซิร์ฟเวอร์อย่างปลอดภัยไม่ได้",
-  "error.remote.localServerShared": "บัญชีอื่นใช้พื้นที่ทำงานในเครื่องนี้อยู่ OpenBot จึงไม่สามารถลบพื้นที่ทำงานนี้จากบัญชีนี้ได้",
-  "error.remote.localServerCleanupPending": "OpenBot ย้ายไฟล์เซิร์ฟเวอร์บางไฟล์ไม่ได้ จะลองอีกครั้งเมื่อเริ่มครั้งถัดไป",
-  "error.remote.localServerBusy": "รอให้เอเจนต์ เวิร์กโฟลว์ และการถ่ายโอนไฟล์ในคอมพิวเตอร์เครื่องนี้ทำงานเสร็จ แล้วลองอีกครั้ง",
   "error.remote.localServerNotFound": "เซิร์ฟเวอร์นี้ไม่ได้อยู่ในคอมพิวเตอร์นี้",
   "error.remote.localServerAccountRemovalFailed":
     "ลบเซิร์ฟเวอร์ในคอมพิวเตอร์ของเซิร์ฟเวอร์แล้ว แต่บัญชียังแสดงเซิร์ฟเวอร์อยู่ ลบอีกครั้งเพื่อนำออกจากบัญชี",

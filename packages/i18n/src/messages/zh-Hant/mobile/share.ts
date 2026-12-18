@@ -6,7 +6,6 @@ export const messages = {
   "mobile.share.signInTitle": "登入後分享",
   "mobile.share.signInDescription": "掃描電腦上 OpenBot 顯示的QR 碼，然後就能選擇由哪個助手或頻道接收你分享的內容。",
   "mobile.share.reading": "正在讀取分享的內容…",
-  "mobile.share.readFailedTitle": "無法讀取分享的內容",
   "mobile.share.readFailed": "OpenBot 無法讀取你分享的內容。請重新分享。",
   "mobile.share.content": "要分享的內容",
   "mobile.share.footer": "聊天開啟後，這些內容會出現在輸入框中。傳送之前不會發出任何內容。",

@@ -47,18 +47,6 @@ export const messages = {
   "mobile.settings.billing.footer":
     "Para cambiar un plan o el método de pago, o ver las facturas, abre Ajustes → Facturación en OpenBot en tu ordenador.",
   "mobile.settings.credits.title": "Créditos",
-  "mobile.settings.credits.useLoadFailed": "No se pudo cargar la configuración de créditos de este servidor.",
-  "mobile.settings.credits.balances": "Saldos de servidores",
-  "mobile.settings.credits.search": "Buscar servidores",
-  "mobile.settings.credits.noMatches": "No hay servidores que coincidan",
-  "mobile.settings.credits.current": "Este servidor",
-  "mobile.settings.credits.switch": "Cambiar a este servidor",
-  "mobile.settings.credits.settings": "Ajustes de créditos",
-  "mobile.settings.credits.viewAll": "Ver todos los saldos",
-  "mobile.settings.credits.onServers": {
-    one: "{amount} servidor tiene créditos",
-    other: "{amount} servidores tienen créditos",
-  },
   "mobile.settings.credits.yours": "Cuenta personal",
   "mobile.settings.credits.move.serverHas": {
     one: "{name} tiene {amount} crédito",

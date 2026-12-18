@@ -32,7 +32,6 @@ export const messages = {
   "customProvider.error.contextWindowInvalid": "請輸入 {min} 到 {max} 之間的整數個 token。",
   "customProvider.error.maxOutputInvalid": "請輸入 {min} 到 {max} 之間的整數個 token。",
   "customProvider.error.maxOutputNeedsWindow": "最大輸出需要上下文視窗。",
-  "customProvider.error.maxOutputAboveWindow": "最大輸出必須小於上下文視窗。",
   "customProvider.error.headerNameRequired": "輸入請求標頭名稱。",
   "customProvider.error.headerNameInvalid": "使用有效的 HTTP 請求標頭名稱。",
   "customProvider.error.headerDuplicate": "該供應商已設定 {name}。",
@@ -114,14 +113,6 @@ export const messages = {
   "customProvider.discovery.selectAll": "全選",
   "customProvider.discovery.deselectAll": "取消全選",
   "customProvider.discovery.noMatch": "沒有與搜尋匹配的模型。",
-  "customProvider.discovery.unlisted": {
-    one: "有 {count} 個模型不在此清單中：{names}。",
-    other: "有 {count} 個模型不在此清單中：{names}。",
-  },
-  "customProvider.discovery.unlistedMore": { one: "另外 {count} 個", other: "另外 {count} 個" },
-  "customProvider.discovery.removeUnlisted": {
-    other: "刪除 {count} 個模型",
-  },
   "customProvider.preset.title": "新增供應商或智慧體",
   "customProvider.preset.description": "選擇本機模型伺服器、端點或 ACP 智慧體。",
   "customProvider.preset.heading": "自定義新增",

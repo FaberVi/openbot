@@ -12,6 +12,4 @@ export const messages = {
   "error.app.remoteIdentityUnavailable": "遠端主機的身份不可用。",
   "error.app.iceServersMissing": "遠端 Signal 尚未提供 ICE 伺服器。",
   "error.app.finishLocalTest": "請先完成本機測試，再切換顯示器。",
-  "error.app.windowBlockedBySecuritySoftware":
-    "這台電腦上的安全軟體可能停止了 OpenBot 視窗。請在安全軟體（例如 Kaspersky）中將 OpenBot.exe 新增為受信任的應用程式，然後重新啟動 OpenBot。",
 } as const satisfies PartialTranslation<typeof source>;

@@ -12,7 +12,6 @@ export const messages = {
   "mobile.liveActivity.unread": { other: "ยังไม่อ่าน {count}" },
   "mobile.liveActivity.moreRequests": { other: "+{count} คำขอ" },
   "mobile.liveActivity.moreChats": { other: "+{count} เพิ่มเติม" },
-  "mobile.liveActivity.planStep": "ขั้นตอน {current} จาก {total}",
   "mobile.liveActivity.question.fallback": "{name} ต้องการคำตอบ",
   "mobile.liveActivity.approval.fallback": "ตรวจสอบการดำเนินการที่ขอก่อนเริ่มทำงาน",
   "mobile.liveActivity.takeover.fallback": "ทำขั้นตอนในเบราว์เซอร์ให้เสร็จ เพื่อให้เอเจนต์ทำงานต่อได้",
@@ -46,8 +45,4 @@ export const messages = {
   "mobile.liveActivity.island.approvalCommand": "คำสั่งต้องได้รับการตรวจสอบ",
   "mobile.liveActivity.island.approvalFileChange": "การเปลี่ยนแปลงไฟล์ต้องได้รับการตรวจสอบ",
   "mobile.liveActivity.island.approvalPermissions": "สิทธิ์ต้องได้รับการตรวจสอบ",
-  "mobile.liveActivity.androidChannel": "การอัปเดตสด",
-  "mobile.liveActivity.voiceCall.mute": "ปิดเสียง",
-  "mobile.liveActivity.voiceCall.unmute": "เปิดเสียง",
-  "mobile.liveActivity.voiceCall.end": "วางสาย",
 } as const satisfies PartialTranslation<typeof source>;

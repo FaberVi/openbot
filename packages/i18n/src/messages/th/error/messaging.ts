@@ -17,8 +17,6 @@ export const messages = {
     "OpenBot ไม่สามารถเข้าถึง Telegram บนคอมพิวเตอร์นี้ ลงชื่อเข้าใช้ ตั้งชื่อให้คอมพิวเตอร์นี้ แล้วลองอีกครั้ง",
   "error.messaging.telegramRelayUnreachable":
     "OpenBot ไม่สามารถเชื่อมต่อกับบริการของตนจากคอมพิวเตอร์นี้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต VPN พร็อกซี หรือไฟร์วอลล์ แล้วลองอีกครั้ง",
-  "error.messaging.telegramRelayCertificate":
-    "OpenBot ไม่สามารถสร้างการเชื่อมต่อที่ปลอดภัยกับบริการของตนจากคอมพิวเตอร์นี้ ซอฟต์แวร์ความปลอดภัยที่สแกนทราฟฟิก HTTPS หรือวันที่และเวลาที่ไม่ถูกต้องบนคอมพิวเตอร์นี้อาจเป็นสาเหตุ ตรวจสอบรายการเหล่านี้ แล้วลองอีกครั้ง",
   "error.messaging.telegramServiceUnavailable": "OpenBot ไม่สามารถเชื่อมต่อ Telegram ในขณะนี้ ลองอีกครั้งภายหลัง",
   "error.messaging.whatsappNotConnected": "ยังไม่ได้เชื่อมต่อหมายเลข WhatsApp นี้",
   "error.messaging.whatsappUnsupported": "คอมพิวเตอร์นี้ไม่สามารถเชื่อมต่อกับ WhatsApp",

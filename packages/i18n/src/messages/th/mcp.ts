@@ -28,7 +28,6 @@ export const messages = {
   "mcp.signIn.copyLink": "คัดลอกลิงก์",
   "mcp.signIn.pasteHint": "หากลงชื่อเข้าใช้บนอุปกรณ์อื่น ให้คัดลอกที่อยู่ที่เบราว์เซอร์ของอุปกรณ์นั้นแสดงในตอนท้าย แล้ววางที่นี่",
   "mcp.test.connected": { other: "เชื่อมต่อแล้ว · {count} เครื่องมือ" },
-  "mcp.test.noTools": "เชื่อมต่อแล้ว แต่เซิร์ฟเวอร์ไม่มีเครื่องมือ ตรวจสอบว่าเปิดเครื่องมือใดไว้ในการตั้งค่าของบริการนั้น แล้วทดสอบอีกครั้ง",
   "mcp.status.testing": "กำลังทดสอบ…",
   "mcp.status.failed": "ล้มเหลว",
   "mcp.status.enabled": "เปิดใช้งาน",
@@ -36,7 +35,6 @@ export const messages = {
   "mcp.status.signedIn": "ลงชื่อเข้าใช้แล้ว",
   "mcp.status.signingIn": "กำลังลงชื่อเข้าใช้…",
   "mcp.status.signInNeeded": "ต้องลงชื่อเข้าใช้",
-  "mcp.status.signInAppNeeded": "ต้องมีแอปลงชื่อเข้าใช้",
   "mcp.status.refused": "ถูกปฏิเสธ",
   "mcp.status.checkUrl": "ตรวจสอบ URL",
   "mcp.status.noAnswer": "ไม่มีการตอบกลับ",
@@ -63,8 +61,6 @@ export const messages = {
   "mcp.panel.commandDescription":
     "ใส่เฉพาะโปรแกรม การเปิดใช้ไม่ได้อ่านช่องนี้เป็นบรรทัดคำสั่ง ดังนั้นคำอย่าง serve-sqlite ให้ใส่ในอาร์กิวเมนต์ด้านล่าง",
   "mcp.panel.arguments": "อาร์กิวเมนต์",
-  "mcp.panel.argumentsDescription":
-    "ใส่อาร์กิวเมนต์แต่ละตัวในแถวของตัวเอง เช่น ใส่ -y ในแถวหนึ่งและชื่อแพ็กเกจในแถวถัดไป ส่วนพาธโฟลเดอร์ที่มีช่องว่างให้อยู่ในแถวเดียว",
   "mcp.panel.addArgument": "เพิ่มอาร์กิวเมนต์",
   "mcp.panel.argument": "อาร์กิวเมนต์ {position}",
   "mcp.panel.removeArgument": "ลบอาร์กิวเมนต์ {position}",
@@ -99,7 +95,6 @@ export const messages = {
   "mcp.panel.cancelSignIn": "ยกเลิกการลงชื่อเข้าใช้",
   "mcp.panel.useAddress": "ใช้ที่อยู่นี้",
   "mcp.panel.signInTo": "ลงชื่อเข้าใช้ {name}",
-  "mcp.panel.noSignInNeeded": "{name} ไม่ต้องลงชื่อเข้าใช้ ใช้งานได้เลย",
   "mcp.panel.signInWaiting": { other: "ลงชื่อเข้าใช้ในเบราว์เซอร์ให้เสร็จ OpenBot จะหยุดรอหลังจาก {count} นาที" },
   "mcp.panel.signInWaitingOn": { other: "กำลังเปิดหน้าลงชื่อเข้าใช้บน {host} OpenBot จะหยุดรอหลังจาก {count} นาที" },
   "mcp.panel.appTitle": "แอปลงชื่อเข้าใช้",

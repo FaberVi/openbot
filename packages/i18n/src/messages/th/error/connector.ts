@@ -12,7 +12,6 @@ export const messages = {
   "error.connector.githubOffline":
     "OpenBot เชื่อมต่อ GitHub ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและการตั้งค่า DNS ของคอมพิวเตอร์หรือเซิร์ฟเวอร์ที่เรียกใช้ OpenBot แล้วลองอีกครั้ง",
   "error.connector.githubExpired": "การเชื่อมต่อ GitHub หมดอายุแล้ว เชื่อมต่อ GitHub อีกครั้ง",
-  "error.connector.githubTooManyAccounts": "OpenBot เชื่อมต่อบัญชี GitHub ได้สูงสุด {limit} บัญชี นำบัญชีออกหนึ่งบัญชีก่อน",
   "error.connector.githubFileUnreadable": "อ่านไฟล์การเชื่อมต่อ GitHub ไม่ได้",
   "error.connector.githubFileTooLarge": "ไฟล์การเชื่อมต่อ GitHub มีขนาดใหญ่เกินไป",
   "error.connector.linkDenied": "การลงชื่อเข้าใช้ Link ถูกปฏิเสธ",
@@ -24,38 +23,6 @@ export const messages = {
   "error.connector.linkNoCard": "บัญชี Link ไม่มีบัตร เพิ่มบัตรใน Link",
   "error.connector.linkFileUnreadable": "อ่านไฟล์การเชื่อมต่อ Link ไม่ได้",
   "error.connector.linkFileTooLarge": "ไฟล์การเชื่อมต่อ Link มีขนาดใหญ่เกินไป",
-  "error.connector.nearSignIn": "ลงชื่อเข้าใช้ OpenBot เพื่อใช้กระเป๋าเงินคริปโต",
-  "error.connector.nearServiceUnavailable": "บริการกระเป๋าเงินคริปโตไม่พร้อมใช้งาน ลองอีกครั้งในภายหลัง",
-  "error.connector.nearWalletNotFound": "กระเป๋าเงินนี้ไม่ได้เป็นของบัญชี OpenBot หรือเซิร์ฟเวอร์นี้",
-  "error.connector.nearWalletLimit": "วันนี้สร้างกระเป๋าเงินใหม่มากเกินไป ลองอีกครั้งพรุ่งนี้",
-  "error.connector.nearProviderBusy": "NEAR Intents ไม่ตอบสนองในขณะนี้ ลองอีกครั้งในอีกไม่กี่นาที",
-  "error.connector.nearNoWallet": "ยังไม่ได้ตั้งค่ากระเป๋าเงินคริปโต ตั้งค่าได้ใน การตั้งค่าเซิร์ฟเวอร์ > ห้องนิรภัย > คริปโต",
-  "error.connector.nearWalletExists": "ตั้งค่ากระเป๋าเงินคริปโตไว้แล้ว",
-  "error.connector.nearFrozen": "การชำระเงินจากกระเป๋าเงินคริปโตถูกหยุดชั่วคราว เปิดใช้ต่อได้ใน การตั้งค่าเซิร์ฟเวอร์ > ห้องนิรภัย > คริปโต",
-  "error.connector.nearAgentNotAllowed":
-    "เอเจนต์นี้ชำระเงินจากกระเป๋าเงินคริปโตไม่ได้ เปิดใช้ได้ใน การตั้งค่าเซิร์ฟเวอร์ > ห้องนิรภัย > คริปโต",
-  "error.connector.nearGrantExpired":
-    "OpenBot ไม่มีสิทธิ์ชำระเงินสำหรับกระเป๋าเงินคริปโต ต่ออายุได้ใน การตั้งค่าเซิร์ฟเวอร์ > ห้องนิรภัย > คริปโต",
-  "error.connector.nearUnknownAsset": "กระเป๋าเงินคริปโตไม่มีสินทรัพย์ {asset}",
-  "error.connector.nearAmountInvalid": "{amount} ไม่ใช่จำนวน {asset} ที่ถูกต้อง",
-  "error.connector.nearRecipientInvalid": "{recipient} ไม่ใช่บัญชี NEAR หรือ chain:address",
-  "error.connector.nearRefused": "NEAR Intents Agent API ปฏิเสธคำขอ: {detail}",
-  "error.connector.nearUnexpected": "NEAR Intents Agent API ส่งคำตอบที่ไม่คาดคิด: {detail}",
-  "error.connector.nearUnreachable": "OpenBot เชื่อมต่อ NEAR Intents Agent API ไม่ได้: {detail}",
-  "error.connector.nearFileUnreadable": "อ่านไฟล์กระเป๋าเงินคริปโตไม่ได้",
-  "error.connector.nearFileTooLarge": "ไฟล์กระเป๋าเงินคริปโตมีขนาดใหญ่เกินไป",
-  "error.connector.nearSigningCanceled": "ยกเลิกการลงนามแล้ว",
-  "error.connector.nearSigningExpired": "ไม่ได้รับลายเซ็นทันเวลา ลองอีกครั้ง",
-  "error.connector.nearSigningInvalid": "ลายเซ็นจากเบราว์เซอร์ไม่ถูกต้อง",
-  "error.connector.nearSigningBusy": "มีลายเซ็นอื่นรออยู่ในเบราว์เซอร์ ทำให้เสร็จหรือยกเลิกก่อน",
-  "error.connector.nearPolicyCooldown": "คุณเปลี่ยนกฎของกระเป๋าเงินได้อีกครั้งเวลา {time}",
-  "error.connector.nearPolicyPending": "การเปลี่ยนนโยบายยังไม่เสร็จ ลองอีกครั้งในอีกไม่กี่นาที",
-  "error.connector.nearDeclined": "เจ้าของปฏิเสธการชำระเงิน",
-  "error.connector.nearUncertain": "OpenBot ไม่ทราบว่าส่งการชำระเงินแล้วหรือไม่ อย่าชำระเงินซ้ำ เจ้าของตรวจสอบประวัติกระเป๋าเงินได้",
-  "error.connector.nearPaymentFailed": "การชำระเงินล้มเหลว: {detail}",
-  "error.connector.nearPaymentUnknown": "การชำระเงินนี้ไม่ได้รอคำตอบอีกต่อไป",
-  "error.connector.nearRuleFull": "กฎการชำระเงินหนึ่งข้อมีผู้รับได้สูงสุด {limit} ราย",
-  "error.connector.nearRulesFull": "กระเป๋าเงินมีกฎการชำระเงินได้สูงสุด {limit} ข้อ",
   "error.connector.onePasswordCliMissing":
     "OpenBot หา 1Password CLI ไม่พบ ติดตั้งและเปิดการผสานรวมในแอป 1Password หรือใช้โทเค็นบัญชีบริการ",
   "error.connector.onePasswordCliInstallFailed":
@@ -71,8 +38,6 @@ export const messages = {
   "error.connector.onePasswordTokenRejected": "1Password ไม่ยอมรับโทเค็นบัญชีบริการ",
   "error.connector.onePasswordUnreachable": "OpenBot เชื่อมต่อ 1Password ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
   "error.connector.onePasswordRateLimited": "1Password ได้รับคำขอมากเกินไป รอสักครู่ แล้วลองอีกครั้ง",
-  "error.connector.onePasswordRequestLimit":
-    "1Password ได้รับคำขอจากบัญชีบริการมากเกินไป ลองอีกครั้งใน 1 ชั่วโมง หากยังล้มเหลว แสดงว่าบัญชี 1Password ของคุณถึงขีดจำกัดรายวันแล้ว ให้ลองอีกครั้งใน 24 ชั่วโมง บัญชีบริการทั้งหมดในบัญชีของคุณนับรวมในขีดจำกัดนี้",
   "error.connector.onePasswordNoVault": "บัญชีบริการอ่านตู้เซฟไม่ได้ ให้สิทธิ์เข้าถึงตู้เซฟ แล้วลองอีกครั้ง",
   "error.connector.onePasswordReadFailed":
     "OpenBot อ่านข้อมูลเข้าสู่ระบบของคุณใน 1Password ไม่ได้ ยกเลิกการเชื่อมต่อ 1Password แล้วเชื่อมต่ออีกครั้ง",
@@ -92,10 +57,6 @@ export const messages = {
   "error.connector.bitwardenHostUnlockFailed": "ปลดล็อก Bitwarden บนเซิร์ฟเวอร์นี้ไม่ได้ ตรวจสอบรหัสผ่านหลัก แล้วเชื่อมต่ออีกครั้ง",
   "error.connector.bitwardenCliInstallFailed":
     "ติดตั้ง Bitwarden CLI บนเซิร์ฟเวอร์นี้ไม่ได้ ตรวจสอบการเชื่อมต่อเครือข่ายของเซิร์ฟเวอร์ แล้วเชื่อมต่ออีกครั้ง",
-  "error.connector.bitwardenCliCannotStart":
-    "Bitwarden CLI ไม่เริ่มทำงานบนเซิร์ฟเวอร์นี้ เชื่อมต่ออีกครั้ง หากยังไม่เริ่มทำงาน ให้เลือก วิธีใช้ > รายงานปัญหา",
-  "error.connector.bitwardenCliOutdated":
-    "Bitwarden ปฏิเสธ Bitwarden CLI บนเซิร์ฟเวอร์นี้เพราะเก่าเกินไป อัปเดต OpenBot บนเซิร์ฟเวอร์นี้ แล้วเชื่อมต่ออีกครั้ง หากคุณติดตั้ง bw บนเซิร์ฟเวอร์นี้เอง ให้อัปเดตด้วย",
   "error.connector.bitwardenFileUnreadable": "อ่านไฟล์การเชื่อมต่อ Bitwarden ไม่ได้",
   "error.connector.passwordManagerUnknown": "OpenBot ไม่รู้จักโปรแกรมจัดการรหัสผ่านนี้",
   "error.connector.passwordManagerMethod": "โปรแกรมจัดการรหัสผ่านนี้เชื่อมต่อด้วยวิธีนี้ไม่ได้",

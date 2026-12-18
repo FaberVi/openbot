@@ -50,14 +50,6 @@ export const messages = {
   "provider.action.cancelRestart": "取消此次重新啟動",
   "provider.restartPending": "目前任務停止後重新啟動",
 
-  "provider.endpointWait.title": "端點更改正在等待",
-  "provider.endpointWait.agents":
-    "{agents} 的背景工作停止後，{name} 會讀取你的端點更改，最多在該工作安靜下來後 30 分鐘。",
-  "provider.endpointWait.background":
-    "其智慧體的背景工作停止後，{name} 會讀取你的端點更改，最多在該工作安靜下來後 30 分鐘。",
-  "provider.endpointWait.restart": "重新啟動會立即讀取，並停止該工作。",
-  "provider.picker.customPendingBackground":
-    "端點的模型尚未載入。供應商會在其智慧體的背景工作停止後讀取這些模型。伺服器設定 > 供應商會顯示是哪些智慧體。",
   "provider.action.install": "安裝",
   "provider.action.signIn": "去登入",
   "provider.action.apiKey": "API 金鑰",
@@ -77,7 +69,6 @@ export const messages = {
   "provider.aria.install": "安裝 {name}",
   "provider.aria.signIn": "登入到 {name}",
   "provider.aria.codeFallback": "用程式碼登入 {name}",
-  "provider.aria.addressFallback": "貼上 {name} 的登入地址",
   "provider.aria.moreActions": "{name} 的其他操作",
   "provider.aria.use": "讓 OpenBot 使用 {name}",
   "provider.use.inUseOne": "{agent} 正在使用 {name}。請先更改此助手的模型，再關閉 {name}。",
@@ -104,23 +95,16 @@ export const messages = {
   "provider.codeLogin.linkTitle": "改在其他裝置上登入 {name}",
   "provider.codeLogin.pageTitle": "登入到 {name}",
 
-  "provider.codeLogin.addressDescription": "請在瀏覽器中完成登入。登入完成後，此視窗會自動關閉。",
   "provider.codeLogin.pageDescription": "此頁面已在 {host} 的瀏覽器中開啟。請在這裡登入。",
   "provider.codeLogin.relayStarting": "正在 {host} 上開始 {name} 登入…",
   "provider.codeLogin.pageOpening": "{host} 正在開啟 {name} 的登入頁…",
   "provider.codeLogin.linkStep": "登入 {name}。OpenBot 會自動繼續。",
-  "provider.codeLogin.thisComputerDescription": "請在這台電腦的瀏覽器中開啟此連結。OpenBot 會在這裡等待。",
-  "provider.codeLogin.copyLink": "複製連結",
   "provider.codeLogin.chatgptDeviceSetting":
     "在電腦上的 ChatGPT 中，開啟安全設定，為 Codex 開啟裝置程式碼登入。工作帳號由工作區管理員開啟。",
   "provider.useApp.title": "請在 OpenBot 應用裡連線 {name}",
   "provider.useApp.description":
     "{name} 的登入會返回到發起登入的電腦，瀏覽器分頁無法接收。請在 OpenBot 應用中連線 {name}，應用會自動完成登入。",
   "provider.useApp.download": "下載應用",
-  "provider.region.title": "你的 {name} 帳號在哪個站點？",
-  "provider.region.description": "選擇你註冊 {name} 帳號的站點。",
-  "provider.region.mainlandChina": "{site}（中國大陸）",
-  "provider.region.global": "{site}（國際）",
   "provider.picker.noEndpoints": "暫無端點",
   "provider.picker.customCounts": "{endpoints} · {agents}",
   "provider.picker.agentModel": "助手所用模型",
@@ -187,7 +171,6 @@ export const messages = {
   "provider.effort.xhigh": "超高",
   "provider.effort.max": "最大",
   "provider.effort.ultra": "Ultra",
-  "provider.effort.persistent": "持續",
   "provider.museKey.title": "用於 Muse 的 Meta API 金鑰",
   "provider.museKey.description": "可以在主機上儲存 Meta API 金鑰，也可以用 Muse CLI 登入。",
   "provider.museKey.label": "Meta API 金鑰",
@@ -200,18 +183,6 @@ export const messages = {
   "provider.geminiKey.label": "Gemini API 金鑰",
   "provider.claudeKey.title": "Anthropic API 金鑰",
   "provider.claudeKey.label": "Anthropic API 金鑰",
-  "provider.codexAccountKey.description":
-    "Codex 將金鑰儲存在這台電腦上，僅供此帳號使用。OpenAI 按金鑰對每個請求計費，而不是按 ChatGPT 方案。其他帳號不受影響。",
-  "provider.codexAccountKey.descriptionHost":
-    "Codex 將金鑰儲存在主機上，僅供此帳號使用。OpenAI 按金鑰對每個請求計費，而不是按 ChatGPT 方案。其他帳號不受影響。",
-  "provider.claudeAccountKey.description":
-    "Claude 將金鑰儲存在這台電腦上，僅供此帳號使用。Anthropic 按金鑰對每個請求計費，而不是按 Claude 方案。其他帳號不受影響。",
-  "provider.claudeAccountKey.descriptionHost":
-    "Claude 將金鑰儲存在主機上，僅供此帳號使用。Anthropic 按金鑰對每個請求計費，而不是按 Claude 方案。其他帳號不受影響。",
-  "provider.geminiAccountKey.description":
-    "Gemini 將金鑰儲存在這台電腦上，僅供此帳號使用。Google 按金鑰對每個請求計費，而不是按 Google AI 方案。其他帳號不受影響。",
-  "provider.geminiAccountKey.descriptionHost":
-    "Gemini 將金鑰儲存在主機上，僅供此帳號使用。Google 按金鑰對每個請求計費，而不是按 Google AI 方案。其他帳號不受影響。",
   "provider.cursorKey.title": "Cursor API 金鑰",
   "provider.cursorKey.description":
     "第一個之後的每個 Cursor 帳號都使用 API 金鑰。在 Cursor 控制台的 Integrations 中建立金鑰，然後貼上到這裡。金鑰儲存在這台電腦上。",
@@ -252,16 +223,13 @@ export const messages = {
   "provider.account.addLabel": "新增另一個 {name} 帳戶",
 
   "provider.account.addWithCode": "用驗證碼新增帳號",
-  "provider.account.addWithKey": "用 API 金鑰新增帳號",
   "provider.account.count": {
     other: "{count} 個帳戶",
   },
   "provider.account.numbered": "帳戶 {number}",
-  "provider.account.apiKeyNumbered": "API 金鑰 {number}",
   "provider.account.apiKey": "API 金鑰",
   "provider.account.listLabel": "{name} 帳戶",
   "provider.account.usedBy": "{agents} 正在使用",
-  "provider.account.sameEmail": "與 {name} 的電子郵件相同",
   "provider.account.failed": "登入未成功",
   "provider.account.moreActions": "{name} 的其他操作",
   "provider.account.renameLabel": "{name} 的名字",
@@ -284,11 +252,6 @@ export const messages = {
   "provider.account.resetUsageFailed": "{name} 的用量重置失敗。",
   "provider.account.pool": "帳號池",
   "provider.account.poolDescription": "助手先用一個帳號，直到接近用量限額，再換到限額最先重置的帳號。",
-  "provider.account.poolStrategy": "帳號用法",
-  "provider.account.poolFillFirst": "先用滿",
-  "provider.account.poolSpread": "分散",
-  "provider.account.poolSpreadDescription":
-    "助手分散到剩餘用量最多的帳號。只有當另一個帳號的餘量多很多時，助手才會換帳號。",
   "provider.account.inUse": "使用中",
   "provider.account.notInPool": "不在池中",
   "provider.account.leaveOutOfPool": "移出帳號池",
@@ -327,7 +290,6 @@ export const messages = {
   "provider.settings.removeCredentials": "OpenBot 會從這台電腦上刪除此帳戶的登入資訊。",
   "provider.settings.disconnectTitle": "斷開 {name}？",
   "provider.settings.disconnectOthers": "在你重新連線 {provider} 之前，其他 {provider} 帳號會等待。",
-  "provider.settings.disconnectBackup": "如果有可用的備用模型，{agents} 會使用它。否則，在你重新登入之前它們無法執行。",
   "provider.settings.disconnectLocal": "OpenBot 會在這台電腦上登出 {provider}。終端中的 {provider} CLI 也會登出。",
   "provider.settings.disconnectHost": "OpenBot 會在伺服器上登出 {provider}。",
   "provider.settings.usageLow": "還剩 {percent} · {window}",
@@ -367,16 +329,6 @@ export const messages = {
   "provider.settings.cacheExpiryCompactionDescription":
     "當上下文達到 10 萬個令牌或更多的聊天在 1 小時快取下處於空閒狀態時，智慧體會在快取過期前壓縮上下文。這樣下一條訊息就不會在沒有快取的情況下重新讀取完整上下文。",
   "provider.settings.cacheExpiryCompactionLoadFailed": "無法載入此伺服器的壓縮設定。",
-  "provider.settings.suggestions": "建議",
-  "provider.settings.promptSuggestions": "建議下一條訊息",
-  "provider.settings.promptSuggestionsDescription":
-    "助手回覆後，輸入框可能會顯示建議的下一條訊息。按 Tab 鍵即可使用。每條建議會多使用一次簡短的模型請求。",
-  "provider.settings.promptSuggestionsLoadFailed": "無法載入此伺服器的建議設定。",
-  "provider.settings.voice": "語音",
-  "provider.settings.voiceAudio": "以音訊傳送語音",
-  "provider.settings.voiceAudioDescription":
-    "在語音對話中，模型會聽到你的錄音，而不只是轉寫文字。錄音會和轉寫文字一起傳送，模型可以糾正轉寫中的錯誤。",
-  "provider.settings.voiceAudioLoadFailed": "無法載入此伺服器的語音設定。",
   "provider.settings.claudeSetup": "Claude Code",
   "provider.settings.claudeUserSetup": "使用我的 Claude Code 配置",
   "provider.settings.claudeUserSetupDescription":
@@ -388,10 +340,7 @@ export const messages = {
   "provider.settings.compactWindow": "壓縮聊天的大小",
   "provider.settings.compactWindowDescription":
     "當聊天達到此大小時，Claude Code 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
-  "provider.settings.compactWindowOpenBotDescription":
-    "當聊天達到此大小時，OpenBot 會總結較早的輪次。較低可使輪次更快、更便宜。較高會保留更多細節。視窗較小的模型會在其自身上限處壓縮。",
   "provider.settings.compactWindowDefault": "Claude Code 預設",
-  "provider.settings.compactWindowModelLimit": "模型上限",
   "provider.settings.compactWindowTokens": "{size} 個 token",
   "provider.settings.compactWindowLoadFailed": "無法載入該伺服器的壓縮大小。",
   "provider.settings.environment": "環境",

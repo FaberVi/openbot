@@ -28,7 +28,6 @@ export const messages = {
     "ส่วนขยาย OpenBot ในเบราว์เซอร์นี้จะใช้ {email} ได้ ได้แก่ เซิร์ฟเวอร์ เอเจนต์ และแชทของคุณ คุณยกเลิกได้ในรายการอุปกรณ์ของบัญชี",
   "webClient.extension.allow": "อนุญาต",
   "webClient.extension.failed": "ส่วนขยายไม่ได้ลงชื่อเข้าใช้ ลองอีกครั้งจากส่วนขยาย",
-  "webClient.extension.done": "ปิดแท็บนี้แล้วกลับไปที่ส่วนขยายได้",
   "webClient.notice.connecting": "กำลังเชื่อมต่อกับเซิร์ฟเวอร์ของคุณ",
   "webClient.notice.findingHosts": "กำลังค้นหาเซิร์ฟเวอร์ของคุณ",
   "webClient.notice.hostsFailed": "โหลดเซิร์ฟเวอร์ของคุณไม่สำเร็จ",
@@ -51,10 +50,6 @@ export const messages = {
   "webClient.agent.unconfirmed": "ยังไม่ได้ยืนยันผลลัพธ์ ปิดฟอร์มนี้และตรวจสอบเซิร์ฟเวอร์ก่อนลองอีกครั้ง",
   "webClient.error.usageOffline": "เชื่อมต่อกับเซิร์ฟเวอร์เพื่อดูการใช้งาน",
   "webClient.error.desktopOnly": "การดำเนินการนี้ใช้ได้ในแอปเดสก์ท็อป",
-  "webClient.voice.notSetUp":
-    "เซิร์ฟเวอร์นี้ยังไม่ได้ตั้งค่าการรู้จำเสียงพูด เจ้าของหรือผู้ดูแลเลือกโมเดลได้ใน การตั้งค่าเซิร์ฟเวอร์ → เอเจนต์ → การรู้จำเสียงพูด",
-  "webClient.voice.notUnderstood":
-    "OpenBot ฟังการบันทึกนี้ไม่เข้าใจ พูดอีกครั้ง หากเกิดขึ้นซ้ำ เจ้าของหรือผู้ดูแลเซิร์ฟเวอร์นี้เลือกโมเดลอื่นได้ใน การตั้งค่าเซิร์ฟเวอร์ → เอเจนต์ → การรู้จำเสียงพูด",
   "webClient.settings.preferences.title": "การกำหนดลักษณะ",
   "webClient.settings.preferences.description": "เลือกภาษาและเสียงของ OpenBot ในเบราว์เซอร์นี้",
   "webClient.error.checkConversation": "ตรวจสอบบทสนทนาก่อนส่งอีกครั้ง",

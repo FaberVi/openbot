@@ -17,8 +17,6 @@ export const messages = {
   "error.remote.testPanelFailed": "主機沒能開啟測試面板。",
   "error.remote.sessionCapacity": "該主機已有四個活動會話。",
   "error.remote.linuxNeedsX11": "Linux 上的遠端桌面需要 X11 會話。不支援 Wayland。",
-  "error.remote.macosUpdateRequired":
-    "遠端桌面需要主機執行 macOS {version} 或更高版本。請在主機上更新 macOS，然後重試。",
   "error.remote.runtimeMissing":
     "該主機缺少 Sunshine 和 Moonlight Web 執行環境，或不支援它。請在 Mac、Windows x64 主機或 Linux x64 主機上安裝完整的 OpenBot 發布版本，然後重新啟動 OpenBot。",
   "error.remote.testActive": "遠端桌面測試正在進行。請在它結束後重試。",
@@ -89,11 +87,7 @@ export const messages = {
   "error.remote.connectionNotStarted": "OpenBot 無法開始連線此伺服器。如果問題持續，請退出 OpenBot 並重新開啟。",
   "error.remote.connectionServiceUnreachable":
     "此電腦無法連線 OpenBot 連線服務。請檢查網路連線。OpenBot 會自動重新連線。",
-  "error.remote.deviceConnectionServiceUnreachable":
-    "此裝置無法連線 OpenBot 連線服務。請檢查網路連線和 VPN。OpenBot 會自動重新連線。",
   "error.remote.serverAnswerTimeout": "伺服器未及時響應。OpenBot 會自動重新連線。",
-  "error.remote.signInConnectionClosed":
-    "登入時與伺服器的連線已關閉。如果反覆出現，請確認伺服器和此裝置的日期和時間正確。",
   "error.remote.connectionCancelled": "已取消遠端連線。",
   "error.remote.hostDisconnected": "與伺服器的連線已斷開。請確認該操作是否已完成，然後重試。",
   "error.remote.eventGap": "主機的事件序列有缺口。",
@@ -101,7 +95,6 @@ export const messages = {
   "error.remote.fileTransportIsStopped": "WebRTC 檔案傳輸通道已停止。",
   "error.remote.fileTooLarge": "該檔案超過 100 MB。",
   "error.remote.fileSetTooLarge": "目前的檔案集超過 250 MB。",
-  "error.remote.fileSetBusy": "同時傳輸的大檔案過多。請等待傳輸完成後重試。",
   "error.remote.fileTransferTimeout": "透過 WebRTC 傳輸檔案時超時。",
   "error.remote.fileTransferFailed": "透過 WebRTC 傳輸檔案時出錯。",
   "error.remote.fileResumeFailed": "WebRTC 檔案傳輸未能在期限內恢復。",
@@ -187,8 +180,6 @@ export const messages = {
   "error.remote.signalClosed": "主機還沒回應，與 Signal 的連線就斷開了。",
   "error.remote.relayUnavailable": "Signal 沒有為此連線提供中繼伺服器。請稍後再試。",
   "error.remote.iceFailed": "無法與該主機建立直接連線。防火牆、VPN 或代理可能會阻止它。",
-  "error.remote.hostPrivateNetwork":
-    "該主機只提供了私有網路（Tailscale 或同一 Wi-Fi）的地址，此裝置無法訪問這些地址。請將此裝置連線到該網路。如果主機使用 私有網路，請在主機上將 Mobile Connect > 裝置的連線方式 設為 經由 OpenBot 中轉。",
   "error.remote.iceDisconnected": "與該主機的直接連線已斷開。",
   "error.remote.webrtcBlocked":
     "此裝置阻止了 OpenBot 所需的連線。如果已開啟鎖定模式，請在「設定」>「隱私與安全性」>「鎖定模式」中為 OpenBot 關閉它。",
@@ -218,10 +209,6 @@ export const messages = {
   "error.remote.serverNotLoaded": "OpenBot 無法載入該伺服器。請重試。",
   "error.remote.localServerNotStarted":
     "這台電腦上的伺服器沒有啟動。請重試。如果仍未啟動，請在這台電腦上重新啟動 OpenBot。",
-  "error.remote.restoreConflict": "部分伺服器檔案已丟失或更改。OpenBot 無法安全地恢復此伺服器。",
-  "error.remote.localServerShared": "另一個帳號正在使用這個本機工作區。OpenBot 無法透過目前帳號刪除它。",
-  "error.remote.localServerCleanupPending": "OpenBot 未能移動所有伺服器檔案。下次啟動時將重試。",
-  "error.remote.localServerBusy": "請等待這台電腦上的助手、工作流和檔案傳輸完成，然後重試。",
   "error.remote.localServerAccountRemovalFailed":
     "伺服器已在其電腦上刪除，但帳戶中仍列出它。請再次刪除以將其從帳戶中移除。",
 } as const satisfies PartialTranslation<typeof source>;

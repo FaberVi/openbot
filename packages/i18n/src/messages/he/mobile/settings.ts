@@ -46,19 +46,6 @@ export const messages = {
   "mobile.settings.billing.footer":
     "כדי לשנות תוכנית או אמצעי תשלום, או לראות חשבוניות, יש לפתוח הגדרות ← חיוב ב-OpenBot במחשב.",
   "mobile.settings.credits.title": "קרדיטים",
-  "mobile.settings.credits.useLoadFailed": "לא ניתן לטעון את הגדרות הקרדיטים של השרת הזה.",
-  "mobile.settings.credits.balances": "יתרות השרתים",
-  "mobile.settings.credits.search": "חיפוש שרתים",
-  "mobile.settings.credits.noMatches": "לא נמצאו שרתים מתאימים",
-  "mobile.settings.credits.current": "השרת הזה",
-  "mobile.settings.credits.switch": "מעבר לשרת הזה",
-  "mobile.settings.credits.settings": "הגדרות קרדיטים",
-  "mobile.settings.credits.viewAll": "הצגת כל היתרות",
-  "mobile.settings.credits.onServers": {
-    one: "יש קרדיטים בשרת אחד",
-    two: "יש קרדיטים בשני שרתים",
-    other: "יש קרדיטים ב־{amount} שרתים",
-  },
   "mobile.settings.credits.yours": "חשבון אישי",
   "mobile.settings.credits.move.serverHas": {
     one: "בשרת {name} יש קרדיט אחד",

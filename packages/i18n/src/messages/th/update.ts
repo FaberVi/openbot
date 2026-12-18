@@ -42,7 +42,6 @@ export const messages = {
   "update.idleRestart.description": "งานประจำยังคงทำงานตามปกติจนถึงตอนนั้น",
   "update.idleRestart.waitingFor": "กำลังรอ {reasons}",
   "update.idleRestart.cancel": "ยกเลิกการรีสตาร์ต",
-  "update.idleRestart.openSettings": "เปิดการตั้งค่าอัปเดต",
   "update.idleRestart.restartNow": "รีสตาร์ตเลย",
   "update.idleRestart.restartNowTitle": "รีสตาร์ต OpenBot เลยไหม",
   "update.idleRestart.restartNowDescription": "รอบการทำงานของเอเจนต์และงานประจำที่ยังไม่เสร็จจะหยุดทันที",

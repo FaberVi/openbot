@@ -60,10 +60,6 @@ export const messages = {
   "error.import.transferNewer": "ไฟล์นี้สร้างโดย OpenBot เวอร์ชันใหม่กว่า อัปเดต OpenBot แล้วลองอีกครั้ง",
   "error.import.transferEmpty": "ไฟล์นี้ไม่มีเอเจนต์และไม่มีการตั้งค่า",
   "error.import.transferTooLarge": "ไฟล์ย้ายข้อมูลต้องเล็กกว่า 2 GB และมีไม่ถึง 50,000 ไฟล์ ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
-  "error.import.transferOverLimit":
-    "ไฟล์ย้ายข้อมูลต้องเล็กกว่า 64 GB และมีไม่ถึง 500,000 ไฟล์ ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
-  "error.import.transferHostUpdate":
-    "เซิร์ฟเวอร์นี้รับไฟล์ย้ายข้อมูลที่เล็กกว่า 2 GB และมีไม่ถึง 50,000 ไฟล์ อัปเดตเซิร์ฟเวอร์เพื่อส่งไฟล์ที่ใหญ่กว่านี้",
   "error.import.transferAgentInvalid": "เอเจนต์ที่ {number} ในไฟล์ไม่ถูกต้อง จึงถูกข้าม",
   "error.import.transferSettingsInvalid": "การตั้งค่าแอปในไฟล์ไม่ถูกต้อง จึงไม่ได้นำเข้า",
   "error.import.transferModelMissing":
@@ -92,7 +88,6 @@ export const messages = {
   "error.import.transferAgentEnv": "{name}: ป้อนค่าของ {names} อีกครั้งในการตั้งค่า",
   "error.import.transferMcpValues":
     "{name}: เพิ่มเซิร์ฟเวอร์ MCP ในสถานะปิด ตรวจสอบคำสั่ง ป้อนค่าและที่อยู่เต็มอีกครั้ง แล้วเปิดใช้ใน มาร์เก็ตเพลส, แอป",
-  "error.import.transferMcpSignIn": "{name}: เพิ่มแอปในสถานะปิด เชื่อมต่ออีกครั้งแล้วเปิดใช้ใน มาร์เก็ตเพลส, แอป",
   "error.import.transferValuesCleared": "{name}: ลบค่าที่อาจมีข้อมูลลับออกจากอาร์กิวเมนต์หรือที่อยู่แล้ว ป้อนค่าเหล่านั้นอีกครั้งในการตั้งค่า",
   "error.import.transferSharedKept": "ไฟล์ {number} ไฟล์ในโฟลเดอร์ Shared มีอยู่ที่นี่แล้ว จึงเก็บไว้ตามเดิม",
   "error.import.transferPartSkipped": "นำเข้าบางส่วนของไฟล์ไม่สำเร็จ ส่วนอื่นอยู่บนเซิร์ฟเวอร์นี้แล้ว อย่านำเข้าไฟล์ซ้ำ",

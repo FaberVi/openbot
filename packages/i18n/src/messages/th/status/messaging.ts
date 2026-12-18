@@ -5,15 +5,10 @@ export const messages = {
   "status.messaging.working": "กำลังดำเนินการ…",
   "status.messaging.queued": "กำลังรอคำขอก่อนหน้าให้เสร็จ คำตอบจะมาที่นี่",
   "status.messaging.busy": "มีคำขอรออยู่มากเกินไป ลองอีกครั้งภายหลัง",
-  "status.messaging.requestRefused": "ข้อความจาก {name} ไปไม่ถึงเอเจนต์ เพราะมีคำขอรออยู่มากเกินไป ส่งอีกครั้งเมื่อเอเจนต์ว่าง",
   "status.messaging.failed": "OpenBot ไม่สามารถทำคำขอนี้ให้เสร็จได้ ดูรายละเอียดได้ที่โฮสต์ OpenBot",
-  "status.messaging.stalled": "เอเจนต์ไม่มีความคืบหน้าเป็นเวลานาน OpenBot จึงยุติคำขอนี้ ส่งข้อความอีกครั้ง",
   "status.messaging.noAnswer": "OpenBot ทำงานเสร็จโดยไม่มีคำตอบที่เป็นข้อความ",
   "status.messaging.noAgent": "ยังไม่มีเอเจนต์ที่ตอบที่นี่ได้ เพิ่ม Slack Orchestrator ใน OpenBot",
   "status.messaging.delegated": "เพื่อนร่วมทีมกำลังดำเนินการ คำตอบจะมาที่นี่",
-  "status.messaging.delegatedBehindOtherWork": "เพื่อนร่วมทีมจะเริ่มทำหลังจากทำงานปัจจุบันเสร็จ คำตอบจะมาที่นี่",
-  "status.messaging.delegatedTo": "เพื่อนร่วมทีม {agent} กำลังดำเนินการ คำตอบจะมาที่นี่",
-  "status.messaging.delegatedToBusy": "เพื่อนร่วมทีม {agent} จะเริ่มทำหลังจากทำงานปัจจุบันเสร็จ คำตอบจะมาที่นี่",
   "status.messaging.stopped": "หยุดแล้ว",
   "status.messaging.stop": "หยุด",
   "status.messaging.approvalTitle": "OpenBot ขออนุมัติเพื่อดำเนินการต่อ",
@@ -43,16 +38,6 @@ export const messages = {
   "status.messaging.telegramLinked": "OpenBot เชื่อมต่อกับแชทนี้แล้ว กล่าวถึง {bot} หรือตอบกลับข้อความของ OpenBot เพื่อถามเอเจนต์",
   "status.messaging.telegramNotLinked":
     "OpenBot ยังไม่ได้เชื่อมต่อกับแชทนี้ หากต้องการเชื่อมต่อ ให้เปิดแอป OpenBot ไปที่ มาร์เก็ตเพลส → แอป → Telegram แล้วเลือก “เพิ่มในกลุ่ม” หรือ “เปิดแชทส่วนตัว”",
-  "status.messaging.telegramLinkTaken":
-    "บัญชี OpenBot อื่นเชื่อมต่อกับแชทนี้อยู่ หากต้องการเชื่อมต่อกับ OpenBot ของคุณ ให้ยกเลิกการเชื่อมต่อในบัญชีอื่นก่อน: มาร์เก็ตเพลส → แอป → Telegram → ยกเลิกการเชื่อมต่อ",
-  "status.messaging.telegramLinkLimit":
-    "เซิร์ฟเวอร์ OpenBot นี้มีแชท Telegram ครบจำนวนสูงสุดแล้ว หากต้องการเชื่อมต่อแชทนี้ ให้ยกเลิกการเชื่อมต่อแชทอื่นใน OpenBot: มาร์เก็ตเพลส → แอป → Telegram",
-  "status.messaging.telegramLinkExpired":
-    "ลิงก์นี้หมดอายุหรือถูกใช้ไปแล้ว ใน OpenBot ให้ไปที่ มาร์เก็ตเพลส → แอป → Telegram แล้วเลือก “เปิดแชทส่วนตัว” หรือ “เพิ่มในกลุ่ม” อีกครั้ง",
-  "status.messaging.telegramLinkFailed":
-    "OpenBot ไม่สามารถเชื่อมต่อแชทนี้ได้ รอสักครู่ จากนั้นใน OpenBot ให้ไปที่ มาร์เก็ตเพลส → แอป → Telegram แล้วเลือก “เพิ่มในกลุ่ม” หรือ “เปิดแชทส่วนตัว” อีกครั้ง",
-  "status.messaging.telegramLinkRefusedGroup":
-    "OpenBot ไม่สามารถเชื่อมต่อกลุ่มนี้ได้ สาเหตุที่เป็นไปได้: ลิงก์หมดอายุ เซิร์ฟเวอร์ OpenBot มีแชทครบจำนวนสูงสุดแล้ว หรือบัญชี OpenBot อื่นเชื่อมต่อกับกลุ่มนี้อยู่ ใน OpenBot ให้ไปที่ มาร์เก็ตเพลส → แอป → Telegram แล้วเลือก “เพิ่มในกลุ่ม” อีกครั้ง",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "ตอบใน Telegram และส่งงานให้ทีม",
   "status.messaging.whatsappNoAgent": "ยังไม่มีเอเจนต์ที่ตอบที่นี่ได้ เพิ่ม WhatsApp Orchestrator ใน OpenBot",
@@ -69,8 +54,6 @@ export const messages = {
     "มี OpenBot อื่นเชื่อมโยงกับหมายเลข WhatsApp นี้ คุณจึงอาจได้รับคำตอบสองครั้ง หากต้องการแก้ไข ให้เปิด “อุปกรณ์ที่เชื่อมโยง” ใน WhatsApp บนโทรศัพท์ แล้วออกจากระบบ OpenBot ที่คุณไม่ได้ใช้",
   "status.messaging.whatsappPaused":
     "OpenBot หยุดตอบที่นี่เป็นเวลา 10 นาที: มีข้อความเข้ามามากเกินไปในเวลาสั้นๆ หากมี OpenBot อื่นเชื่อมโยงกับหมายเลขนี้ ให้เปิด “อุปกรณ์ที่เชื่อมโยง” ใน WhatsApp บนโทรศัพท์ แล้วออกจากระบบ OpenBot ที่คุณไม่ได้ใช้",
-  "status.messaging.whatsappNotDelivered": "WhatsApp ไม่ยอมรับคำตอบนี้ ผู้รับจึงไม่ได้รับคำตอบ",
-  "status.messaging.whatsappPartlyDelivered": "WhatsApp ไม่ยอมรับคำตอบนี้ทั้งหมด ผู้รับจึงได้รับเพียงบางส่วน",
   "status.messaging.whatsappOrchestratorName": "WhatsApp Orchestrator",
   "status.messaging.whatsappOrchestratorTitle": "ตอบใน WhatsApp และส่งงานให้ทีม",
 } as const satisfies PartialTranslation<typeof source>;
