@@ -241,7 +241,6 @@ export class BrowserUploads {
                     }
                     if (this.#hasTakeover(agentId, params.threadId, tabId)) {
                       reservation.invalidated = true;
-                      throw new Error("Browser tools are unavailable during user takeover.");
                       throw new Error(BROWSER_TAKEOVER_BLOCKS_TOOLS);
                     }
                     if (inputId !== uploadTarget.inputId || documentId !== uploadTarget.documentId) {

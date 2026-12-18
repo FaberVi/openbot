@@ -20,12 +20,12 @@ import {
   sameCustomProviderOrigin,
 } from "@openbot/contracts/ipc";
 import { sourceText } from "@openbot/i18n/source";
-import { withoutByteOrderMark, writeFileAtomically } from "../backend/atomic-json-file";
-import { causeHelpers } from "../backend/effect-boundary";
-import { type CustomProviderConfig, customProviderSecretValues } from "../backend/opencode-config";
 import { replaceSecretValueGroup } from "@openbot/logging";
 import { Effect, Schema, Semaphore } from "effect";
 import { z } from "zod";
+import { withoutByteOrderMark, writeFileAtomically } from "../backend/atomic-json-file";
+import { causeHelpers } from "../backend/effect-boundary";
+import { type CustomProviderConfig, customProviderSecretValues } from "../backend/opencode-config";
 
 export class CustomProviderFailure extends Schema.TaggedError<CustomProviderFailure>()("CustomProviderFailure", {
   cause: Schema.Defect(),

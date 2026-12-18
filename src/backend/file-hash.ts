@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { Effect, Exit, Schema, Semaphore, Stream } from "effect";
 import { stat } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
+import { Effect, Exit, Schema, Semaphore, Stream } from "effect";
 
 class FileHashFailure extends Schema.TaggedError<FileHashFailure>()("FileHashFailure", {
   cause: Schema.Defect(),

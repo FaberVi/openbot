@@ -140,11 +140,6 @@ export async function routeLiveVoice(
   } catch {
     throw new HttpError(400, sourceText("error.team.requestFailed"));
   }
-  if (
-    options.hiddenAgentIds.has(input.agentId) ||
-    !options.agents.listAgents().some((agent) => agent.id === input.agentId)
-  )
-    throw new HttpError(404, sourceText("error.team.agentNotFound"));
   requireVoiceChat(context, options, input.agentId);
   if (!options.hasEventConnection(sessionId, member.id))
     throw new HttpError(409, sourceText("error.voice.live.disconnected"));

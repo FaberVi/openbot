@@ -56,16 +56,6 @@ export function pickPoolAccount(
   if (candidates.length === 0) return null;
   const open = candidates.filter((candidate) => usable(candidate, nowSeconds));
   if (open.length === 0) return openOnly ? null : leastUsed(candidates, current, nowSeconds);
-  if (open.length === 0) {
-    const mostLeft = (candidate: PoolCandidate) =>
-      Math.max(0, ...windowsOf(candidate).map((window) => usedNow(window, nowSeconds)));
-    return candidates.reduce((best, candidate) =>
-      mostLeft(candidate) < mostLeft(best) ||
-      (mostLeft(candidate) === mostLeft(best) && candidate.accountId === current)
-        ? candidate
-        : best,
-    ).accountId;
-  }
   const rank = (candidate: PoolCandidate) => longestReset(candidate, nowSeconds) ?? Number.POSITIVE_INFINITY;
   return open.reduce((best, candidate) => {
     const difference = rank(candidate) - rank(best);

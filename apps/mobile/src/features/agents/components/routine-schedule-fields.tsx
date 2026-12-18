@@ -20,11 +20,11 @@ import { SettingsRow, SettingsSection } from "@/features/settings/components/set
 import { SettingsPicker } from "@/features/settings/components/settings-controls";
 import { AppSwitch } from "@/shared/components/app-switch";
 import { SheetFormField } from "@/shared/components/sheet-form-field";
-import { RoutineDatePicker, RoutineTimePicker } from "./routine-schedule-time";
 import { SwitchHost } from "@/shared/components/switch-host";
 import { haptics } from "@/shared/lib/haptics";
 import { useNativeLabelFont } from "@/shared/lib/native-label-font";
 import { useText } from "@/shared/lib/text";
+import { RoutineDatePicker, RoutineTimePicker } from "./routine-schedule-time";
 
 const PROBLEM_TEXT = {
   invalidDate: "mobile.agent.record.problem.invalidDate",

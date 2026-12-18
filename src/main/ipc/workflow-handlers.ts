@@ -114,8 +114,8 @@ import {
   workflowMediaProvidersOf,
 } from "@openbot/team-client/workflow-decoding";
 import type { Effect } from "effect";
-import type { AgentService } from "../../backend/agent-service";
 import { app, type BrowserWindow, dialog, type SaveDialogOptions, type WebContents } from "electron";
+import type { AgentService } from "../../backend/agent-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { WorkflowsHandle } from "../../backend/workflows/workflows";
 import type { WorkflowGitHubDirectory } from "../github-rest";

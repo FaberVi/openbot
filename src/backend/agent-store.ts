@@ -375,9 +375,6 @@ export class AgentStore {
     profileOperationId?: string,
   ): Effect.fn.Return<AgentSummary, StoredStateFailure> {
     try {
-      if (this.#state.agents.length >= INPUT_LIMITS.agents) {
-        throw new Error(sourceText("error.agent.hostLimit", { limit: INPUT_LIMITS.agents }));
-      }
       this.#requireRoomForAgent();
       const name = requiredText(input.name, "Agent name", INPUT_LIMITS.agentName);
       const description = limitedText(input.description, "Agent description", INPUT_LIMITS.agentDescription);
@@ -421,9 +418,6 @@ export class AgentStore {
       if (!isUuidV4(operationId)) throw new Error("Invalid agent duplication operation id.");
       if (this.#database.commandResult(duplicationCommandId(operationId)) !== undefined) {
         throw new Error("This agent duplication operation is already committed.");
-      }
-      if (this.#state.agents.length >= INPUT_LIMITS.agents) {
-        throw new Error(sourceText("error.agent.hostLimit", { limit: INPUT_LIMITS.agents }));
       }
       this.#requireRoomForAgent();
       const source = this.#requireAgent(sourceId);
@@ -522,9 +516,6 @@ export class AgentStore {
                 stagedWorkspace,
                 record.workspacePath,
               );
-              if (this.#state.agents.length >= INPUT_LIMITS.agents) {
-                throw new Error(sourceText("error.agent.hostLimit", { limit: INPUT_LIMITS.agents }));
-              }
               this.#requireRoomForAgent();
               record.name = duplicateAgentName(source.name, this.#state.agents);
               yield* renameCopiedFolderEffect(stagedWorkspace, record.workspacePath);
@@ -1146,9 +1137,6 @@ export class AgentStore {
         yield* storedIO(() => mkdir(existing.workspacePath, { recursive: true, mode: 0o700 }));
         return { ...existing };
       }
-      if (this.#state.agents.length >= INPUT_LIMITS.agents) {
-        throw new Error(sourceText("error.agent.hostLimit", { limit: INPUT_LIMITS.agents }));
-      }
       if (!isWorkflowBuilderAgentId(id)) this.#requireRoomForAgent();
 
       const record = this.#createRecord(id, name ?? titleFromId(id), title ?? "Local teammate");
@@ -1543,8 +1531,6 @@ export class AgentStore {
     id: string,
   ): Effect.fn.Return<void, StoredStateFailure> {
     try {
-      this.#requireAgent(id).preview = "";
-      this.#persist("agent.preview-updated");
       const apply = this.stageDeletedPreview(id, "");
       apply?.();
     } catch (cause) {

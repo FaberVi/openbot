@@ -3,6 +3,19 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/channel";
 
 export const messages = {
+  "mobile.channel.parallel.label": "同時工作的智慧體",
+  "mobile.channel.parallel.hint": "可以同時工作的成員數量。",
+  "mobile.channel.parallel.default": "{count}（預設）",
+  "mobile.channel.retry.when": "智慧體未回覆時",
+  "mobile.channel.retry.wait": "等我處理",
+  "mobile.channel.retry.backup": "最多重試 3 次，然後使用備用模型",
+  "mobile.channel.retry.lead": "最多重試 3 次，然後分配給頻道負責人",
+  "mobile.channel.retry.now": "立即重試",
+  "mobile.channel.retry.pause": "暫停",
+  "mobile.channel.retry.all": "全部繼續",
+  "mobile.channel.retry.pauseAll": "暫停所有重試",
+  "mobile.channel.retry.settings": "重試設定",
+  "mobile.channel.retry.cost": "單輪費用超過 0.25 美元時，僅重試一次。",
   "mobile.channel.route.info": "詳情",
   "mobile.channel.route.memories": "記憶",
   "mobile.channel.route.memory": "記憶",
@@ -145,4 +158,8 @@ export const messages = {
   "mobile.channel.picture.icon.store": "商店",
   "mobile.channel.picture.icon.workflow": "工作流",
   "mobile.channel.picture.icon.card": "卡片",
+  "mobile.channel.list.loadFailed": "無法載入頻道。",
+  "mobile.channel.actions.loadFailed": "無法載入任務操作。",
+  "mobile.channel.actions.refreshFailedTitle": "無法重新整理記錄",
+  "mobile.channel.actions.changeFailedTitle": "無法更改任務",
 } as const satisfies PartialTranslation<typeof source>;

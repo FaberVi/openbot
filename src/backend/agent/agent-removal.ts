@@ -125,7 +125,6 @@ export class AgentRemoval {
       }),
       ({ wasPending }) =>
         Effect.gen({ self: this }, function* () {
-          yield* this.#drain.taskFor(agentId)?.pipe(Effect.ignore) ?? Effect.void;
           yield* this.#settleWork(agentId);
           const current = yield* removalStep(() => {
             this.#assertIdle(agentId);

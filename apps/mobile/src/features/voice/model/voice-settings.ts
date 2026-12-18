@@ -162,7 +162,6 @@ export async function loadVoiceSettings(): Promise<void> {
       SecureStore.getItemAsync(GROQ_KEY),
     ]);
     if (!useVoiceSettings.getState().ready)
-      useVoiceSettings.setState({ ...decodeSettings(settings), hasElevenLabsKey: Boolean(key) });
       useVoiceSettings.setState({
         ...decodeSettings(settings),
         hasElevenLabsKey: Boolean(key),

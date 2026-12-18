@@ -90,7 +90,6 @@ export class FilePreviewPages {
     )
       return undefined;
     const address = `openbot-visual://preview/${randomUUID()}`;
-    this.#pages.set(address, { bytes: bytes.slice(), pdf: isPdfMimeType(mimeType), ...(folder ? { folder } : {}) });
     this.#pages.set(address, {
       bytes: bytes.slice(),
       pdf: isPdfMimeType(mimeType),

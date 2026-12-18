@@ -19,6 +19,7 @@ export const messages = {
   "mobile.liveActivity.moreChats": {
     other: "另有 {count} 個",
   },
+  "mobile.liveActivity.planStep": "第 {current} 步，共 {total} 步",
   "mobile.liveActivity.question.fallback": "{name} 在等你回答。",
   "mobile.liveActivity.approval.fallback": "請在執行前檢視所請求的操作。",
   "mobile.liveActivity.takeover.fallback": "請完成瀏覽器中的步驟，智慧體才能繼續。",
@@ -52,4 +53,8 @@ export const messages = {
   "mobile.liveActivity.island.approvalCommand": "命令需要審核",
   "mobile.liveActivity.island.approvalFileChange": "檔案更改需要審核",
   "mobile.liveActivity.island.approvalPermissions": "權限需要審核",
+  "mobile.liveActivity.androidChannel": "即時更新",
+  "mobile.liveActivity.voiceCall.mute": "靜音",
+  "mobile.liveActivity.voiceCall.unmute": "取消靜音",
+  "mobile.liveActivity.voiceCall.end": "結束",
 } as const satisfies PartialTranslation<typeof source>;

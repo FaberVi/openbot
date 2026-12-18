@@ -1,5 +1,5 @@
-import { limitProcessOutputDrain, type RunningProcess } from "./process-launch";
 import { type ChildProcess, spawn } from "node:child_process";
+import { limitProcessOutputDrain, type RunningProcess } from "./process-launch";
 
 export const PROVIDER_PROCESS_GROUP = process.platform !== "win32";
 

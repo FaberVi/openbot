@@ -45,6 +45,7 @@ export const messages = {
   "update.idleRestart.description": "自動化任務在此之前會照常執行。",
   "update.idleRestart.waitingFor": "等待{reasons}完成。",
   "update.idleRestart.cancel": "取消此次重新啟動",
+  "update.idleRestart.openSettings": "開啟更新設定",
   "update.idleRestart.restartNow": "立即重新啟動",
   "update.idleRestart.restartNowTitle": "立即重新啟動 OpenBot？",
   "update.idleRestart.restartNowDescription": "未完成的助手輪次和自動化任務執行會立即停止。",

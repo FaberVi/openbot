@@ -31,6 +31,7 @@ export const messages = {
   "mcp.test.connected": {
     other: "已接入 · 共 {count} 個工具",
   },
+  "mcp.test.noTools": "已連線，但伺服器沒有提供任何工具。請在該服務自己的設定中檢查啟用了哪些工具，然後重新測試。",
   "mcp.status.testing": "正在測試…",
   "mcp.status.failed": "未成功",
   "mcp.status.enabled": "已開啟",
@@ -38,6 +39,7 @@ export const messages = {
   "mcp.status.signedIn": "已登入",
   "mcp.status.signingIn": "登入中…",
   "mcp.status.signInNeeded": "需要先登入",
+  "mcp.status.signInAppNeeded": "需要登入應用",
   "mcp.status.refused": "被拒絕了",
   "mcp.status.checkUrl": "檢查 URL",
   "mcp.status.noAnswer": "無應答",
@@ -64,6 +66,8 @@ export const messages = {
   "mcp.panel.commandDescription":
     "僅填寫程式。啟動時不會把此欄位當作命令列解析，所以像 serve-sqlite 這樣的詞應填在下面的引數中。",
   "mcp.panel.arguments": "命令引數",
+  "mcp.panel.argumentsDescription":
+    "每個引數各佔一行，例如 -y 佔一行，包名填在下一行。含空格的資料夾路徑保持在同一行。",
   "mcp.panel.addArgument": "新增引數",
   "mcp.panel.argument": "第 {position} 個引數",
   "mcp.panel.removeArgument": "刪除第 {position} 個引數",
@@ -98,6 +102,7 @@ export const messages = {
   "mcp.panel.cancelSignIn": "放棄登入",
   "mcp.panel.useAddress": "使用此地址",
   "mcp.panel.signInTo": "登入到 {name}",
+  "mcp.panel.noSignInNeeded": "{name} 無需登入，可以直接使用。",
   "mcp.panel.signInWaiting": {
     other: "請在瀏覽器中完成登入。{count} 分鐘後 OpenBot 將停止等待。",
   },

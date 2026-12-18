@@ -50,7 +50,7 @@ export function useDrawerMemberCount(serverId: string): number | null {
 export function useDrawerServerValues(server: MobileServer | undefined, open: boolean): DrawerServerValues {
   const { t, format } = useText();
   const queryScope = useQueryScope();
-  const { loadRoutineCalendar, loadHostAnalytics, loadCompactRoutineCalendar } = useMobileWorkspaceActions();
+  const { loadRoutineCalendar, loadCompactRoutineCalendar, loadHostAnalytics } = useMobileWorkspaceActions();
   const serverId = server?.id ?? "";
   const memberCount = useDrawerMemberCount(serverId);
   const cached = useDrawerSnapshot(serverId);

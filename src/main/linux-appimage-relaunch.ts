@@ -10,7 +10,6 @@ const CLOSE_INHERITED_DESCRIPTORS =
   'for fd in $(cd /proc/self/fd && echo *); do case $fd in *[!0-9]*|[012]) ;; *) eval "exec $fd>&-" ;; esac; done';
 
 const START_AFTER_PARENT_EXIT = [
-  'for fd in $(cd /proc/self/fd && echo *); do case $fd in *[!0-9]*|[012]) ;; *) eval "exec $fd>&-" ;; esac; done',
   CLOSE_INHERITED_DESCRIPTORS,
   'while read -r _ _ _ parent _ </proc/self/stat && [ "$parent" = "$1" ]; do sleep 0.1; done',
   'shift; exec "$@"',

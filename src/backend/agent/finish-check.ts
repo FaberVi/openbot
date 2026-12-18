@@ -1,5 +1,3 @@
-import { tagSafe } from "./developer-instructions";
-import { ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 import {
   type ConversationMessage,
   type ConversationPlan,
@@ -7,6 +5,8 @@ import {
   isRoutineFields,
 } from "@openbot/contracts/ipc";
 import { Schema } from "effect";
+import { tagSafe } from "./developer-instructions";
+import { ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 
 export const FINISH_CHECK_DEADLINE_MS = 30_000;
 
@@ -338,7 +338,6 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
     ...(input.context.length > 0
       ? [
           "",
-          "The chat before the request, only to understand it:",
           'The chat before the request, oldest first. It only explains words in the request such as "this", "it", or "the same", which point to the newest messages here. It is not a part of the request: an earlier topic or task in it is not missing work, unless the request asks for it:',
           "<context>",
           ...input.context
@@ -385,9 +384,6 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
           'The agent ended its last turn with no answer to the user, so the user did not see a result. When the tool steps did the whole request, choose "continue" and tell the agent to give the user its answer.',
         ]
       : ["The agent's last answer to the user:", "<answer>", answer, "</answer>"]),
-    "<answer>",
-    clip(input.answer.trim(), ANSWER_CHARACTERS),
-    "</answer>",
     ...(partShown
       ? [
           "",

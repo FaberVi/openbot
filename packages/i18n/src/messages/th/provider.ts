@@ -42,6 +42,14 @@ export const messages = {
   "provider.action.copyDiagnostics": "คัดลอกข้อมูลวินิจฉัย",
   "provider.action.cancelRestart": "ยกเลิกการรีสตาร์ต",
   "provider.restartPending": "จะรีสตาร์ตหลังจากงานปัจจุบันหยุด",
+  "provider.endpointWait.title": "การเปลี่ยนแปลงปลายทางกำลังรอ",
+  "provider.endpointWait.agents":
+    "{name} จะอ่านการเปลี่ยนแปลงปลายทางเมื่องานเบื้องหลังของ {agents} หยุด ภายใน 30 นาทีหลังจากงานนั้นเงียบลง",
+  "provider.endpointWait.background":
+    "{name} จะอ่านการเปลี่ยนแปลงปลายทางเมื่องานเบื้องหลังของเอเจนต์หยุด ภายใน 30 นาทีหลังจากงานนั้นเงียบลง",
+  "provider.endpointWait.restart": "การรีสตาร์ตจะอ่านทันทีและหยุดงานนั้น",
+  "provider.picker.customPendingBackground":
+    "ยังไม่ได้โหลดโมเดลของปลายทางของคุณ ผู้ให้บริการจะอ่านโมเดลเมื่องานเบื้องหลังของเอเจนต์หยุด การตั้งค่าเซิร์ฟเวอร์ > ผู้ให้บริการ จะแสดงว่าเป็นเอเจนต์ใด",
   "provider.action.install": "ติดตั้ง",
   "provider.action.signIn": "ลงชื่อเข้าใช้",
   "provider.action.apiKey": "คีย์ API",
@@ -61,6 +69,7 @@ export const messages = {
   "provider.aria.install": "ติดตั้ง {name}",
   "provider.aria.signIn": "ลงชื่อเข้าใช้ {name}",
   "provider.aria.codeFallback": "เข้าสู่ระบบ {name} ด้วยรหัส",
+  "provider.aria.addressFallback": "วางที่อยู่สำหรับลงชื่อเข้าใช้ {name}",
   "provider.aria.moreActions": "การดำเนินการเพิ่มเติมสำหรับ {name}",
   "provider.aria.use": "ใช้ {name} ใน OpenBot",
   "provider.use.inUseOne": "{agent} ใช้ {name} อยู่ เปลี่ยนโมเดลของเอเจนต์นี้ แล้วจึงปิด {name}",
@@ -86,16 +95,23 @@ export const messages = {
   "provider.codeLogin.pasteExpiresIn": "กำลังรอคุณ การเข้าสู่ระบบนี้จะหยุดใน {time}",
   "provider.codeLogin.linkTitle": "เข้าสู่ระบบ {name} บนอุปกรณ์อื่น",
   "provider.codeLogin.pageTitle": "ลงชื่อเข้าใช้ {name}",
+  "provider.codeLogin.addressDescription": "ลงชื่อเข้าใช้ในเบราว์เซอร์ให้เสร็จ หน้าต่างนี้จะปิดเมื่อลงชื่อเข้าใช้เสร็จสมบูรณ์",
   "provider.codeLogin.pageDescription": "หน้านี้เปิดอยู่ในเบราว์เซอร์บน {host} ลงชื่อเข้าใช้ที่นี่",
   "provider.codeLogin.relayStarting": "กำลังเริ่มลงชื่อเข้าใช้ {name} บน {host}…",
   "provider.codeLogin.pageOpening": "กำลังเปิดหน้าลงชื่อเข้าใช้ {name} บน {host}…",
   "provider.codeLogin.linkStep": "เข้าสู่ระบบ {name} แล้ว OpenBot จะดำเนินการต่อเอง",
+  "provider.codeLogin.thisComputerDescription": "เปิดลิงก์นี้ในเบราว์เซอร์บนคอมพิวเตอร์เครื่องนี้ OpenBot จะรออยู่ที่นี่",
+  "provider.codeLogin.copyLink": "คัดลอกลิงก์",
   "provider.codeLogin.chatgptDeviceSetting":
     "ใน ChatGPT บนคอมพิวเตอร์ ให้เปิดการตั้งค่าความปลอดภัยและเปิดการลงชื่อเข้าใช้ด้วยรหัสอุปกรณ์สำหรับ Codex สำหรับบัญชีงาน ผู้ดูแลเวิร์กสเปซของคุณจะเป็นผู้เปิด",
   "provider.useApp.title": "เชื่อมต่อ {name} ในแอป OpenBot",
   "provider.useApp.description":
     "การลงชื่อเข้าใช้ {name} จะกลับไปยังคอมพิวเตอร์ที่เริ่มต้น และแท็บเบราว์เซอร์รับไม่ได้ เชื่อมต่อ {name} ในแอป OpenBot แอปจะลงชื่อเข้าใช้ให้เสร็จเอง",
   "provider.useApp.download": "รับแอป",
+  "provider.region.title": "บัญชี {name} ของคุณอยู่บนเว็บไซต์ใด",
+  "provider.region.description": "เลือกเว็บไซต์ที่คุณสร้างบัญชี {name}",
+  "provider.region.mainlandChina": "{site} (จีน)",
+  "provider.region.global": "{site} (สากล)",
   "provider.picker.noEndpoints": "ยังไม่มีปลายทาง",
   "provider.picker.customCounts": "{endpoints} · {agents}",
   "provider.picker.agentModel": "โมเดลของเอเจนต์",
@@ -161,6 +177,7 @@ export const messages = {
   "provider.effort.xhigh": "สูงพิเศษ",
   "provider.effort.max": "สูงสุด",
   "provider.effort.ultra": "อัลตรา",
+  "provider.effort.persistent": "ต่อเนื่อง",
   "provider.museKey.title": "คีย์ API ของ Meta สำหรับ Muse",
   "provider.museKey.description": "บันทึกคีย์ API ของ Meta บนโฮสต์ หรือใช้ Muse CLI เพื่อลงชื่อเข้าใช้",
   "provider.museKey.label": "คีย์ API ของ Meta",
@@ -180,6 +197,18 @@ export const messages = {
   "provider.codexKey.descriptionHost":
     "Codex จะบันทึกคีย์ไว้บนโฮสต์ OpenAI จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ ChatGPT ของคุณ หากต้องการใช้แพ็กเกจอีกครั้ง ให้ยกเลิกการเชื่อมต่อบัญชีแล้วเชื่อมต่อ ChatGPT",
   "provider.codexKey.label": "คีย์ API ของ OpenAI",
+  "provider.codexAccountKey.description":
+    "Codex จะบันทึกคีย์ไว้บนคอมพิวเตอร์เครื่องนี้สำหรับบัญชีนี้เท่านั้น OpenAI จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ ChatGPT บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+  "provider.codexAccountKey.descriptionHost":
+    "Codex จะบันทึกคีย์ไว้บนโฮสต์สำหรับบัญชีนี้เท่านั้น OpenAI จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ ChatGPT บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+  "provider.claudeAccountKey.description":
+    "Claude จะบันทึกคีย์ไว้บนคอมพิวเตอร์เครื่องนี้สำหรับบัญชีนี้เท่านั้น Anthropic จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Claude บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+  "provider.claudeAccountKey.descriptionHost":
+    "Claude จะบันทึกคีย์ไว้บนโฮสต์สำหรับบัญชีนี้เท่านั้น Anthropic จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Claude บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+  "provider.geminiAccountKey.description":
+    "Gemini จะบันทึกคีย์ไว้บนคอมพิวเตอร์เครื่องนี้สำหรับบัญชีนี้เท่านั้น Google จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Google AI บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
+  "provider.geminiAccountKey.descriptionHost":
+    "Gemini จะบันทึกคีย์ไว้บนโฮสต์สำหรับบัญชีนี้เท่านั้น Google จะเรียกเก็บค่าคำขอแต่ละครั้งจากคีย์ ไม่ใช่จากแพ็กเกจ Google AI บัญชีอื่นของคุณจะไม่เปลี่ยนแปลง",
   "provider.cursorKey.title": "คีย์ API ของ Cursor",
   "provider.cursorKey.description":
     "บัญชี Cursor ทุกบัญชีหลังจากบัญชีแรกจะใช้คีย์ API สร้างคีย์ในแดชบอร์ด Cursor ที่หัวข้อ Integrations แล้ววางที่นี่ คีย์จะบันทึกไว้บนคอมพิวเตอร์เครื่องนี้",
@@ -219,11 +248,14 @@ export const messages = {
   "provider.account.add": "เพิ่มบัญชี",
   "provider.account.addLabel": "เพิ่มบัญชี {name} อีกบัญชี",
   "provider.account.addWithCode": "เพิ่มบัญชีด้วยรหัส",
+  "provider.account.addWithKey": "เพิ่มบัญชีด้วยคีย์ API",
   "provider.account.count": { other: "{count} บัญชี" },
   "provider.account.numbered": "บัญชี {number}",
+  "provider.account.apiKeyNumbered": "คีย์ API {number}",
   "provider.account.apiKey": "คีย์ API",
   "provider.account.listLabel": "บัญชี {name}",
   "provider.account.usedBy": "ใช้โดย {agents}",
+  "provider.account.sameEmail": "อีเมลเดียวกับ {name}",
   "provider.account.failed": "ลงชื่อเข้าใช้ไม่สำเร็จ",
   "provider.account.moreActions": "การดำเนินการเพิ่มเติมสำหรับ {name}",
   "provider.account.renameLabel": "ชื่อของ {name}",
@@ -247,6 +279,11 @@ export const messages = {
   "provider.account.resetUsageFailed": "รีเซ็ตการใช้งานของ {name} ไม่สำเร็จ",
   "provider.account.pool": "รวมบัญชี",
   "provider.account.poolDescription": "เอเจนต์จะใช้บัญชีเดียวจนใกล้ถึงขีดจำกัดการใช้งาน แล้วจึงใช้บัญชีที่ขีดจำกัดรีเซ็ตก่อน",
+  "provider.account.poolStrategy": "วิธีใช้บัญชี",
+  "provider.account.poolFillFirst": "ใช้ให้เต็มก่อน",
+  "provider.account.poolSpread": "กระจาย",
+  "provider.account.poolSpreadDescription":
+    "เอเจนต์จะกระจายไปยังบัญชีที่เหลือการใช้งานมากที่สุด เอเจนต์จะเปลี่ยนบัญชีเฉพาะเมื่อบัญชีอื่นเหลือมากกว่าอย่างชัดเจน",
   "provider.account.inUse": "กำลังใช้",
   "provider.account.notInPool": "ไม่อยู่ในกลุ่ม",
   "provider.account.leaveOutOfPool": "นำออกจากกลุ่ม",
@@ -282,6 +319,8 @@ export const messages = {
   "provider.settings.removeCredentials": "OpenBot จะลบข้อมูลการลงชื่อเข้าใช้ของบัญชีนี้ออกจากคอมพิวเตอร์เครื่องนี้",
   "provider.settings.disconnectTitle": "ยกเลิกการเชื่อมต่อ {name} ไหม",
   "provider.settings.disconnectOthers": "บัญชี {provider} อื่นจะรอจนกว่าคุณจะเชื่อมต่อ {provider} อีกครั้ง",
+  "provider.settings.disconnectBackup":
+    "{agents} จะใช้โมเดลสำรองหากมีโมเดลที่พร้อม หากไม่มี จะทำงานไม่ได้จนกว่าคุณจะลงชื่อเข้าใช้อีกครั้ง",
   "provider.settings.disconnectLocal":
     "OpenBot จะออกจากระบบ {provider} บนคอมพิวเตอร์เครื่องนี้ {provider} CLI ในเทอร์มินัลของคุณจะออกจากระบบด้วย",
   "provider.settings.disconnectHost": "OpenBot จะออกจากระบบ {provider} บนเซิร์ฟเวอร์",
@@ -328,6 +367,16 @@ export const messages = {
   "provider.settings.cacheExpiryCompactionDescription":
     "เมื่อแชทที่มีบริบท 100K โทเค็นขึ้นไปไม่มีความเคลื่อนไหวโดยใช้แคช 1 ชั่วโมง เอเจนต์จะย่อบริบทก่อนแคชหมดอายุ ข้อความถัดไปจึงไม่ต้องอ่านบริบททั้งหมดใหม่โดยไม่มีแคช",
   "provider.settings.cacheExpiryCompactionLoadFailed": "โหลดการตั้งค่าการย่อบริบทของเซิร์ฟเวอร์นี้ไม่สำเร็จ",
+  "provider.settings.suggestions": "คำแนะนำ",
+  "provider.settings.promptSuggestions": "แนะนำข้อความถัดไป",
+  "provider.settings.promptSuggestionsDescription":
+    "หลังจากเอเจนต์ตอบ ช่องพิมพ์อาจแสดงข้อความถัดไปที่แนะนำ กด Tab เพื่อใช้ แต่ละคำแนะนำใช้คำขอโมเดลสั้น ๆ เพิ่มอีกหนึ่งครั้ง",
+  "provider.settings.promptSuggestionsLoadFailed": "โหลดการตั้งค่าคำแนะนำของเซิร์ฟเวอร์นี้ไม่ได้",
+  "provider.settings.voice": "เสียง",
+  "provider.settings.voiceAudio": "ส่งเสียงเป็นไฟล์เสียง",
+  "provider.settings.voiceAudioDescription":
+    "ในการสนทนาด้วยเสียง โมเดลจะได้ยินเสียงที่คุณบันทึก ไม่ใช่แค่ข้อความถอดเสียง เสียงที่บันทึกจะส่งไปพร้อมข้อความถอดเสียง โมเดลจึงแก้ข้อผิดพลาดในข้อความถอดเสียงได้",
+  "provider.settings.voiceAudioLoadFailed": "โหลดการตั้งค่าเสียงของเซิร์ฟเวอร์นี้ไม่ได้",
   "provider.settings.claudeSetup": "Claude Code",
   "provider.settings.claudeUserSetup": "ใช้การตั้งค่า Claude Code ของฉัน",
   "provider.settings.claudeUserSetupDescription":
@@ -339,7 +388,10 @@ export const messages = {
   "provider.settings.compactWindow": "ย่อแชทเมื่อถึง",
   "provider.settings.compactWindowDescription":
     "Claude Code จะสรุปรอบที่เก่ากว่าของแชทเมื่อแชทมีขนาดถึงค่านี้ ค่าต่ำทำให้แต่ละรอบเร็วและประหยัด ค่าสูงเก็บรายละเอียดได้มากกว่า โมเดลที่มีหน้าต่างบริบทเล็กกว่าจะย่อเมื่อถึงขีดจำกัดของตนเอง",
+  "provider.settings.compactWindowOpenBotDescription":
+    "OpenBot จะสรุปรอบที่เก่ากว่าของแชทเมื่อแชทมีขนาดถึงค่านี้ ค่าต่ำทำให้แต่ละรอบเร็วและประหยัด ค่าสูงเก็บรายละเอียดได้มากกว่า โมเดลที่มีหน้าต่างบริบทเล็กกว่าจะย่อเมื่อถึงขีดจำกัดของตนเอง",
   "provider.settings.compactWindowDefault": "ค่าเริ่มต้นของ Claude Code",
+  "provider.settings.compactWindowModelLimit": "ขีดจำกัดของโมเดล",
   "provider.settings.compactWindowTokens": "{size} โทเค็น",
   "provider.settings.compactWindowLoadFailed": "โหลดขนาดการย่อบริบทของเซิร์ฟเวอร์นี้ไม่สำเร็จ",
   "provider.settings.environment": "สภาพแวดล้อม",

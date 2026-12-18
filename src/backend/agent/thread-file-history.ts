@@ -208,7 +208,6 @@ export class ThreadFileHistory {
 
 function append(list: string[], paths: unknown, limit: number): boolean {
   if (!Array.isArray(paths)) return false;
-  let recorded = false;
   const before = list.join("\0");
   for (const path of paths) {
     if (typeof path !== "string" || !isAbsolute(path)) continue;
@@ -216,8 +215,6 @@ function append(list: string[], paths: unknown, limit: number): boolean {
     if (previous !== -1) list.splice(previous, 1);
     list.push(path);
     if (list.length > limit) list.shift();
-    recorded = true;
   }
-  return recorded;
   return list.join("\0") !== before;
 }

@@ -159,7 +159,6 @@ export async function takeIncomingShare(): Promise<IncomingShare> {
   const payloads = sharedPayloads();
   const sources = await sourceFiles(payloads);
   const images = await linkedImages(payloads);
-  clearShare();
   const files: SharedFile[] = [];
   const replacedLinks = new Set<string>();
   let folder: Directory;
@@ -168,7 +167,6 @@ export async function takeIncomingShare(): Promise<IncomingShare> {
     if (root.exists) root.delete();
     folder = new Directory(root, Crypto.randomUUID());
     folder.create({ intermediates: true });
-  const files: SharedFile[] = [];
     for (const source of sources) {
       try {
         files.push(await moveInto(folder, source));
@@ -176,7 +174,6 @@ export async function takeIncomingShare(): Promise<IncomingShare> {
         files.push({ uri: source.uri, name: source.name, size: null });
       }
     }
-  const replacedLinks = new Set<string>();
     for (const image of images) {
       try {
         files.push(await download(folder, image));

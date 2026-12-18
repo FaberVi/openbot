@@ -395,16 +395,10 @@ function reconcileClaudeHistoryMessages(
     replacements.set(first.id, { ...answer, text, status: last.status });
     for (const part of parts.slice(1)) omitted.add(part.id);
     omitNarrationShownLive(turnId, narration);
-    for (const part of narration) {
-      if (!storedMessages.has(part.id)) omitted.add(part.id);
-    }
   }
   for (const [turnId, narration] of importedNarration) {
     if (turns.has(turnId)) continue;
     if (storedNarrationTurns.has(turnId)) {
-      for (const part of narration) {
-        if (!storedMessages.has(part.id)) omitted.add(part.id);
-      }
       omitNarrationShownLive(turnId, narration);
       continue;
     }
