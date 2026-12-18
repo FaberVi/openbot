@@ -814,11 +814,4 @@ export const messages = defineMessages("mobile.agent", {
   "mobile.agent.runtime.modelsFailed": "Could not load models.",
   "mobile.agent.record.changeFailedTitle": "Could not change the routine",
   "mobile.agent.record.resultDestination.saveFailedTitle": "Could not change where answers go",
-  "mobile.agent.info.usage.retry": "Retry usage",
-  "mobile.agent.info.memories.retry": "Retry memories",
-  "mobile.agent.info.routines.retry": "Retry routines",
-  "mobile.agent.info.skills.retry": "Retry skills",
-  "mobile.agent.info.files.retry": "Retry files",
-  "mobile.agent.info.memory.retry": "Retry memory",
-  "mobile.agent.info.routine.retry": "Retry routine",
 });

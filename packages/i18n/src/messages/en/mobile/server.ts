@@ -2493,11 +2493,4 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.roles.unavailable": "Only an owner or admin of an online server can manage roles.",
   "mobile.server.roles.roleHint":
     "Members with this role get this access too. A member gets the highest access of Everyone and of their roles.",
-  "mobile.server.roles.newRole": "New role",
-  "mobile.server.roles.changeInEveryone": "Change in Everyone",
-  "mobile.server.roles.setAll": "Set all",
-  "mobile.server.roles.setAllLabel": "Set all: access of {role} to all agents",
-  "mobile.server.roles.mixed": "Mixed",
-  "mobile.server.audit.unavailable": "Only an owner or admin of an online server can see the audit log.",
-  "mobile.server.transfer.retry": "Try again",
 });
