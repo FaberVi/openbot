@@ -30,13 +30,13 @@ export const PARALLEL_PARTS = 4;
 export const PART_RETRIES = 12;
 export const SLOW_PART_BYTES_PER_SECOND = 500_000;
 export const SLOW_PART_SECONDS = 30;
+export const NEW_CONNECTION_SECONDS = 10;
 
 export const archiveScript = (machineHosting: string) => `
 set -euo pipefail
 recipient=$1 part_bytes=$2
 dir=$(mktemp -d /var/tmp/openbot-archive.XXXXXX)
 trap 'rm -rf "$dir"' EXIT
-mkdir "$dir/sending" "$dir/sent"
 cat >"$dir/urls"
 cat >"$dir/send.sh" <<'SEND'
 set -euo pipefail
@@ -69,12 +69,14 @@ summer=$!
 export URLS="$dir/urls"
 export URLS="$dir/urls" SEND="$dir/send.sh" SENDING="$dir/sending" SENT="$dir/sent" FAILED="$dir/failed"
 export PARALLEL=${PARALLEL_PARTS}
-bash ${machineHosting}/move-from-boat.sh export - | age -r "$recipient" | tee "$dir/sum" |
+bash ${shellWord(machineHosting)}/move-from-boat.sh export - | age -r "$recipient" |
   split -b "$part_bytes" -d -a 5 --filter="bash $dir/part.sh" - "$dir/part."
 wait "$summer"
 while [ -n "$(ls -A "$dir/sending")" ]; do sleep 1; done
 [ ! -e "$dir/failed" ] || { echo "An upload of a part failed." >&2; exit 4; }
-cat "$dir/sent/"* | sort -n -k 2
+  python3 -I -S ${shellWord(machineHosting)}/pool-archive-upload.py "$dir/urls" ${B2_HOST} "$part_bytes" \\
+    ${PARALLEL_PARTS} ${PART_RETRIES} ${SLOW_PART_BYTES_PER_SECOND} ${SLOW_PART_SECONDS} ${NEW_CONNECTION_SECONDS} >"$dir/manifest"
+cat "$dir/manifest"
 echo "sha256 $(cat "$dir/sha256")"
 `;
 
