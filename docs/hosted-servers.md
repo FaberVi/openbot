@@ -1745,6 +1745,13 @@ writes `observed_state`:
 
 The Worker sends no message to the operator, and it connects to no machine. Run
 `leaseweb-pool.ts sync` each day: it does the operator column of the table. See [Reuse a pool machine](#reuse-a-pool-machine).
+Also run `leaseweb-pool.ts services --apply` every 15 minutes. It does only the stop and start rows of
+the table, so a renewed server starts again in minutes and not at the next `sync`. It reads no
+archive, move or reinstall work, and it changes no disk. Give it a lock of its own: a `sync` that
+archives a server can take an hour. `services` does not start a server during its move: the move
+starts it. When the owner renews during an archive, `services` can start OpenBot before the archive
+stops it. The archive then sees the renewal, deletes its upload, and starts OpenBot again, so the
+server stays on the machine and runs.
 
 Never write `desired_state = 'idle'` on such a row: the next client request changes it to `running`,
 and the cron query for a server with a routine does not look at the machine.
@@ -2486,6 +2493,11 @@ system and goes back to the pool for the next new server or the next move. The W
    to `pool`, and sets `operator_host = NULL` on the deleted row. The machine is free.
    Leaseweb shows the state `RUNNING` for the whole reinstall, so `sync` waits until SSH shows new
    host keys.
+   Before each erase (a reinstall, an archive or a move), `sync` reads the reference of the machine.
+   It erases only a machine with a pool reference, or with the owner reference of that server (the
+   last word is the first 8 characters of its server ID). For each other reference, also none, it
+   stops the work on that machine with an error and erases nothing, so a custom server or an
+   `internal-*` machine that is in `operator_hosts` by mistake keeps its disk.
    `sync` waits until SSH shows new host keys. The Leaseweb state does not show the end of a
    reinstall. When the machine has no SSH and Leaseweb shows `STOPPED` 2 minutes or more after the
    reinstall request, `sync` starts it one time. Leaseweb stops the machine during a reinstall and
@@ -2672,6 +2684,7 @@ Each message is one line: an emoji and a bold word for the event, then the parts
 | A server starts on boat: no ready machine, the pool query failed, or its pool machine did not start it | `⛵ **Boat start** · <plan> server · <currency> · <server ID prefix> · <reason>` | `move` it when a machine is ready. `leaseweb-pool.ts boat` lists it. |
 | A pool start is lost (no sign-in in 4 minutes) | `🛠️ **Pool start lost** · <plan> server · <server ID prefix> · machine <host ID> · prepare it again` | `prepare --reinstall` the machine. |
 | `sync` puts the data of an ended plan in B2 and frees its machine | ``📦 **Archived** · <plan> server · `<email>` · <server ID prefix> · <size> in B2 · VPS <VPS ID> free · <cancelled or payment failed> · <time>`` | `prepare` the machine. |
+| `sync` cannot archive the data of an ended plan | `🛠️ **Archive failed** · <plan> server · <server ID prefix> · machine <host ID> · data erased after <date> with no archive · see the sync log` | Read the sync log and fix the cause before that date. The message has no error text, because the error can have output of the machine. |
 | A restore fails: the machine reports it, the machine has no `restoreVersion`, or no report comes in 3 hours | `🛠️ **Pool restore lost** · <plan> server · <server ID prefix> · machine <host ID> · <reason>` | Examine the machine; it can have customer data. `prepare --reinstall` it. |
 | An archived server waits for a restore machine: no ready machine, or `restore_failures` reached 2 | `🛠️ **Restore waits** · <plan> server · <currency> · <server ID prefix> · <reason>` | Add or `prepare` a machine, or examine the archive and set `restore_failures = 0`. |
 | A machine reports a finished restore | `♻️ **Restored** · <plan> server · <server ID prefix> · machine <host ID> · <time>` | None. |
