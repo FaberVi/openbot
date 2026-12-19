@@ -17,6 +17,8 @@ export const messages = {
     "OpenBot non può raggiungere Telegram su questo computer. Accedi, dai un nome a questo computer e riprova.",
   "error.messaging.telegramRelayUnreachable":
     "OpenBot non riesce a connettersi al suo servizio da questo computer. Controlla la connessione a Internet, la VPN, il proxy o il firewall e riprova.",
+  "error.messaging.telegramRelayCertificate":
+    "OpenBot non riesce a creare una connessione sicura con il suo servizio da questo computer. La causa può essere un software di sicurezza che analizza il traffico HTTPS, oppure una data e un'ora errate su questo computer. Controllali e riprova.",
   "error.messaging.telegramServiceUnavailable":
     "OpenBot non può collegare Telegram in questo momento. Riprova più tardi.",
   "error.messaging.whatsappNotConnected": "Questo numero WhatsApp non è collegato.",
@@ -27,5 +29,13 @@ export const messages = {
   "error.messaging.whatsappSenderNotFound": "Questo contatto o gruppo non è più nell'elenco.",
   "error.messaging.whatsappRequestEnded":
     "Questa richiesta è terminata. Chiedi alla persona di scrivere di nuovo per ricevere un nuovo codice.",
+  "error.messaging.whatsappAgentUnsupported": "Questo computer non può collegare un agente WhatsApp.",
+  "error.messaging.whatsappAgentAgentMissing": "Questo agente non esiste ora. Scegli un altro agente.",
+  "error.messaging.whatsappAgentTokenRefused":
+    "WhatsApp non ha accettato questa chiave API. Copia nuovamente la chiave da WhatsApp → Impostazioni → Agenti o crea una nuova chiave.",
+  "error.messaging.whatsappAgentUnreachable":
+    "OpenBot non può raggiungere WhatsApp ora. Controlla la connessione Internet e riprova.",
+  "error.messaging.whatsappAgentLimit":
+    "WhatsApp consente fino a 5 agenti. Disconnettine uno qui, quindi collega la nuova chiave.",
   "error.messaging.memoryLimit": "Un workspace collegato può avere al massimo {limit} memorie. Eliminane prima una.",
 } as const satisfies PartialTranslation<typeof source>;

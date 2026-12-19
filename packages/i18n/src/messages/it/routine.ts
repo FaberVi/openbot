@@ -123,6 +123,21 @@ export const messages = {
   "routine.history.ranLate": "Eseguita in ritardo, ore {time}",
   "routine.history.range": "{from} – {until}",
   "routine.history.activityFailed": "Impossibile caricare le richieste del webhook.",
+  "routine.card.running": {
+    one: "{count} routine in esecuzione",
+    other: "{count} routine in esecuzione",
+  },
+  "routine.card.ran": {
+    one: "{count} routine eseguita",
+    other: "{count} routine eseguite",
+  },
+  "routine.card.settings": "Impostazioni routine",
+  "routine.card.stopped": {
+    one: "{count} interrotta",
+    other: "{count} interrotte",
+  },
+  "routine.card.progressLabel": "Routine terminate",
+  "routine.card.actions": "Altre azioni su {name}",
 
   "routine.runStatus.queued": "In coda",
   "routine.runStatus.running": "In esecuzione",
@@ -229,6 +244,9 @@ export const messages = {
   "routine.calendar.loadFailed": "Impossibile caricare le routine.",
   "routine.calendar.tomorrowAt": "Domani, ore {time}",
   "routine.calendar.entryMeta": "{when} · {schedule} · {status}",
+  "routine.calendar.workflowRunLabel": "Flusso di lavoro {name}, {time}, {status}",
+  "routine.calendar.openWorkflow": "Vai al flusso di lavoro {name}",
+  "routine.calendar.workflowEntryMeta": "Flusso di lavoro · {when} · {schedule} · {status}",
   "routine.calendar.openAgent": "Apri {name}",
   "routine.calendar.completed": "Completata",
   "routine.calendar.new": "Nuova routine",
@@ -290,6 +308,10 @@ export const messages = {
   "routine.webhook.urlPending": "Creazione dell'endpoint…",
   "routine.webhook.urlPendingOffline": "Verrà mostrato quando l'host si connette al relay.",
   "routine.webhook.relayOffline": "L'host è offline. Le richieste a questo endpoint falliscono finché non si connette.",
+  "routine.webhook.hostRemoved":
+    "Questo OpenBot è stato rimosso dal tuo account, quindi questo endpoint non funziona più. Ricollegalo per ottenere un nuovo endpoint e dallo al mittente.",
+  "routine.webhook.connectAgain": "Ricollega",
+  "routine.webhook.connectAgainFailed": "Impossibile ricollegare questo OpenBot. Riprova.",
   "routine.webhook.events": "Eventi",
   "routine.webhook.filterEvents": "Filtra gli eventi",
   "routine.webhook.eventsAll": "Tutti gli eventi",
@@ -309,6 +331,10 @@ export const messages = {
   "routine.webhook.secretWarning": "Copia subito questo segreto. Non verrà mostrato di nuovo.",
   "routine.webhook.secretHidden": "Nascosto",
   "routine.webhook.copySecret": "Copia segreto",
+  "routine.webhook.secretUrl": "URL con segreto",
+  "routine.webhook.copySecretUrl": "Copia l’URL con segreto",
+  "routine.webhook.secretUrlHint":
+    "Dai questo URL a un mittente che non può creare la firma di OpenBot, come Tally o Gumroad. Accetta qualsiasi corpo JSON o un corpo di modulo.",
   "routine.webhook.regenerateSecret": "Rigenera il segreto di firma",
   "routine.webhook.regenerateTitle": "Rigenerare il segreto di firma?",
   "routine.webhook.regenerateDescription":
@@ -366,7 +392,13 @@ export const messages = {
   "routine.settings.missedPolicy.skip": "Salta questa esecuzione",
   "routine.settings.missedPolicy.runOnce": "Esegui una volta all'apertura di OpenBot",
   "routine.settings.runInThread": "Esegui in un thread separato",
+  "routine.settings.keepReportsInThread": "Conserva i report nel thread della routine",
   "routine.settings.runInSaveFailed": "La routine è salvata, ma la sua impostazione del thread separato no. Riprova.",
+  "routine.settings.checkScript.label": "Script di controllo",
+  "routine.settings.checkScript.help":
+    "Prima di ogni esecuzione pianificata, OpenBot esegue questo script dalla cartella degli script dell'agente. Se lo script non trova nulla di nuovo, l'esecuzione termina senza il modello.",
+  "routine.settings.checkScript.remove": "Rimuovi script",
+  "routine.settings.checkScript.removeFailed": "Lo script di controllo non è stato rimosso. Riprova.",
   "routine.settings.resultDestination": "Invia le risposte a",
   "routine.settings.resultDestination.none": "Solo questa chat",
   "routine.settings.resultDestination.place": "{connection} · {place}",
@@ -379,4 +411,12 @@ export const messages = {
   "routine.settings.discardDescription": "Le modifiche non salvate a questa routine andranno perse.",
   "routine.settings.discardConfirm": "Scarta le modifiche",
   "routine.settings.keepEditing": "Continua a modificare",
+  "routine.webhook.domainUse": "Usa il tuo dominio",
+  "routine.webhook.domainChange": "Cambia dominio",
+  "routine.webhook.domainLabel": "Dominio del webhook",
+  "routine.webhook.domainPlaceholder": "hooks.example.com",
+  "routine.webhook.domainHint":
+    "Un proxy su questo dominio deve inviare ogni richiesta senza modifiche a hooks.openbot.run. Tutti gli endpoint webhook di questo server lo usano. Lascia vuoto per usare quello predefinito.",
+  "routine.webhook.domainChecking": "Verifica del dominio…",
+  "routine.webhook.domainFailed": "Impossibile salvare il dominio.",
 } as const satisfies PartialTranslation<typeof source>;

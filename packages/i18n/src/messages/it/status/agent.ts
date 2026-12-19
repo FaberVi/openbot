@@ -4,7 +4,20 @@ import type { messages as source } from "../../en/status/agent";
 export const messages = {
   "status.agent.followUpsFailedTitle": "Correggi i controlli di {pull}",
   "status.agent.followUpsFailedReason": "Un controllo GitHub non è riuscito sull’ultimo commit.",
+  "status.agent.mcpSignInPage": "{name} ti chiede di accedere su `{address}`. [Accedi]({url}), quindi scegli Continua.",
+  "status.agent.mcpSignInPageDoneDetail": "L'agente tenta nuovamente la richiesta.",
+  "status.agent.mcpSignInPageDecline": "Non accedere",
+  "status.agent.mcpSignInPageDeclineDetail": "La richiesta si interrompe.",
   "status.agent.mcpToolApproval": "Usa l’app {app}: {tool}",
+  "status.agent.elicitationMoreOptions": "Altre scelte: {options}. Per selezionarne una, scrivila come risposta.",
+  "status.agent.planApprovalHeader": "Approvazione del piano",
+  "status.agent.planApprovalEmpty": "L'agente non ha scritto un piano.",
+  "status.agent.planApprovalDetail":
+    "Approva il piano per consentire all’agente di realizzarlo. Per modificarlo, scrivi cosa cambiare.",
+  "status.agent.planApproveDetail": "L'agente inizia a costruire il piano.",
+  "status.agent.planStop": "Interrompi la pianificazione",
+  "status.agent.planStopDetail":
+    "La modalità di pianificazione viene disattivata e l’agente attende il tuo prossimo messaggio.",
   "status.agent.claudeWriteOutside":
     "Scrivi {path}, fuori dal workspace dell’agente, dalla cartella condivisa e dalle cartelle temporanee.",
   "status.agent.contextCleared": "Contesto cancellato. Qui inizia una nuova chat.",
@@ -41,6 +54,10 @@ export const messages = {
   "status.agent.creditVideoApproval": "Genera un video con {model}. Costa {credits} crediti.",
   "status.agent.creditMediaChannel":
     "Il risultato appare nel canale {channel} e ogni membro di questo server che legge il canale può vederlo.",
+  "status.agent.creditVideoLateShown": "Il video che hai avviato è pronto ed è visibile nella chat.",
+  "status.agent.creditImageLateShown": "L’immagine che hai avviato è pronta ed è visibile nella chat.",
+  "status.agent.creditMediaLateFile": "Il file è {file}",
+  "status.agent.creditMediaLateFailed": "Il contenuto video o immagine che hai avviato non è stato creato. {reason}",
   "status.agent.creditsHoldBalance": "Usa {credits} crediti e il saldo è di {balance} crediti.",
   "status.agent.creditsHoldAgentsOff": "Gli agenti di questo server non possono usare i crediti.",
   "status.agent.screenCapturePermissionNext":
@@ -51,6 +68,8 @@ export const messages = {
     "Acquisizione della finestra {name} e invio dell'immagine al modello dell'agente.",
   "status.agent.screenCaptureRegion":
     "Acquisizione dell'area dello schermo a {x}, {y}, {width} × {height} punti e invio dell'immagine al modello dell'agente.",
+  "status.agent.vaultCardFill":
+    "Compila la carta salvata {card} su {site}. Dopo la tua approvazione, gli agenti possono compilare i dati di questa carta su questo sito senza approvazione. Rimuovi il sito in Impostazioni server > Vault.",
   "status.agent.reportProblem":
     "Diventerà una issue pubblica su GitHub, con la versione dell'app e il tuo sistema. Il tuo nome non viene mostrato.",
   "status.agent.reportPhoneProblem":
@@ -58,6 +77,18 @@ export const messages = {
   "status.agent.sendIdea": "Diventa una issue pubblica su GitHub. Il tuo nome non viene mostrato.",
   "status.agent.feedbackRecentErrors": "Errori recenti nella chat:",
   "status.agent.feedbackSameAs": "Si aggiunge alla issue #{issue}",
+  "status.agent.feedbackError":
+    "Il supporto di OpenBot chiede informazioni sul problema #{issue}. Che errore hai visto? Rispondi qui per aggiungere dettagli.",
+  "status.agent.feedbackFrequency":
+    "Il supporto di OpenBot chiede informazioni sul problema #{issue}. Quanto spesso accade? Rispondi qui per aggiungere dettagli.",
+  "status.agent.feedbackRecovery":
+    "Il supporto di OpenBot chiede informazioni sul problema #{issue}. Cosa è successo quando hai provato a continuare? Rispondi qui per aggiungere dettagli.",
+  "status.agent.feedbackRegression":
+    "Il supporto di OpenBot chiede informazioni sul problema #{issue}. In quale versione ha funzionato l’ultima volta? Rispondi qui per aggiungere dettagli.",
+  "status.agent.feedbackSteps":
+    "Il supporto di OpenBot chiede informazioni sul problema #{issue}. Cosa hai fatto poco prima del problema? Rispondi qui per aggiungere dettagli.",
+  "status.agent.feedbackSurface":
+    "Il supporto di OpenBot chiede informazioni sul problema #{issue}. È successo nell’app desktop, sul web o sul telefono? Rispondi qui per aggiungere dettagli.",
   "status.agent.feedbackSent": "Inviato al team di OpenBot: {title}",
   "status.agent.feedbackWithdrawn": "Rimosso da GitHub: {title}",
   "status.agent.feedbackWithdrawCommand": "Rimuovi la segnalazione #{issue} da GitHub",
@@ -79,10 +110,14 @@ export const messages = {
     "Dai a {agents} un profilo del browser proprio per ciascuno. Le loro schede aperte si chiudono.",
   "status.agent.addFolders": "Consenti a {agent} di modificare i file in {folders}.",
   "status.agent.newAgentFolders": "Crea l’agente {agent} e consentigli di modificare i file in {folders}.",
+  "status.agent.feedbackPreparing": "Preparazione del feedback in corso…",
   "status.agent.feedbackSending": "Invio del tuo feedback al team di OpenBot…",
   "status.agent.workflowDelete":
     "Elimina il flusso di lavoro {title} con le sue esecuzioni e versioni. I suoi passaggi aperti si fermano.",
   "status.agent.deleteAgents": "Elimina {agents} con le loro chat e i loro file. Non puoi annullare l'operazione.",
+  "status.agent.vaultCardFillFrames": "I campi della carta sono in frame da {origins}.",
+  "status.agent.linkCardFill":
+    "Compila la carta Link monouso {card} su {site}. Hai approvato questo pagamento in Link per {merchant}.",
   "status.agent.nearSignatureReceived": "OpenBot ha ricevuto la firma. Puoi chiudere questa scheda.",
   "status.agent.nearSignatureUnknown": "OpenBot non sta aspettando questa firma. Avviala di nuovo in OpenBot.",
   "status.agent.nearPayment": "Pagamento di {amount} {symbol} a {recipient} dal wallet crypto, per {domain}: {reason}",
@@ -104,6 +139,87 @@ export const messages = {
   "status.agent.nearSummaryUnfreeze": "Gli agenti possono di nuovo pagare da questo wallet, entro le tue regole.",
   "status.agent.screenCaptureProgress": "Richiesta di acquisizione dello schermo…",
   "status.agent.screenCaptureReviewing": "Analisi dell'acquisizione dello schermo…",
+  "status.agent.meetDisabled":
+    "Google Meet non è disponibile su questo host. Abilita Meet o aggiorna l’host per usare questo comando.",
+  "status.agent.meetThreadLive":
+    "Puoi chiudere la scheda. Attendi la fine della riunione per archiviare o eliminare il thread.",
+  "status.agent.meetWorkInterrupted": "Richiesta {id} di Google Meet interrotta — {text}",
+  "status.agent.meetWorkRetried": "Richiesta {id} di Google Meet ripresa.",
+  "status.agent.meetRetryUnavailable": "Questa richiesta non è più disponibile. Controlla la riunione attiva.",
+  "status.agent.meetRetryNote":
+    "La connessione ha interrotto questa richiesta. Seleziona Riprova nella trascrizione live per riprovare.",
+  "status.agent.meetChatRequest": "Messaggio in Google Meet da {speaker} — {text}",
+  "status.agent.meetSummary": "**Riepilogo della riunione**",
+  "status.agent.meetDecisions": "**Decisioni**",
+  "status.agent.meetActions": "**Azioni**",
+  "status.agent.meetAssignment": "{task} — {owner} · {deadline}",
+  "status.agent.meetUnassigned": "Nessun proprietario assegnato",
+  "status.agent.meetNoDeadline": "Nessuna scadenza fissata",
+  "status.agent.meetOpenQuestions": "**Domande aperte**",
+  "status.agent.meetNoSummary": "Non sono riuscito a creare un riepilogo. Questi sono estratti della trascrizione.",
+  "status.agent.meetSummaryUnavailable": "Non sono riuscito a fare un riepilogo di questa riunione.",
+  "status.agent.meetPartialSummary": "Queste note coprono solo una parte della chiamata.",
+  "status.agent.meetWorkStopped": "L'attività della riunione è stata interrotta. La trascrizione continua.",
+  "status.agent.meetThread": "Thread di lavoro di Google Meet {id}",
+  "status.agent.meetThreadTitle": "Google Meet · {time} UTC",
+  "status.agent.meetRequest": "Udito in Google Meet da {speaker} — {text}",
+  "status.agent.meetSpeaker": "Un partecipante",
+  "status.agent.meetResearching": "Sto cercando fonti pubbliche…",
+  "status.agent.meetReadingSources": "Sto controllando i risultati della ricerca…",
+  "status.agent.meetMakingSheet": "Sto creando il foglio di calcolo…",
+  "status.agent.meetWritingDocument": "Sto scrivendo il documento…",
+  "status.agent.meetSearchClarify": "Indica i termini di ricerca pubblica nella tua richiesta.",
+  "status.agent.meetSearchFailed": "Non sono riuscito a cercare sul web. Controlla il provider di ricerca in OpenBot.",
+  "status.agent.meetSources": "Ricerca pubblica per “{query}”\n{text}",
+  "status.agent.meetFile": "File di Google Meet {id} ({mode}) — {name}",
+  "status.agent.meetFileSaved": "Ho salvato {name} nel thread della riunione OpenBot.",
+  "status.agent.meetFileLimit": "Ho raggiunto il limite di 12 file per questa chiamata.",
+  "status.agent.meetFileKept": "File {id} di Google Meet mantenuto privato.",
+  "status.agent.meetFilePublished": "File {id} di Google Meet pubblicato.",
+  "status.agent.meetFileShared": "File {id} di Google Meet condiviso.",
+  "status.agent.meetJoining": "Partecipazione a Google Meet come {guest}. Usa /meet leave per annullare.",
+  "status.agent.meetStepCamera": "Preparazione della fotocamera dell’avatar.",
+  "status.agent.meetStepOpen": "Apertura della riunione.",
+  "status.agent.meetStepName": "Inserimento del nome ospite {guest}.",
+  "status.agent.meetStepRequest": "Richiesta di accesso a Google Meet come {guest}.",
+  "status.agent.meetStepAdmit": "Ho chiesto di partecipare. Ammetti {guest} in Google Meet.",
+  "status.agent.meetFormTimeout":
+    "Google Meet non ha mostrato il modulo per gli ospiti entro 45 secondi. Controlla che la riunione consenta gli ospiti.",
+  "status.agent.meetRequestTimeout": "Google Meet non ha confermato la richiesta di partecipazione di {guest}.",
+  "status.agent.meetGap": "Parte del parlato non ha potuto essere trascritta.",
+  "status.agent.meetGuestBlocked":
+    "Google Meet non ha consentito a {guest} di chiedere di partecipare. Google può bloccare gli ospiti che ritiene siano automatizzati.",
+  "status.agent.meetAdmitTimeout": "Nessuno ha ammesso {guest} in 3 minuti.",
+  "status.agent.meetModel": "Modello di trascrizione di Google Meet: {modelId}",
+  "status.agent.meetModelFallback":
+    "Il modello vocale selezionato non è disponibile. Questa chiamata ora usa il modello locale Parakeet.",
+  "status.agent.meetModelUnavailable":
+    "Questo modello vocale non è disponibile. Controlla i modelli e le chiavi del provider nelle impostazioni vocali.",
+  "status.agent.meetJoined":
+    "Connesso a Google Meet. Pronuncia “OpenBot” o il nome dell’agente prima di una domanda per ricevere risposta nella chat di Meet. Usa /meet leave per terminare.",
+  "status.agent.meetLeaving": "Uscita da Google Meet…",
+  "status.agent.meetEnded": "La trascrizione di Google Meet è terminata.",
+  "status.agent.meetDeclined":
+    "Google Meet ha rifiutato l’accesso come ospite. Chiedi all’organizzatore di consentire gli ospiti prima di riprovare.",
+  "status.agent.meetFailed":
+    "Google Meet si è interrotto. Controlla il link, l’accesso per gli ospiti e il modello vocale locale.",
+  "status.agent.meetInterrupted":
+    "OpenBot è stato riavviato durante questa chiamata. Riconnettiti per partecipare di nuovo.",
+  "status.agent.meetMissing": "Questa chiamata non è disponibile. Invia di nuovo il link di Google Meet.",
+  "status.agent.meetUsage":
+    "Invia un link di Google Meet da solo o dopo /meet. Usa /meet leave per terminare o /meet reconnect per partecipare di nuovo.",
+  "status.agent.meetBusy": "Un agente ha già una chiamata attiva. Invia prima /meet leave in quella chat.",
+  "status.agent.meetSwitching": "Passaggio a {target}…",
+  "status.agent.meetUpdating": "Userò la tua correzione…",
+  "status.agent.meetCancelled": "Ho annullato la richiesta.",
+  "status.agent.meetReviewing": "Lettura degli appunti della riunione in corso…",
+  "status.agent.meetThinking": "Sto lavorando alla tua domanda…",
+  "status.agent.meetSending": "Invio della risposta a Meet in corso…",
+  "status.agent.meetListening": "Ascolto della riunione",
+  "status.agent.meetPosted": "Inviato nella chat di Google Meet — {text}",
+  "status.agent.meetReplyFailed":
+    "Non sono riuscito a rispondere nella chat di Google Meet. Controlla l'accesso alla chat e il modello dell'agente.",
+  "status.agent.meetUnavailable": "Non puoi avviare una chiamata da questa chat.",
   "status.agent.browserOpening": "Apertura di una pagina web…",
   "status.agent.browserReading": "Lettura della pagina web…",
   "status.agent.browserClicking": "Clic sulla pagina web…",
@@ -154,8 +270,21 @@ export const messages = {
   "status.agent.memoryChanges": "Memorie: {saved} salvate, {updated} aggiornate, {forgotten} dimenticate.",
   "status.agent.memoryChangesWithConflicts":
     "Memorie: {saved} salvate, {updated} aggiornate, {forgotten} dimenticate, {notChanged} non modificate perché un altro thread le ha modificate prima.",
+  "status.agent.mcpServerAdd":
+    "Aggiungi il server MCP {name}: {target}. Ogni agente su questo server ottiene i suoi strumenti. OpenBot si connette a esso per testarlo.",
+  "status.agent.mcpServerChange":
+    "Modifica il server MCP {name} in {target}. Ogni agente su questo server ottiene i suoi strumenti. OpenBot si connette a esso per testarlo.",
+  "status.agent.mcpServerHeaders": "Cambia anche queste intestazioni: {names}.",
+  "status.agent.mcpServerEnable": "Attiva il server MCP {name} per ogni agente su questo server.",
+  "status.agent.mcpServerDisable": "Disattiva il server MCP {name} per ogni agente su questo server.",
+  "status.agent.mcpServerRemove": "Rimuovi il server MCP {name} e il relativo accesso da ogni agente su questo server.",
   "status.agent.mcpToolCall": "Eseguire lo strumento {tool} del server MCP {name}.",
+  "status.agent.mcpSignInRequested": "Il server MCP {name} richiede un accesso. Accedi da Marketplace, App, {name}.",
   "status.agent.uiBlockClosedByMessage": "Chiuso da un nuovo messaggio",
+  "status.agent.vaultAdded": "Salvato nel Vault: {name}",
+  "status.agent.vaultUpdated": "Modificato nel Vault: {name}",
+  "status.agent.vaultDeleted": "Eliminato dal Vault: {name}",
+  "status.agent.vaultSave": "Salva nel Vault",
   "status.agent.apiKeyScope.label": "Salva per",
   "status.agent.apiKeyScope.vault": "Tutti gli agenti (Vault)",
   "status.agent.apiKeyScope.agent": "Solo questo agente",
@@ -169,6 +298,24 @@ export const messages = {
   "status.agent.health.submit": "Invia",
   "status.agent.health.shared": "Dati sulla salute condivisi",
   "status.agent.health.saved": "Salvato in Salute",
+  "status.agent.vaultExpiryHint": "MM/AA",
+  "status.agent.vaultField.website": "Sito web",
+  "status.agent.vaultField.username": "Nome utente o email",
+  "status.agent.vaultField.password": "Password",
+  "status.agent.vaultField.label": "Etichetta",
+  "status.agent.vaultField.nameOnCard": "Nome sulla carta",
+  "status.agent.vaultField.number": "Numero carta",
+  "status.agent.vaultField.expiry": "Scadenza",
+  "status.agent.vaultField.securityCode": "Codice di sicurezza",
+  "status.agent.vaultField.fullName": "Nome completo",
+  "status.agent.vaultField.address": "Indirizzo",
+  "status.agent.vaultField.address2": "Seconda riga indirizzo",
+  "status.agent.vaultField.city": "Città",
+  "status.agent.vaultField.region": "Provincia o regione",
+  "status.agent.vaultField.postalCode": "CAP",
+  "status.agent.vaultField.country": "Codice paese",
+  "status.agent.vaultField.phone": "Telefono",
+  "status.agent.vaultField.email": "Indirizzo email",
   "status.agent.nextStepContinues":
     "L'agente si è fermato prima del passaggio successivo. Continua ({current} di {limit}).",
   "status.agent.planContinues": "Il piano ha passaggi aperti. L'agente continua ({current} di {limit}).",
@@ -198,4 +345,9 @@ export const messages = {
   "status.agent.gmailSend.cancel": "Non inviare",
   "status.agent.gmailSend.sendAlways": "Invia, non chiedere più",
   "status.agent.gmailSend.automaticTitle": "Invio di questa email",
+  "status.agent.importedChatTitle": "Chat importata",
+  "status.agent.takeoverLateCompleted":
+    "Ho terminato il controllo del browser nella scheda {tabId}. Fai una nuova istantanea e continua.",
+  "status.agent.takeoverLateCancelled":
+    "Ho annullato il controllo del browser nella scheda {tabId}. Non riprovare finché non lo chiedo.",
 } as const satisfies PartialTranslation<typeof source>;

@@ -74,6 +74,10 @@ export const messages = {
   "error.import.transferEmpty": "Il file non contiene agenti né impostazioni.",
   "error.import.transferTooLarge":
     "Un file di trasferimento deve pesare meno di 2 GB e contenere meno di 50.000 file. Disattiva i file del workspace o esporta meno agenti.",
+  "error.import.transferOverLimit":
+    "Un file di trasferimento deve pesare meno di 64 GB e contenere meno di 500.000 file. Disattiva i file del workspace o esporta meno agenti.",
+  "error.import.transferHostUpdate":
+    "Questo server accetta file di trasferimento sotto i 2 GB e con meno di 50.000 file. Aggiorna il server per inviare un file più grande.",
   "error.import.transferAgentInvalid": "L'agente {number} nel file non è valido, quindi viene saltato.",
   "error.import.transferSettingsInvalid":
     "Le impostazioni dell'app nel file non sono valide, quindi non vengono importate.",
@@ -108,6 +112,8 @@ export const messages = {
   "error.import.transferAgentEnv": "{name}: inserisci di nuovo i valori di {names} nelle Impostazioni.",
   "error.import.transferMcpValues":
     "{name}: il server MCP viene aggiunto disattivato. Controlla il comando, inserisci di nuovo i valori e l'indirizzo completo, poi attivalo in Marketplace, App.",
+  "error.import.transferMcpSignIn":
+    "{name}: l'app viene aggiunta disattivata. Collegala di nuovo, poi attivala in Marketplace, App.",
   "error.import.transferValuesCleared":
     "{name}: i valori che possono contenere un segreto sono stati rimossi dagli argomenti o dall'indirizzo. Inseriscili di nuovo nelle Impostazioni.",
   "error.import.transferSharedKept":
@@ -123,6 +129,12 @@ export const messages = {
     "{name}: il flusso di lavoro ha bisogno di un nuovo indirizzo webhook. Aprilo, ricrea l'indirizzo e comunicalo al mittente.",
   "error.import.transferWorkflowConnection":
     "{name}: scegli di nuovo la connessione Slack, Discord o Telegram del flusso di lavoro dopo averla collegata qui.",
+  "error.import.transferWorkflowNewer":
+    "{name}: alcuni passaggi richiedono una versione più recente di OpenBot. Sono conservati come note bloccate.",
+  "error.import.transferWorkflowNewerSettings":
+    "{name}: alcune impostazioni richiedono una versione più recente di OpenBot. Apri il flusso di lavoro ed esaminane i passaggi.",
+  "error.import.transferWorkflowPaused":
+    "I flussi di lavoro importati sono in pausa. Esamina ciascun flusso di lavoro, poi riprendilo.",
   "error.import.transferHistorySkipped":
     "{name}: la cronologia chat nel file non è valida, quindi non viene importata.",
   "error.import.transferChatsSkipped": {

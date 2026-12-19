@@ -64,6 +64,19 @@ export const messages = {
   "connector.github.disconnectEffectKeptHost": "Chat, file e memoria degli agenti restano su {host}.",
   "connector.github.keepConnected": "Resta connesso",
   "connector.github.close": "Chiudi",
+  "connector.github.accountsTitle": "Account",
+  "connector.github.accountsDescription":
+    "Gli agenti usano l’account che può accedere a ogni repository. Il primo account è quello predefinito.",
+  "connector.github.addAccount": "Aggiungi account",
+  "connector.github.addAccountHint":
+    "GitHub si è aperto nel browser. Accedi con l’account da aggiungere, poi digita il codice.",
+  "connector.github.removeAccount": "Rimuovi",
+  "connector.github.removeAccountLabel": "Rimuovi @{login}",
+  "connector.github.removeAccountConfirmTitle": "Rimuovere @{login}?",
+  "connector.github.removeAccountConfirmDescription":
+    "Gli agenti perdono i repository che solo @{login} può raggiungere. Gli altri account GitHub restano collegati.",
+  "connector.github.disconnectAllDescription": "Disconnetti rimuove tutti gli account GitHub da questo computer.",
+  "connector.github.disconnectAllDescriptionHost": "Disconnetti rimuove tutti gli account GitHub da {host}.",
   "connector.dangerZone": "Zona pericolosa",
   "connector.statusUnknown": "Sconosciuto",
   "connector.readFailed": "OpenBot non è riuscito a leggere lo stato di questa connessione.",
@@ -456,6 +469,47 @@ export const messages = {
     "È l'ultimo numero, quindi il WhatsApp Orchestrator e le sue conversazioni vengono eliminati da OpenBot.",
   "connector.whatsapp.keep": "Resta collegato",
   "connector.whatsapp.close": "Chiudi",
+  "connector.whatsappAgent.description":
+    "Parla con un agente OpenBot nella tua chat WhatsApp. Non può pubblicare in gruppi. WhatsApp fornisce a ciascun agente una chiave in Impostazioni > Agenti.",
+  "connector.whatsappAgent.descriptionHost":
+    "Parla con un agente su questo server nella tua chat WhatsApp. Non può pubblicare in gruppi. WhatsApp fornisce a ciascun agente una chiave in Impostazioni > Agenti.",
+  "connector.whatsappAgent.summary": {
+    one: "{count} agente in WhatsApp",
+    other: "{count} agenti in WhatsApp",
+  },
+  "connector.whatsappAgent.attentionTitle": {
+    one: "{count} agente di WhatsApp richiede attenzione",
+    other: "{count} agenti di WhatsApp richiedono attenzione",
+  },
+  "connector.whatsappAgent.connect": "Connetti WhatsApp",
+  "connector.whatsappAgent.addKey": "Aggiungi un agente",
+  "connector.whatsappAgent.chatsTitle": "Agenti su WhatsApp",
+  "connector.whatsappAgent.rowNote": "{agent} risponde nella tua chat WhatsApp.",
+  "connector.whatsappAgent.rowNoAgent":
+    "Nessun agente OpenBot risponde in questa chat. Connetti di nuovo la chiave con un agente.",
+  "connector.whatsappAgent.helpInvalidKey":
+    "WhatsApp ora non accetta questa chiave. Crea una nuova chiave in WhatsApp, poi connetti di nuovo.",
+  "connector.whatsappAgent.helpError": "OpenBot non riesce a raggiungere WhatsApp. Ci riproverà presto.",
+  "connector.whatsappAgent.newKey": "Connetti di nuovo",
+  "connector.whatsappAgent.dialogTitle": "Connetti un agente WhatsApp",
+  "connector.whatsappAgent.dialogDescription":
+    "Solo tu puoi scrivere a questo agente in WhatsApp, che non può pubblicare messaggi nei gruppi. I messaggi passano per i server di WhatsApp e non sono crittografati end-to-end.",
+  "connector.whatsappAgent.stepSettings": "In WhatsApp sul tuo telefono, apri Impostazioni, quindi Agenti",
+  "connector.whatsappAgent.stepAdd": "Tocca Aggiungi un agente, digita un nome e copia la chiave API",
+  "connector.whatsappAgent.stepPaste": "Incolla qui la chiave e seleziona l'agente che risponde",
+  "connector.whatsappAgent.keyLabel": "Chiave API",
+  "connector.whatsappAgent.keyInvalid": "Incolla la chiave completa da WhatsApp, senza spazi.",
+  "connector.whatsappAgent.agentLabel": "Agente che risponde",
+  "connector.whatsappAgent.connectButton": "Connetti",
+  "connector.whatsappAgent.disconnectTitle": "Disconnettere {name}?",
+  "connector.whatsappAgent.disconnectDescription":
+    "OpenBot elimina la chiave e interrompe la lettura di questa chat WhatsApp. Per rimuovere l'agente anche da WhatsApp, eliminalo in Impostazioni > Agenti.",
+  "connector.whatsappAgent.disconnectEffect": "Non puoi più scrivere a {name} in WhatsApp.",
+  "connector.whatsappAgent.disconnectKept": "L'agente e le sue conversazioni rimangono in OpenBot.",
+  "connector.whatsappAgent.legacyLabel": "Collega un numero come dispositivo",
+  "connector.whatsappAgent.legacyDescription":
+    "Usa questa opzione per i gruppi, o quando WhatsApp non offre Agenti. OpenBot collega un numero WhatsApp come dispositivo collegato e le persone e i gruppi che consenti possono scrivergli.",
+  "connector.whatsappAgent.linkNumberInstead": "Collega invece un numero",
   "connector.whatsapp.sendersTitle": "Chi può scrivere a {number}",
   "connector.whatsapp.sendersDescription": "Questi contatti e gruppi possono affidare lavoro ai tuoi agenti.",
   "connector.whatsapp.sendersEmpty": "Solo tu puoi scrivere. Aggiungi un contatto o un gruppo.",
@@ -465,6 +519,8 @@ export const messages = {
   "connector.whatsapp.senderAccess": "Accesso di {name}",
   "connector.whatsapp.senderReplies": "Può dare compiti",
   "connector.whatsapp.senderReadOnly": "Sola lettura",
+  "connector.whatsapp.senderMentions": "Solo menzioni",
+  "connector.whatsapp.senderEveryMessage": "Ogni messaggio",
   "connector.whatsapp.addContact": "Aggiungi contatto",
   "connector.whatsapp.addGroup": "Aggiungi gruppo",
   "connector.whatsapp.contactTitle": "Aggiungi un contatto",
@@ -488,6 +544,8 @@ export const messages = {
   "connector.whatsapp.requestDetail": "Codice {code} · {number}",
   "connector.whatsapp.approve": "Approva",
   "connector.whatsapp.deny": "Rifiuta",
+  "connector.whatsapp.deniedToast": "Richiesta di {name} rifiutata",
+  "connector.whatsapp.deniedToastDetail": "Se questa persona scrive di nuovo, qui comparirà una nuova richiesta.",
   "connector.onePassword.title": "1Password",
   "connector.onePassword.description":
     "Condividi con OpenBot un vault 1Password dedicato tramite un account di servizio, così gli agenti possono accedere ai siti nel browser di OpenBot.",

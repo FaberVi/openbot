@@ -8,6 +8,9 @@ export const messages = {
   "preview.panel.openExternally": "Apri il file con un'altra app",
   "preview.panel.download": "Scarica il file",
   "preview.panel.reveal": "Mostra il file nel Finder",
+  "preview.panel.transfer.title": "Download dal server",
+  "preview.panel.transfer.speed": "{size}/s",
+  "preview.panel.transfer.timeLeft": "Ancora {time}",
   "preview.panel.close": "Chiudi l'anteprima del file",
   "preview.panel.back": "Indietro",
   "preview.panel.rawMarkdown": "Mostra il sorgente Markdown",
@@ -24,7 +27,12 @@ export const messages = {
   "preview.tooLarge.description":
     "L'anteprima arriva fino a 100 MB. Puoi aprire questo file con la sua app predefinita.",
   "preview.spreadsheet.readFailed": "Impossibile leggere questo foglio di calcolo.",
+  "preview.spreadsheet.tooLarge":
+    "Questo foglio di calcolo è troppo grande per l’anteprima. Apri o scarica il file per vederlo tutto.",
   "preview.spreadsheet.truncated": "Anteprima limitata alle prime {rows} righe e {columns} colonne.",
+  "preview.spreadsheet.editCell": "Modifica cella {cell}",
+  "preview.spreadsheet.readCellFailed": "Impossibile leggere questa cella.",
+  "preview.spreadsheet.saveCellFailed": "Impossibile salvare questa cella.",
   "preview.document.readFailed": "Impossibile leggere questo documento.",
   "preview.document.empty": "Questo documento non contiene testo da mostrare.",
   "preview.document.truncated": "Anteprima limitata alla prima parte del documento.",

@@ -3,6 +3,12 @@ import type { messages as source } from "../../en/error/voice";
 
 export const messages = {
   "error.voice.downloadFailed": "Impossibile scaricare il modello vocale. Riprova.",
+  "error.voice.downloadUnreachable":
+    "OpenBot non è riuscito a connettersi a huggingface.co per scaricare il modello vocale. Controlla la connessione a Internet e le impostazioni del proxy, poi riprova.",
+  "error.voice.downloadDiskSpace":
+    "Non c'è abbastanza spazio libero su disco per il modello vocale. Libera spazio, poi riprova.",
+  "error.voice.downloadDamaged": "Il download del modello vocale è danneggiato. Riprova.",
+  "error.voice.downloadUnavailable": "huggingface.co non può inviare il modello vocale ora. Riprova più tardi.",
   "error.voice.downloadStopped": "Il download del modello vocale è stato interrotto.",
   "error.voice.removeBusy": "Attendi la fine della trascrizione vocale, poi rimuovi il modello.",
   "error.voice.removeFailed": "Impossibile rimuovere il modello vocale. Riprova.",
@@ -11,7 +17,15 @@ export const messages = {
   "error.voice.transcriptionTimedOut": "La trascrizione vocale è scaduta.",
   "error.voice.prepareRequired":
     "La trascrizione vocale locale non è disponibile. Esegui `bun run voice:prepare` e riavvia OpenBot.",
+  "error.voice.runtimeLoadFailed":
+    "Impossibile avviare la trascrizione vocale in locale. Aggiorna OpenBot, oppure scegli un modello di dettatura cloud o un server vocale in Impostazioni → Voce.",
   "error.voice.transcriptionFailed": "OpenBot non è riuscito a trascrivere questa registrazione.",
+  "error.voice.notUnderstood":
+    "OpenBot non ha capito questa registrazione. Parla di nuovo oppure controlla la lingua e il modello di riconoscimento vocale in Impostazioni → Voce.",
+  "error.voice.videoModelMissing":
+    "Nessun modello di riconoscimento vocale per le registrazioni è configurato in Impostazioni → Voce.",
+  "error.voice.videoModelMissingServer":
+    "Su questo server non è configurato nessun modello di riconoscimento vocale. Un proprietario o un amministratore può configurare un modello nelle impostazioni del server, in Riconoscimento vocale.",
   "error.voice.cloud.keyRequired": "Aggiungi la tua chiave API di {provider} in Impostazioni → Voce.",
   "error.voice.cloud.keyRejected":
     "{provider} non ha accettato la chiave API. Controlla la chiave in Impostazioni → Voce.",
@@ -32,18 +46,42 @@ export const messages = {
   "error.voice.live.timedOut": "La voce dal vivo di Codex non si è avviata in tempo. Riprova.",
   "error.voice.live.failed": "La voce dal vivo si è interrotta: {reason}",
   "error.voice.live.disconnected": "La voce dal vivo si è disconnessa.",
+  "error.voice.live.connectionLost":
+    "La voce dal vivo ha perso la connessione. Riattiva il microfono per avviarla di nuovo.",
+  "error.voice.live.startFailed":
+    "Impossibile avviare la voce dal vivo. Riprova più tardi, oppure disattiva la voce dal vivo in Impostazioni per parlare a voce. Motivo: {reason}",
   "error.voice.live.hostFailed":
     "Codex sul server non è riuscito ad avviare la voce dal vivo. Chiedi al proprietario di aggiornare Codex su quel computer e di accedere con ChatGPT, poi riprova.",
   "error.voice.live.signIn": "Accedi a Codex con il tuo account ChatGPT per usare la voce dal vivo.",
+  "error.voice.live.chooseAccount":
+    "Questo account ChatGPT non può usare la voce dal vivo. In Impostazioni → Voce, scegli un account il cui piano include la voce.",
   "error.voice.live.unavailable":
     "OpenAI non è riuscita ad avviare la voce dal vivo. Il problema è di OpenAI. Riprova più tardi.",
   "error.voice.live.refused":
     "OpenAI ha rifiutato di avviare la voce dal vivo. Riprova più tardi, oppure disattiva la voce dal vivo in Impostazioni per parlare a voce.",
   "error.voice.live.off": "La voce dal vivo di Codex è disattivata. Attivala in Impostazioni → Voce.",
+  "error.voice.geminiLive.off": "La voce dal vivo di Gemini è disattivata. Attivala in Impostazioni → Voce.",
+  "error.voice.geminiLive.serverKeyRequired":
+    "Questo server non ha una chiave API di Gemini. Il proprietario o un amministratore la aggiunge in Impostazioni server → Predefiniti degli agenti.",
+  "error.voice.geminiLive.serverKeyRejected":
+    "Google non ha accettato la chiave API di Gemini di questo server. Il proprietario o un amministratore la cambia in Impostazioni server → Predefiniti degli agenti.",
+  "error.voice.geminiLive.unavailable": "Questa chiave API di Gemini non può usare Gemini 4 Live.",
+  "error.voice.geminiLive.failed": "Impossibile avviare la voce dal vivo di Gemini: {reason}",
+  "error.voice.geminiLive.badAnswer": "Google ha inviato una risposta che OpenBot non riesce a leggere. Riprova.",
+  "error.voice.geminiLive.connectionLost":
+    "La voce dal vivo di Gemini ha perso la connessione. Riattiva il microfono per avviarla di nuovo.",
   "error.voice.server.routeOff": "Il server vocale non è configurato per questo. Controlla Impostazioni → Voce.",
   "error.voice.server.keyRefused": "{host} ha rifiutato la chiave API.",
   "error.voice.server.invalidAnswer": "{host} non ha inviato una risposta compatibile con OpenAI.",
   "error.voice.server.invalidAudio":
     "{host} ha inviato audio che OpenBot non può riprodurre. Usa un server che invia WAV.",
   "error.voice.server.tooLarge": "La risposta di {host} è troppo grande.",
+  "error.voice.server.modelUnsupported":
+    "{host} non può trascrivere con {model}. In Impostazioni → Voce, scegli un altro modello di dettatura per il server vocale.",
+  "error.voice.host.preparing":
+    "Il server sta scaricando il suo modello di riconoscimento vocale. Riprova tra qualche minuto.",
+  "error.voice.host.notSetUp":
+    "Il riconoscimento vocale non è configurato su questo server. Chiedi al proprietario di configurarlo in Impostazioni → Voce.",
+  "error.voice.host.invalidRecording": "La registrazione non è valida. Registra di nuovo.",
+  "error.voice.host.tooLong": "La registrazione è troppo lunga. Parla per 2 minuti o meno.",
 } as const satisfies PartialTranslation<typeof source>;

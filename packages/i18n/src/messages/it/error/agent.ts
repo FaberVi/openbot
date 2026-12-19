@@ -57,6 +57,8 @@ export const messages = {
   "error.agent.instructionsReadFailed": "Impossibile leggere il file delle istruzioni.",
   "error.agent.instructionsSaveFailed": "Impossibile salvare il file delle istruzioni.",
   "error.agent.profileGenerationBusy": "Il sistema di generazione del profilo è occupato. Riprova a breve.",
+  "error.agent.instructionsHiddenSecrets":
+    "Le istruzioni contengono segreti che gli script non possono vedere. Modificali nelle impostazioni dell’agente in OpenBot.",
   "error.agent.instructionsChanged":
     "L'agente ha modificato il file delle istruzioni. L'ultima modifica non è stata salvata. Ripetila.",
   "error.agent.initialMessageRequired": "Il messaggio iniziale è obbligatorio.",
@@ -236,8 +238,19 @@ export const messages = {
     "L'utente non ha permesso questa acquisizione dello schermo. Non è stato acquisito nulla.",
   "error.agent.creditMediaDeclined": "L’utente non ha consentito questa generazione. Nessun credito è stato speso.",
   "error.agent.creditMediaNotSaved": "Il file è stato creato, ma OpenBot non è riuscito a salvarlo nella chat.",
+  "error.agent.mcpServerDeclined": "L’utente non ha consentito questa modifica del server MCP. Nulla è cambiato.",
   "error.agent.mcpToolDeclined":
     "L'utente non ha permesso questa chiamata allo strumento MCP. Lo strumento non è stato eseguito.",
+  "error.agent.mcpServerNotSaved": "Il server MCP non ha risposto, quindi non è stato salvato. {error}",
+  "error.agent.mcpServerKeysMove":
+    "Il server MCP {name} contiene chiavi per il suo server attuale. Chiedi all’utente di modificare indirizzo, comando, argomenti o trasporto in Marketplace > App > {name}.",
+  "error.agent.mcpServerHeadersNeedHttp":
+    "Il server MCP {name} esegue un comando locale, quindi non accetta intestazioni. Chiedi all’utente di inserire le sue chiavi in Marketplace, App, {name}.",
+  "error.agent.mcpServerHeadersNeedPerson":
+    "Solo l’utente di questo OpenBot, in una chat con te, può fornire le chiavi del server MCP {name}. Chiedi all’utente di inserirle in Marketplace > App > {name}.",
+  "error.agent.mcpServerBuiltIn":
+    "{name} fa parte di OpenBot, quindi gli strumenti MCP non possono testarlo, attivarlo, disattivarlo o rimuoverlo. L’utente lo controlla sul computer che esegue OpenBot: la connessione GitHub in Marketplace > App > GitHub e il Controllo del computer in Impostazioni > Controllo del computer.",
+  "error.agent.mcpServerUnknown": "Nessun server MCP è denominato {name}. Chiama list_mcp_servers per i nomi.",
   "error.agent.screenCaptureWindowMissing":
     "Quella finestra ora non è aperta. Chiama list_capture_sources per ottenere gli id attuali delle finestre.",
   "error.agent.screenCaptureDisplayMissing":
@@ -258,4 +271,10 @@ export const messages = {
   "error.agent.retryUnavailable": "Questo turno non può essere ripetuto ora.",
   "error.agent.retryModelUnavailable": "Questo modello ora non è disponibile per questo agente.",
   "error.agent.memorySourceAccount": "Prima accedi all'app di memoria per questo agente.",
+  "error.agent.browserArgumentsInvalid":
+    "Argomenti del browser errati per {tool}: {detail} {hint}Correggi gli argomenti e riprova. openbot.tool_describe fornisce lo schema.",
+  "error.agent.browserArgumentsInvalidUser":
+    "L’agente ha usato argomenti browser non validi. Correggerà la chiamata e continuerà.",
+  "error.agent.browserArgumentsHintUrlWithoutTab":
+    "Per aprire una nuova pagina, chiama open solo con url. Per caricare un URL in una scheda esistente, chiama list_tabs, poi navigate con tabId e url. ",
 } as const satisfies PartialTranslation<typeof source>;

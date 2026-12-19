@@ -33,6 +33,8 @@ export const messages = {
   "mcp.signIn.pasteHint":
     "Se accedi da un altro dispositivo, copia l'indirizzo che il suo browser mostra alla fine e incollalo qui.",
   "mcp.test.connected": { one: "Connesso · {count} tool", other: "Connesso · {count} tool" },
+  "mcp.test.noTools":
+    "Connesso, ma il server non offre tool. Controlla quali tool sono attivi nelle impostazioni del servizio, poi prova di nuovo.",
   "mcp.status.testing": "Test in corso…",
   "mcp.status.failed": "Non riuscito",
   "mcp.status.enabled": "Attivo",
@@ -40,6 +42,7 @@ export const messages = {
   "mcp.status.signedIn": "Autenticato",
   "mcp.status.signingIn": "Accesso in corso…",
   "mcp.status.signInNeeded": "Accesso necessario",
+  "mcp.status.signInAppNeeded": "App di accesso necessaria",
   "mcp.status.refused": "Rifiutato",
   "mcp.status.checkUrl": "Controlla l'URL",
   "mcp.status.noAnswer": "Nessuna risposta",
@@ -68,6 +71,8 @@ export const messages = {
   "mcp.panel.commandDescription":
     "Solo il programma. L'avvio non legge questo campo come riga di comando: una parola come serve-sqlite va negli argomenti qui sotto.",
   "mcp.panel.arguments": "Argomenti",
+  "mcp.panel.argumentsDescription":
+    "Metti ogni argomento in una riga a sé, per esempio -y in una riga e il nome del pacchetto nella successiva. Lascia in una sola riga il percorso di una cartella con spazi.",
   "mcp.panel.addArgument": "Aggiungi argomento",
   "mcp.panel.argument": "Argomento {position}",
   "mcp.panel.removeArgument": "Rimuovi argomento {position}",
@@ -103,6 +108,7 @@ export const messages = {
   "mcp.panel.cancelSignIn": "Annulla accesso",
   "mcp.panel.useAddress": "Usa questo indirizzo",
   "mcp.panel.signInTo": "Accedi a {name}",
+  "mcp.panel.noSignInNeeded": "{name} non richiede l’accesso. Funziona già.",
   "mcp.panel.signInWaiting": {
     one: "Completa l'accesso nel browser. OpenBot smette di aspettare dopo {count} minuto.",
     other: "Completa l'accesso nel browser. OpenBot smette di aspettare dopo {count} minuti.",

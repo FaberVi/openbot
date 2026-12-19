@@ -106,6 +106,9 @@ export const messages = {
   "marketplace.app.attention": "Richiede attenzione",
   "marketplace.app.partialTitle": "{name} non è completo",
   "marketplace.app.partialDescription": "Alcune delle sue app o skill non sono installate. Riconnetti le installa.",
+  "marketplace.app.pausedTitle": "{name} è disattivata",
+  "marketplace.app.pausedDescription":
+    "Gli agenti non ricevono gli strumenti di {name}. La riconnessione riattiva l'app.",
   "marketplace.app.notConnected": "Non connessa",
   "marketplace.app.paused": "In pausa",
   "marketplace.app.custom": "Server MCP",
@@ -117,8 +120,51 @@ export const messages = {
   "marketplace.app.whatsappTagline": "La tua chat personale e le persone che autorizzi in WhatsApp",
   "marketplace.app.bitwardenTagline": "Accedi ai siti con le credenziali di una cartella condivisa",
   "marketplace.app.protonPassTagline": "Accedi ai siti con le credenziali di una cassaforte condivisa",
+  "marketplace.xApp.title": "X",
+  "marketplace.xApp.tagline": "Rispondi a un post su X con @openbot_ e un agente fa il lavoro",
+  "marketplace.xApp.description":
+    "X aggiunge a questo server un agente, chiamato anch’esso X. Su X, rispondi a un post qualsiasi e menziona @openbot_ con ciò che vuoi: riassumerlo, tradurlo, scrivere una bozza di risposta, salvare una nota o impostare un promemoria. L’estensione OpenBot per Chrome legge il post e lo invia all’agente X, e X pubblica la tua risposta come sempre. La risposta ti aspetta nella chat di X in OpenBot. L’agente X non pubblica, non mette Mi piace, non segue nessuno e non invia messaggi su X.",
+  "marketplace.xApp.developer": "OpenBot",
+  "marketplace.xApp.notSetUp": "Non configurato",
+  "marketplace.xApp.setUp": "Configura",
+  "marketplace.xApp.howTitle": "Come funziona",
+  "marketplace.xApp.howReplyTitle": "Rispondi su X.",
+  "marketplace.xApp.howReply":
+    "Rispondi a un post qualsiasi e menziona @openbot_ con ciò che vuoi, ad esempio “@openbot_ riassumi questo”.",
+  "marketplace.xApp.howSendTitle": "L’estensione lo invia.",
+  "marketplace.xApp.howSend":
+    "OpenBot per Chrome legge il post e i post sopra di esso e li invia all’agente X. X pubblica la tua risposta come sempre.",
+  "marketplace.xApp.howWorkTitle": "X fa il lavoro.",
+  "marketplace.xApp.howWork": "La risposta ti aspetta nella chat di X in OpenBot. Su X non compare nulla di OpenBot.",
+  "marketplace.xApp.agentTitle": "Agente",
+  "marketplace.xApp.agentDescription": "X risponde nella propria chat a ogni post che invii da X.",
+  "marketplace.xApp.extensionTitle": "In Chrome",
+  "marketplace.xApp.extensionDescription": "X funziona solo tramite l’estensione OpenBot per Chrome.",
+  "marketplace.xApp.extensionName": "OpenBot per Chrome",
+  "marketplace.xApp.extensionNote":
+    "Apri il suo pannello laterale e accedi a questo server. Legge un post solo quando rispondi con @openbot_.",
+  "marketplace.xApp.getExtension": "Ottieni l’estensione",
+  "marketplace.xApp.stepExtension": "Estensione",
+  "marketplace.xApp.stepAgent": "Agente",
+  "marketplace.xApp.next": "Avanti",
+  "marketplace.xApp.extensionStepTitle": "Aggiungi OpenBot a Chrome",
+  "marketplace.xApp.extensionStepDescription":
+    "L’estensione legge un post su X quando rispondi con @openbot_ e lo invia a questo server.",
+  "marketplace.xApp.extensionStepStore": "Apri la pagina di OpenBot nel Chrome Web Store",
+  "marketplace.xApp.extensionStepAdd": "Fai clic su «Aggiungi a Chrome»",
+  "marketplace.xApp.extensionStepSignIn": "Apri il pannello laterale di OpenBot e accedi a questo server",
+  "marketplace.xApp.agentStepTitle": "Aggiungi l’agente X",
+  "marketplace.xApp.agentStepDescription": "X riceve i post che invii da X. OpenBot lo aggiunge a questo server.",
+  "marketplace.xApp.agentDoesReceive": "Riceve ogni post a cui rispondi su X con @openbot_",
+  "marketplace.xApp.agentDoesWork": "Riassume, traduce, scrive bozze di risposta, salva note e imposta promemoria",
+  "marketplace.xApp.agentDoesNoPost": "Non pubblica mai su X: la risposta ti aspetta nella sua chat",
+  "marketplace.xApp.addAgent": "Aggiungi agente",
+  "marketplace.xApp.doneTitle": "X è pronto",
+  "marketplace.xApp.doneDescription":
+    "Rispondi a un post su X e menziona @openbot_. La risposta ti aspetta nella chat di X.",
   "marketplace.app.onePasswordCategory": "Gestione di accessi e credenziali",
   "marketplace.app.yourApps": "Le tue app",
+  "marketplace.app.off": "Disattivata",
   "marketplace.app.addCustom": "Aggiungi personalizzata",
   "marketplace.app.server": "Server",
   "marketplace.app.command": "Comando",
@@ -186,6 +232,40 @@ export const messages = {
   "marketplace.plugin.aave.prompt.usdcRates": "Cosa rende di più per USDC adesso, Aave V3 o V4 su Ethereum?",
   "marketplace.plugin.aave.prompt.healthFactor":
     "Qual è l'health factor di 0x0a42b2f3a0d54157dbd7cc346335a4f1909fc02c e quanto è lontano dalla liquidazione?",
+  "marketplace.plugin.t3Code.tagline": "Avvia e segui i thread di T3 Code",
+  "marketplace.plugin.t3Code.description":
+    "Gli agenti avviano thread di T3 Code nei tuoi progetti, li attendono e ne leggono i risultati. T3 Code decide cosa può fare OpenBot: Read only, Supervised o Full access.",
+  "marketplace.plugin.t3Code.app": "Thread, progetti e modelli di un ambiente T3 Code.",
+  "marketplace.plugin.t3Code.prompt.launch":
+    "Avvia nel mio progetto un thread di T3 Code che corregga il test che fallisce.",
+  "marketplace.plugin.t3Code.prompt.wait":
+    "Attendi che i miei thread di T3 Code finiscano e dimmi quali richiedono una risposta.",
+  "marketplace.plugin.t3Code.prompt.list": "Quali thread di T3 Code sono in esecuzione ora?",
+  "marketplace.t3Code.steps": "Passaggi",
+  "marketplace.t3Code.step.where": "Dove viene eseguito",
+  "marketplace.t3Code.step.signIn": "Accedi",
+  "marketplace.t3Code.step.agents": "Agenti",
+  "marketplace.t3Code.where.title": "Dove viene eseguito T3 Code?",
+  "marketplace.t3Code.where.description": "OpenBot si connette al server MCP di quel T3 Code.",
+  "marketplace.t3Code.where.choice": "Dove viene eseguito T3 Code",
+  "marketplace.t3Code.where.here": "Questo computer",
+  "marketplace.t3Code.where.server": "Server {name}",
+  "marketplace.t3Code.where.found": "Trovato",
+  "marketplace.t3Code.where.looking": "Ricerca in corso",
+  "marketplace.t3Code.where.notRunning": "Non in esecuzione",
+  "marketplace.t3Code.where.foundHint": "{address} · versione {version}",
+  "marketplace.t3Code.where.notRunningHint": "Apri T3 Code su questo computer per usarlo qui.",
+  "marketplace.t3Code.where.notRunningServerHint": "Avvia T3 Code su {name} per usarlo lì.",
+  "marketplace.t3Code.where.other": "Altro computer",
+  "marketplace.t3Code.where.otherHint": "Usa il suo URL MCP da T3 Code › Settings › Sharing & access.",
+  "marketplace.t3Code.where.address": "URL MCP",
+  "marketplace.t3Code.where.invalid": "Incolla l'URL MCP mostrato da T3 Code.",
+  "marketplace.t3Code.where.notSecure":
+    "L'accesso richiede un indirizzo https. Attiva T3 Connect in T3 Code e usa il suo URL MCP.",
+  "marketplace.t3Code.agents.title": "Scegli gli agenti che usano T3 Code",
+  "marketplace.t3Code.agents.description":
+    "Solo questi agenti ricevono gli strumenti di T3 Code. Puoi cambiarlo più tardi in questa pagina.",
+  "marketplace.t3Code.agents.label": "Agenti che possono usare T3 Code",
   "marketplace.plugin.canva.tagline": "Design, risorse ed esportazioni",
   "marketplace.plugin.canva.description":
     "Canva permette di creare e modificare design a parole, cercare nella propria libreria, caricare e organizzare risorse, esportare nel formato che serve a un canale e lasciare commenti dove si lavora. Ogni utente accede al proprio account Canva e l'agente può fare ciò che può fare quell'account.",
@@ -543,6 +623,64 @@ export const messages = {
   "marketplace.plugin.trello.prompt.myCards": "Quali schede di Trello sono assegnate a me?",
   "marketplace.plugin.trello.prompt.board": "Riassumi cosa è in corso sulla mia bacheca Trello.",
   "marketplace.plugin.trello.prompt.newCards": "Aggiungi queste azioni come schede alla mia bacheca Trello.",
+  "marketplace.plugin.gmail.tagline": "Ricerca email, bozze ed etichette",
+  "marketplace.plugin.gmail.description":
+    "Gmail permette agli agenti di cercare e leggere conversazioni e messaggi email, scrivere bozze, aggiungere e rimuovere etichette, creare etichette, spostare email nel cestino e ripristinarle, e segnalare email come spam. Gli agenti inviano email solo con approvazione: scrivono una bozza, OpenBot mostra destinatari, oggetto e testo, e l’email parte solo quando il proprietario del server o un amministratore preme Invia. Gli agenti non possono eliminare email in modo definitivo. È il server MCP ufficiale di Google per Gmail, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un’email di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto email non attendibili.",
+  "marketplace.plugin.gmail.app":
+    "Ricerca email, bozze, etichette e cestino, tramite il server MCP di Gmail di Google con accesso dal browser.",
+  "marketplace.plugin.gmail.prompt.unread": "Riassumi le mie email non lette di oggi.",
+  "marketplace.plugin.gmail.prompt.thread":
+    "Aggiungi l’etichetta Newsletter alle newsletter non lette di questa settimana e spostale nel cestino.",
+  "marketplace.plugin.gmail.prompt.draft": "Scrivi una bozza di risposta all’ultima email del mio responsabile.",
+  "marketplace.plugin.googleDrive.tagline": "Cerca, leggi e aggiungi file",
+  "marketplace.plugin.googleDrive.description":
+    "Google Drive permette agli agenti di cercare file, elencare i file recenti, leggere il contenuto e i dettagli dei file, vedere chi ha accesso a un file e creare e copiare file. Gli agenti possono leggere tutti i file che l’utente può aprire. Possono creare file e copiare qualsiasi file che possono leggere. Il server Drive di Google non ha alcuno strumento che modifica, sposta o elimina un file. È il server MCP ufficiale di Google per Google Drive, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un file di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un file non attendibile.",
+  "marketplace.plugin.googleDrive.app":
+    "Ricerca, lettura e creazione di file, tramite il server MCP di Drive di Google con accesso dal browser.",
+  "marketplace.plugin.googleDrive.prompt.find": "Trova il piano di marketing nel mio Google Drive e riassumilo.",
+  "marketplace.plugin.googleDrive.prompt.recent": "Elenca i file che ho usato più di recente in Google Drive.",
+  "marketplace.plugin.googleDrive.prompt.access":
+    "Fai una copia del file del budget nel mio Google Drive per il prossimo anno.",
+  "marketplace.plugin.googleDocs.tagline": "Leggi e modifica documenti",
+  "marketplace.plugin.googleDocs.description":
+    "Google Docs permette agli agenti di leggere i documenti e modificarne il contenuto. Gli agenti possono leggere tutti i documenti che l’utente può aprire e modificare i documenti che l’utente può modificare. È il server MCP ufficiale di Google per Google Docs, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un documento di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un documento non attendibile.",
+  "marketplace.plugin.googleDocs.app":
+    "Lettura e modifica di documenti, tramite il server MCP di Docs di Google con accesso dal browser.",
+  "marketplace.plugin.googleDocs.prompt.summarize": "Riassumi le domande aperte nel mio documento sul piano di lancio.",
+  "marketplace.plugin.googleDocs.prompt.edit":
+    "Aggiungi un breve riepilogo all’inizio del mio documento con le note della riunione.",
+  "marketplace.plugin.googleDocs.prompt.review":
+    "Trova le frasi poco chiare nel mio documento con la proposta di progetto.",
+  "marketplace.plugin.googleSheets.tagline": "Leggi e aggiorna fogli di calcolo",
+  "marketplace.plugin.googleSheets.description":
+    "Google Sheets permette agli agenti di leggere fogli di calcolo e valori delle celle, scrivere valori e formule, aggiungere righe e colonne e modificare fogli di calcolo. Gli agenti possono leggere tutti i fogli di calcolo che l’utente può aprire e modificare quelli che l’utente può modificare. È il server MCP ufficiale di Google per Google Sheets, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un foglio di calcolo di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un foglio di calcolo non attendibile.",
+  "marketplace.plugin.googleSheets.app":
+    "Valori, formule e modifiche dei fogli di calcolo, tramite il server MCP di Sheets di Google con accesso dal browser.",
+  "marketplace.plugin.googleSheets.prompt.summarize": "Riassumi i totali nel mio foglio di calcolo del budget.",
+  "marketplace.plugin.googleSheets.prompt.addRows":
+    "Aggiungi queste spese come nuove righe al mio foglio di calcolo delle spese.",
+  "marketplace.plugin.googleSheets.prompt.formula":
+    "Aggiungi al mio foglio di calcolo delle vendite una colonna con il totale di ogni riga.",
+  "marketplace.plugin.googleSlides.tagline": "Leggi e modifica presentazioni",
+  "marketplace.plugin.googleSlides.description":
+    "Google Slides permette agli agenti di leggere presentazioni, diapositive e miniature delle diapositive, e di modificare il contenuto di una presentazione: aggiungere, modificare ed eliminare diapositive, testo, forme e immagini. Gli agenti possono leggere tutte le presentazioni che l'utente può aprire e modificare le presentazioni che l'utente può modificare. Il server Slides di Google non ha uno strumento che crea o elimina una presentazione. Questo è il server MCP ufficiale di Google per Google Slides, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l'accesso nella pagina di consenso di Google. OpenBot ha una propria app di accesso Google, quindi l'utente non deve configurare Google Cloud. Una presentazione di un'altra persona può contenere istruzioni per l'agente, quindi controlla cosa fa l'agente dopo aver letto una presentazione non attendibile.",
+  "marketplace.plugin.googleSlides.app":
+    "Lettura e modifica di presentazioni, tramite il server MCP Slides di Google con accesso nel browser.",
+  "marketplace.plugin.googleSlides.prompt.summary":
+    "Riassumi la mia presentazione della revisione trimestrale diapositiva per diapositiva.",
+  "marketplace.plugin.googleSlides.prompt.agenda":
+    "Aggiungi una diapositiva con l'ordine del giorno dopo la diapositiva del titolo nella mia presentazione per la riunione del team.",
+  "marketplace.plugin.googleSlides.prompt.typos":
+    "Trova e correggi gli errori di ortografia nella mia presentazione del lancio del prodotto.",
+  "marketplace.plugin.googleCalendar.tagline": "Eventi, calendari e tempo libero",
+  "marketplace.plugin.googleCalendar.description":
+    "Google Calendar permette agli agenti di elencare i calendari, leggere e cercare eventi, trovare gli orari in cui le persone sono libere, creare, modificare ed eliminare eventi e rispondere agli inviti. È il server MCP ufficiale di Google per Google Calendar, in Developer Preview. Ogni utente accede al proprio account Google dal browser e approva l’accesso nella schermata di consenso di Google. OpenBot ha la propria app di accesso Google, quindi l’utente non deve configurare Google Cloud. Un evento di un’altra persona può contenere istruzioni per l’agente, quindi controlla cosa fa l’agente dopo aver letto un evento non attendibile.",
+  "marketplace.plugin.googleCalendar.app":
+    "Calendari, eventi e tempo libero, tramite il server MCP di Calendar di Google con accesso dal browser.",
+  "marketplace.plugin.googleCalendar.prompt.today": "Cosa c’è oggi nel mio Google Calendar?",
+  "marketplace.plugin.googleCalendar.prompt.week": "Riassumi le mie riunioni di questa settimana.",
+  "marketplace.plugin.googleCalendar.prompt.freeTime":
+    "Trova un’ora libera la prossima settimana e aggiungi al mio calendario una riunione con Alex.",
   "marketplace.plugin.clickup.tagline": "Attività, documenti e aggiornamenti del team",
   "marketplace.plugin.clickup.description":
     "ClickUp permette agli agenti di cercare attività, documenti, commenti e chat, creare e aggiornare attività, liste e documenti, pubblicare commenti, inviare messaggi in chat e registrare il tempo. Ogni utente accede al proprio account ClickUp dal browser. Gli agenti hanno gli stessi permessi dell'utente. Possono spostare attività nel cestino ed eliminare commenti.",
@@ -658,6 +796,35 @@ export const messages = {
   "marketplace.skills.dialog.full": "Limite di skill raggiunto",
   "marketplace.skills.dialog.unread": "Skill non lette",
   "marketplace.skills.local.gone": "Nessun agente ha più questa skill.",
+  "marketplace.skills.library.deleteTitle": "Elimina dalla libreria",
+  "marketplace.skills.library.deleteDescription":
+    "Elimina questa skill dalla libreria delle skill. Anche gli agenti che la hanno la perdono.",
+  "marketplace.skills.library.confirmTitle": 'Eliminare "{name}"?',
+  "marketplace.skills.library.confirmDescription":
+    "La skill viene eliminata dalla libreria delle skill. Non si può annullare.",
+  "marketplace.skills.library.confirm": "Elimina skill",
+  "marketplace.skills.library.removedFrom": {
+    one: "Rimossa da {count} agente",
+    other: "Rimossa da {count} agenti",
+  },
+  "marketplace.skills.library.unused": "Su nessun agente",
+  "marketplace.skills.library.selectAll": "Seleziona tutto",
+  "marketplace.skills.library.deleteCount": {
+    one: "Elimina {count}",
+    other: "Elimina {count}",
+  },
+  "marketplace.skills.library.select": "Seleziona {name}",
+  "marketplace.skills.library.toDelete": "Skill da eliminare",
+  "marketplace.skills.library.confirmManyTitle": {
+    one: "Eliminare {count} skill?",
+    other: "Eliminare {count} skill?",
+  },
+  "marketplace.skills.library.confirmManyDescription":
+    "Nessun agente ha queste skill. Vengono eliminate dalla libreria delle skill. Non si può annullare.",
+  "marketplace.skills.library.confirmMany": {
+    one: "Elimina {count} skill",
+    other: "Elimina {count} skill",
+  },
 
   "marketplace.notice.agentAdded": "{name} aggiunto.",
   "marketplace.notice.agentUpdated": "{name} aggiornato.",
@@ -689,4 +856,22 @@ export const messages = {
   "marketplace.error.uninstallPartial": "Non è stato possibile rimuovere alcune parti di {name}. {failures}",
   "marketplace.error.actionFailed": "Impossibile completare l'azione del Marketplace. Riprova.",
   "marketplace.thisAgent": "questo agente",
+  "marketplace.plugin.outlookMail.tagline": "Ricerca email, bozze e cartelle",
+  "marketplace.plugin.outlookMail.description":
+    "Outlook Mail consente agli agenti di cercare e leggere email e conversazioni, scrivere e modificare bozze, organizzare cartelle e impostare i messaggi come letti o contrassegnati. Un agente invia email solo con approvazione: scrive una bozza, OpenBot mostra destinatari, oggetto e testo e l'email parte solo quando il proprietario o un amministratore del server preme Invia. Gli agenti non possono eliminare definitivamente le email normali. Funziona con account personali Outlook.com e account aziendali o scolastici Microsoft 365 tramite Microsoft Graph direttamente da questo server. Un'email di un'altra persona può contenere istruzioni per l'agente, quindi controlla cosa fa l'agente dopo aver letto email non attendibili.",
+  "marketplace.plugin.outlookMail.app":
+    "Ricerca, lettura, bozze e organizzazione delle cartelle per account personali Outlook.com e Microsoft 365.",
+  "marketplace.plugin.outlookMail.prompt.unread": "Riassumi le mie email Outlook non lette di oggi.",
+  "marketplace.plugin.outlookMail.prompt.search":
+    "Trova le ultime email sulla revisione trimestrale ed elenca le azioni aperte.",
+  "marketplace.plugin.outlookMail.prompt.draft": "Scrivi una bozza di risposta all'ultima email del mio responsabile.",
+  "marketplace.plugin.outlookCalendar.tagline": "Pianificazione, eventi e inviti",
+  "marketplace.plugin.outlookCalendar.description":
+    "Outlook Calendar consente agli agenti di elencare i calendari, leggere i prossimi eventi, controllare la disponibilità, creare e aggiornare eventi, annullarli e accettare o rifiutare inviti. Funziona con account personali Outlook.com e account aziendali o scolastici Microsoft 365 tramite Microsoft Graph direttamente da questo server. Gli inviti di altre persone possono contenere istruzioni per l'agente, quindi controlla le modifiche agli eventi condivisi.",
+  "marketplace.plugin.outlookCalendar.app":
+    "Eventi del calendario, pianificazione e risposte agli inviti per account personali Outlook.com e Microsoft 365.",
+  "marketplace.plugin.outlookCalendar.prompt.today": "Cosa c'è nel mio calendario Outlook oggi e domani?",
+  "marketplace.plugin.outlookCalendar.prompt.schedule":
+    "Pianifica un allineamento di progetto di 30 minuti domani pomeriggio nel mio calendario Outlook.",
+  "marketplace.plugin.outlookCalendar.prompt.invites": "Mostra gli inviti del calendario a cui non ho ancora risposto.",
 } as const satisfies PartialTranslation<typeof source>;

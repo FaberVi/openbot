@@ -138,6 +138,11 @@ export const messages = {
     "Questo server non supporta la voce dal vivo di Codex. Aggiorna OpenBot sul computer che lo esegue.",
   "error.team.geminiLiveVoiceUnsupported":
     "Questo server non supporta la voce dal vivo di Gemini. Aggiorna OpenBot sul computer che lo esegue.",
+  "error.team.voiceTranscriptionUnsupported":
+    "Questo server non supporta la dettatura. Aggiorna OpenBot sul computer che lo esegue.",
+  "error.team.clientBrowserUnsupported":
+    "Questo server non supporta le schede Chrome condivise. Aggiorna OpenBot sul computer che lo esegue.",
+  "error.team.clientBrowserCommandUnknown": "L'agente non attende più questa azione di Chrome.",
   "error.team.clientComputerUnsupported":
     "Questo server non supporta i computer condivisi. Aggiorna OpenBot sul computer che lo esegue.",
   "error.team.clientComputerCommandUnknown": "L’agente non attende più questa azione sul tuo computer.",
@@ -194,6 +199,11 @@ export const messages = {
   "error.team.providerEnvironmentUnsupported": "Questa connessione non supporta le variabili del provider.",
   "error.team.modelVisibilityUnsupported": "Questa connessione non supporta l'elenco dei modelli.",
   "error.team.providerDefaultUnsupported": "Questa connessione non supporta il provider predefinito.",
+  "error.team.agentAccessUnsupported": "I ruoli non sono supportati da questa connessione.",
+  "error.team.agentAccessStale": "Qualcuno ha cambiato i ruoli. Aprili di nuovo e apporta la modifica.",
+  "error.team.serverAuditUnsupported": "Il registro di controllo non è supportato da questa connessione.",
+  "error.team.agentViewOnly": "Puoi solo visualizzare questo agente.",
+  "error.team.agentManageDenied": "Non puoi modificare questo agente.",
   "error.team.attachmentNameRequired": "Indica un nome di allegato sicuro.",
   "error.team.attachmentNotFound": "Nessun allegato trovato.",
   "error.team.sharedFileTooLarge": "Il file condiviso è oltre il limite di 100 MB.",
@@ -223,6 +233,8 @@ export const messages = {
   "error.team.profileGenerationUnsupported": "Questo client non è in grado di generare il profilo.",
   "error.team.searchQueryRequired": "Serve un testo di ricerca valido.",
   "error.team.agentAnalyticsUnsupported": "Le analisi degli agenti non sono supportate da questo client.",
+  "error.team.serverRecapUnsupported": "Il tuo anno con OpenBot non è supportato da questo client.",
+  "error.team.serverRecapUnavailable": "Il tuo anno con OpenBot non è disponibile per quest'anno.",
   "error.team.membersCannotDeleteAgents": "Un membro non può eliminare gli agenti.",
   "error.team.membersCannotHideAgents": "I membri non possono nascondere né ripristinare gli agenti.",
   "error.team.avatarType": "Scegli un’immagine PNG, JPEG o WebP.",
@@ -238,6 +250,8 @@ export const messages = {
   "error.team.signInRelayUnsupported": "Questo server non può inoltrare gli accessi. Aggiorna OpenBot sull’host.",
   "error.team.connectorsUnsupported":
     "Questo server non può gestire da qui le sue connessioni. Aggiorna OpenBot sull'host.",
+  "error.team.vaultUnsupported": "Questo server non può aprire il suo Vault da qui. Aggiorna OpenBot sull’host.",
+  "error.team.vaultResetReadable": "Il Vault su questo server è leggibile, quindi non è stato reimpostato.",
   "error.team.discordAccessUnsupported":
     "Questo server non può impostare i ruoli di Discord. Aggiorna OpenBot sul server.",
   "error.team.connectorPageRefused": "OpenBot non apre la pagina inviata dal server.",

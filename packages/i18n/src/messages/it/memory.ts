@@ -17,6 +17,8 @@ export const messages = {
   "memory.inclusion.automatic": "Decide l'agente",
   "memory.limitAgent":
     "Questo agente ha raggiunto il limite di {limit} memorie. Modifica, unisci o elimina una memoria prima di aggiungerne un'altra.",
+  "memory.limitAgentArchive":
+    "Questo agente ha raggiunto il limite di {limit} memorie. Una nuova memoria sposta nell’archivio la memoria meno usata.",
   "memory.limitChannel":
     "Questo canale ha raggiunto il limite di {limit} memorie. Modifica, unisci o elimina una memoria prima di aggiungerne un'altra.",
   "memory.loading": "Caricamento delle memorie…",
@@ -35,6 +37,14 @@ export const messages = {
   "memory.edit": "Modifica memoria",
   "memory.editAction": "Modifica",
   "memory.deleteAction": "Elimina",
+  "memory.archiveAction": "Archivia",
+  "memory.restoreAction": "Ripristina",
+  "memory.archive.row": "Archiviate",
+  "memory.archive.title": "Memorie archiviate",
+  "memory.archive.back": "Torna alle memorie archiviate",
+  "memory.archive.search": "Cerca memorie archiviate",
+  "memory.archive.empty": "Nessuna memoria archiviata.",
+  "memory.archive.date": "Archiviata il {date}",
   "memory.learned": "Appresa automaticamente",
   "memory.manual": "Aggiunta a mano",
   "memory.unknownDate": "Data sconosciuta",
@@ -47,6 +57,8 @@ export const messages = {
   "memory.saveFailed": "Impossibile salvare la memoria.",
   "memory.updateFailed": "Impossibile aggiornare la memoria.",
   "memory.deleteFailed": "Impossibile eliminare la memoria.",
+  "memory.archiveFailed": "Archiviazione della memoria non riuscita.",
+  "memory.restoreFailed": "Ripristino della memoria non riuscito.",
   "memory.deleteUndo.title": "Memoria eliminata",
   "memory.deleteUndo.action": "Annulla",
   "memory.clearFailed": "Impossibile cancellare le memorie.",

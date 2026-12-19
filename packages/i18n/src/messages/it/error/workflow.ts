@@ -16,6 +16,8 @@ export const messages = {
     "Questo flusso di lavoro ha passaggi di una versione più recente di OpenBot. Aggiorna OpenBot per modificarlo.",
   "error.workflow.nodeUnsupported":
     "Questa versione di OpenBot non può ancora eseguire passaggi di immagine, file e messaggio.",
+  "error.workflow.approvalAlone":
+    "Un passaggio di approvazione non può essere eseguito da solo. Esegui il workflow, o eseguilo da questo passaggio.",
   "error.workflow.interrupted": "OpenBot si è fermato durante questo passaggio. Eseguilo di nuovo.",
   "error.workflow.agentMissing": "Scegli un agente per questo passaggio.",
   "error.workflow.handoffFailed": "OpenBot non è riuscito a inviare questo passaggio al suo agente.",
@@ -49,22 +51,49 @@ export const messages = {
   "error.workflow.providerBusy": "Il provider è occupato. Attendi qualche minuto, poi esegui di nuovo il passaggio.",
   "error.workflow.providerOffline":
     "OpenBot non è riuscito a raggiungere il provider. Controlla la connessione a internet, poi esegui di nuovo il passaggio.",
+  "error.workflow.providerBilling":
+    "L’account non ha credito, oppure il suo piano non include questo modello. Controlla il piano, oppure scegli un altro modello.",
+  "error.workflow.modelRefused": "Il provider non permette questo modello per questo account. Scegli un altro modello.",
+  "error.workflow.modelRefusedReason":
+    'Scegli un altro modello. Il provider non permette questo modello per questo account: "{reason}"',
+  "error.workflow.contentBlocked":
+    "Il provider ha bloccato l’input. Modifica l’input o il prompt, poi esegui di nuovo il passaggio.",
+  "error.workflow.inputTooLong":
+    "L’input è troppo lungo per questo modello. Accorcialo, oppure scegli un altro modello.",
+  "error.workflow.requestRefused": "Il provider non ha accettato questo passaggio. Scegli un altro modello.",
+  "error.workflow.requestRefusedReason":
+    'Scegli un altro modello. Il provider non ha accettato questo passaggio: "{reason}"',
+  "error.workflow.providerRefused":
+    'Scegli un altro modello, oppure esegui di nuovo il passaggio. Il provider ha detto: "{reason}"',
   "error.workflow.modelBusy": "È in corso un’altra richiesta al modello. Esegui di nuovo il passaggio tra poco.",
   "error.workflow.mediaFailed": "Il modello non ha potuto creare l’immagine o il video. Esegui di nuovo il passaggio.",
   "error.workflow.mediaNotMade": "Il modello non ha creato l’immagine o il video. Ha risposto: {answer}",
   "error.workflow.pictureMissing": "L’immagine non è più sul server. Inviala di nuovo.",
   "error.workflow.pictureType": "Usa un’immagine PNG, JPEG o WebP.",
+  "error.workflow.assetType":
+    "Usa un’immagine PNG, JPEG o WebP, un video MP4 o MOV, oppure un file audio MP3, M4A, WAV, AAC, OGG o FLAC.",
   "error.workflow.mediaInputMissing":
     "Un’immagine di un passaggio precedente non è disponibile. Esegui di nuovo quel passaggio.",
   "error.workflow.mediaEmptyRequest":
     "Scrivi una descrizione o esegui i passaggi precedenti, così arriva un testo o un’immagine.",
   "error.workflow.mediaInputNotImage":
     "Questo passaggio accetta solo immagini, non video. Rimuovi il collegamento dal video.",
+  "error.workflow.mediaInputTooLarge":
+    "Un’immagine per questo passaggio è troppo grande. Usa immagini di al massimo 7 MB ciascuna e di al massimo 14 MB in totale.",
+  "error.workflow.mediaInputType":
+    "Questo modello accetta solo immagini PNG, JPEG e WebP. Collega un'immagine di uno di questi tipi.",
+  "error.workflow.creditMediaPictureRequired":
+    "Questo modello richiede un’immagine. Collega un passaggio immagine a questo passaggio, poi eseguilo di nuovo.",
+  "error.workflow.creditMediaPromptRequired":
+    "Questo modello necessita di una descrizione. Scrivine una in questo passaggio, oppure collega un passaggio di testo.",
   "error.workflow.mediaInputNotClip":
     "Questo ingresso accetta solo video e file audio. Rimuovi il collegamento dal file.",
   "error.workflow.stepMissing": "Questo passaggio non esiste più.",
   "error.workflow.nodeMissing": "Questo passaggio non è nel flusso di lavoro.",
   "error.workflow.runMissing": "Questa esecuzione non esiste più.",
+  "error.workflow.queuedMissing": "Questo evento in attesa non esiste più.",
+  "error.workflow.githubItemBusy":
+    "Un'esecuzione per questa issue o pull request è ancora aperta. Questo evento parte quando quell'esecuzione finisce.",
   "error.workflow.notRetryable": "Solo un passaggio non riuscito o fermato può essere rieseguito.",
   "error.workflow.noDecision": "Questo passaggio non attende una decisione.",
   "error.workflow.outputPlaceMissing": "Scegli un luogo di messaggistica per questo output.",
@@ -77,6 +106,19 @@ export const messages = {
     "Questo output agisce sul messaggio Slack che ha avviato l’esecuzione. Avvia l’esecuzione da una menzione su Slack o scegli Pubblica nel canale.",
   "error.workflow.telegramNoMessage":
     "Questo output agisce sul messaggio Telegram che ha avviato l’esecuzione. Avvia l’esecuzione da una menzione su Telegram o scegli Pubblica nella chat.",
+  "error.workflow.emailNoMessage":
+    "Questo output risponde all’email che ha avviato l’esecuzione. Avvia l’esecuzione da una nuova email in questa casella o scegli Nuova email.",
+  "error.workflow.emailNoRecipient": "Aggiungi un indirizzo in A.",
+  "error.workflow.emailNoSubject": "Aggiungi un oggetto all’email.",
+  "error.workflow.emailMailboxGone": "La casella di questo output è stata rimossa. Scegli di nuovo una casella.",
+  "error.workflow.emailOff":
+    "OpenBot non riesce a connettersi alla casella ora. Controlla la casella in Email, poi riprova.",
+  "error.workflow.emailRefused":
+    "Il server di posta ha rifiutato l’email. Controlla gli indirizzi e la dimensione dell’email.",
+  "error.workflow.emailUncertain":
+    "L’email si è fermata durante l’invio. Potrebbe essere stata inviata. Controlla la cartella Inviate prima di riprovare.",
+  "error.workflow.emailDisabled":
+    "L’email è disattivata su questo server. Un proprietario o un amministratore può attivarla nelle impostazioni del server.",
   "error.workflow.outputConnectionOff":
     "La connessione di messaggistica di questo output è disattivata o rimossa. Scegli di nuovo un luogo.",
   "error.workflow.outputNotRunning": "La connessione di messaggistica non è attiva ora. Riprova quando è attiva.",

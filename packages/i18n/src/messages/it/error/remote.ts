@@ -16,6 +16,8 @@ export const messages = {
   "error.remote.testPanelFailed": "L'host non è riuscito ad aprire il pannello di test.",
   "error.remote.sessionCapacity": "L'host ha già quattro sessioni attive.",
   "error.remote.linuxNeedsX11": "Il desktop remoto su Linux richiede una sessione X11. Wayland non è supportato.",
+  "error.remote.macosUpdateRequired":
+    "Il desktop remoto richiede macOS {version} o successivo sull’host. Aggiorna macOS sull’host, poi riprova.",
   "error.remote.runtimeMissing":
     "Il runtime di Sunshine e Moonlight Web manca o non è supportato su questo host. Installa la versione completa di OpenBot su un Mac, un host Windows x64 o un host Linux x64, poi riavvia OpenBot.",
   "error.remote.testActive": "Un test del desktop remoto è in corso. Riprova quando finisce.",
@@ -97,7 +99,11 @@ export const messages = {
     "OpenBot non è riuscito ad avviare la connessione a questo server. Se il problema continua, chiudi OpenBot e riaprilo.",
   "error.remote.connectionServiceUnreachable":
     "Questo computer non riesce a raggiungere il servizio di connessione di OpenBot. Controlla la sua connessione a Internet. OpenBot si riconnette automaticamente.",
+  "error.remote.deviceConnectionServiceUnreachable":
+    "Questo dispositivo non riesce a raggiungere il servizio di connessione di OpenBot. Controlla la sua connessione a Internet e la VPN. OpenBot si riconnette automaticamente.",
   "error.remote.serverAnswerTimeout": "Il server non ha risposto in tempo. OpenBot si riconnette automaticamente.",
+  "error.remote.signInConnectionClosed":
+    "La connessione al server si è chiusa durante l’accesso. Se succede ancora, verifica che data e ora siano corrette sul server e su questo dispositivo.",
   "error.remote.connectionCancelled": "La connessione remota è stata annullata.",
   "error.remote.hostDisconnected":
     "La connessione al server si è interrotta. Controlla se l'azione è stata completata, poi riprova.",
@@ -106,6 +112,8 @@ export const messages = {
   "error.remote.fileTransportIsStopped": "Il trasporto file WebRTC è fermo.",
   "error.remote.fileTooLarge": "Il file è più grande di 100 MB.",
   "error.remote.fileSetTooLarge": "L'insieme di file attivo è più grande di 250 MB.",
+  "error.remote.fileSetBusy":
+    "Troppi file di grandi dimensioni sono in trasferimento contemporaneamente. Attendi che finiscano, poi riprova.",
   "error.remote.fileTransferTimeout": "Il trasferimento file WebRTC è scaduto.",
   "error.remote.fileTransferFailed": "Il trasferimento file WebRTC non è riuscito.",
   "error.remote.fileResumeFailed": "Il trasferimento file WebRTC non ha potuto riprendere entro la scadenza.",
@@ -196,6 +204,8 @@ export const messages = {
   "error.remote.relayUnavailable": "Signal non ha inviato server relay per questa connessione. Riprova più tardi.",
   "error.remote.iceFailed":
     "Non è stato possibile stabilire una connessione diretta con l'host. Un firewall, una VPN o un proxy possono bloccarla.",
+  "error.remote.hostPrivateNetwork":
+    "L’host ha offerto solo indirizzi di rete privata (Tailscale o la stessa Wi-Fi) e questo dispositivo non li raggiunge. Connetti questo dispositivo a quella rete. Se l’host usa Rete privata, sull’host imposta Mobile Connect > Come si connettono i dispositivi su Tramite OpenBot.",
   "error.remote.iceDisconnected": "La connessione diretta con l'host è andata persa.",
   "error.remote.webrtcBlocked":
     "Questo dispositivo blocca la connessione di cui OpenBot ha bisogno. Se la modalità di isolamento è attiva, disattivala per OpenBot in Impostazioni > Privacy e sicurezza > Modalità di isolamento.",
@@ -232,6 +242,14 @@ export const messages = {
   "error.remote.serverNotLoaded": "OpenBot non è riuscito a caricare il server. Riprova.",
   "error.remote.localServerNotStarted":
     "Il server su questo computer non si è avviato. Riprova. Se non si avvia, riavvia OpenBot su questo computer.",
+  "error.remote.restoreConflict":
+    "Alcuni file del server mancano o sono stati modificati. OpenBot non può ripristinare il server in sicurezza.",
+  "error.remote.localServerShared":
+    "Un altro account usa questo spazio di lavoro locale. OpenBot non può eliminarlo da questo account.",
+  "error.remote.localServerCleanupPending":
+    "OpenBot non ha potuto spostare tutti i file del server. Riproverà al prossimo avvio.",
+  "error.remote.localServerBusy":
+    "Attendi che gli agenti, i flussi di lavoro e i trasferimenti di file su questo computer terminino. Poi riprova.",
   "error.remote.localServerNotFound": "Questo server non è su questo computer.",
   "error.remote.localServerAccountRemovalFailed":
     "Il server è eliminato sul suo computer, ma l’account lo elenca ancora. Eliminalo di nuovo per rimuoverlo dall’account.",

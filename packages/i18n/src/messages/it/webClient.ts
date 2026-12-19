@@ -23,6 +23,12 @@ export const messages = {
   "webClient.phoneApp.ios": "Scarica per iPhone",
   "webClient.phoneApp.android": "Scarica per Android",
   "webClient.phoneApp.continue": "Continua nel browser",
+  "webClient.extension.title": "Consentire l’estensione OpenBot?",
+  "webClient.extension.description":
+    "L’estensione OpenBot in questo browser potrà quindi usare {email}: i tuoi server, agenti e chat. Puoi terminarne l’accesso nell’elenco dei dispositivi del tuo account.",
+  "webClient.extension.allow": "Consenti",
+  "webClient.extension.failed": "Accesso dell’estensione non riuscito. Riprova dall’estensione.",
+  "webClient.extension.done": "Puoi chiudere questa scheda e tornare all'estensione.",
   "webClient.notice.connecting": "Connessione al tuo server",
   "webClient.notice.findingHosts": "Ricerca dei tuoi server",
   "webClient.notice.hostsFailed": "Impossibile caricare i tuoi server",
@@ -97,4 +103,7 @@ export const messages = {
   "webClient.error.removeEndpointOffline": "Connettiti al tuo server per rimuovere un endpoint.",
   "webClient.error.hostNotConnected": "Il server non è connesso.",
   "webClient.error.memberNotFound": "Questo membro non esiste.",
+  "webClient.pane.navigation": "Navigazione del workspace",
+  "webClient.pane.chat": "Chat",
+  "webClient.pane.workspace": "Workspace",
 } as const satisfies PartialTranslation<typeof source>;
