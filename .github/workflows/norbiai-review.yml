@@ -106,8 +106,6 @@ jobs:
       # request or the changed files can choose another model or effort.
       MODEL: claude-opus-5-5
       MODEL: gemini-4-neon
-      EFFORT: high
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -962,7 +960,7 @@ jobs:
           bunfig="$RUNNER_TEMP/norbiai-bunfig.toml"
           : > "$bunfig"
           if git cat-file -e "${base_sha}:scripts/norbiai-review.ts" 2>/dev/null; then
-            git show "${base_sha}:scripts/norbiai-review.ts" > "$runner"
+          git show "${base_sha}:scripts/norbiai-review.ts" > "$runner"
           elif [ "${GITHUB_EVENT_NAME:-}" = "pull_request" ]; then
             echo "::error title=NorbiAI review was not published::The review comment was not published (publish step: ${PUBLISH_OUTCOME:-did not run}), so neither the findings nor the withdrawal ledger are on the pull request. Human review required."
             exit 1
@@ -1007,4 +1005,4 @@ jobs:
             echo "::error title=NorbiAI runner unavailable::scripts/norbiai-review.ts is missing at base commit ${base_sha}."
             exit 1
           fi
-          bun --config="$bunfig" --no-env-file --no-install "$runner"
+          exec bun --config="$bunfig" --no-env-file --no-install "$runner"
