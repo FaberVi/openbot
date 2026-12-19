@@ -1185,8 +1185,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       models: (agent) =>
         this.#providers.ensureProvider(agent.provider).pipe(Effect.map(() => this.#agentModels(agent))),
       createProfileClient: (agent) => this.#providers.createProfileClient(agent.provider, agent.providerAccountId),
-      usageObserver: (agent, model) =>
-        sideSessionUsageObserver("follow-up", store.database.usage, agent.id, agent.provider, model.id),
+      usageObserver: (agent, model, sessionId) =>
+        sideSessionUsageObserver("follow-up", store.database.usage, agent.id, agent.provider, model.id, sessionId),
       redact: (text) => this.#mcp.redact(text),
     };
     const composeFollowUp = followUpComposer(followUpModel);
@@ -3714,8 +3714,8 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     this.#providers.setComputerUseCapability(state);
   }
 
-  notifyComputerUseChanged(): Effect.Effect<void, AgentLifecycleFailed> {
-    return this.#mcp.changed("now", [COMPUTER_USE_MCP_SERVER_NAME]).pipe(
+  notifyComputerUseChanged(timing: RuntimeRefreshTiming): Effect.Effect<void, AgentLifecycleFailed> {
+    return this.#mcp.changed(timing, [COMPUTER_USE_MCP_SERVER_NAME]).pipe(
       Effect.asVoid,
       Effect.mapError(
         (failure) => new AgentLifecycleFailed({ operation: "refresh computer use", cause: failure.cause }),
@@ -6845,6 +6845,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       );
     yield* lifecycleStep("arm routines", () => {
       this.#channelRoutines.reconcileAll();
+      this.followUps.resumeLimitedReviews();
       this.#routineTimer.arm();
     });
   }).bind(this);
@@ -8851,8 +8852,9 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     timezone?: string,
     fromChrome = false,
     privileged = true,
+    supportsMeet = true,
   ): Effect.fn.Return<QueuedMessageReceipt, AgentLifecycleFailed> {
-    const allowMeet = privileged && !fromChrome && !this.#stopping;
+    const allowMeet = supportsMeet && privileged && !fromChrome && !this.#stopping;
     if (this.#meet && (meetCommand(input) || (allowMeet && isMeetRetryMessage(input)))) {
       if (!allowMeet || input.taskId || !this.#store.has(input.agentId)) return yield* this.#meetCommandError();
       const handled = yield* this.#meet
