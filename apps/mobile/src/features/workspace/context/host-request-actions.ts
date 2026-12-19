@@ -53,10 +53,7 @@ import {
   withFastServiceTiers,
   withKeptModels,
   withSteeringModels,
-  withWhatsAppEveryMessage,
-  withWhatsAppReadOnly,
-  withWhatsAppStatusReactions,
-  withWhatsAppWorkingMessages,
+  withWhatsAppSettings,
   withWorkspaceOnlyLimit,
 } from "@openbot/contracts/ipc";
 import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
@@ -222,6 +219,7 @@ import { MEDIA_APPROVAL_CREDITS_CAPABILITY } from "@openbot/contracts/team-proto
 import { MEMORY_REVIEW_CAPABILITY } from "@openbot/contracts/team-protocol/memory-review-v1";
 import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@openbot/contracts/team-protocol/message-delete-v1";
 import { MESSAGE_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/message-pins-v1";
+import { MESSAGING_STATUS_CAPABILITY } from "@openbot/contracts/team-protocol/messaging-status-v1";
 import { MODEL_STEERING_CAPABILITY, MODEL_STEERING_ROUTES } from "@openbot/contracts/team-protocol/model-steering-v1";
 import {
   MODEL_VISIBILITY_KEPT_CAPABILITY,
@@ -288,6 +286,7 @@ import { VAULT_V4_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v4";
 import { VOICE_AGENT_PREPARE_CAPABILITY } from "@openbot/contracts/team-protocol/voice-agent-prepare-v1";
 import { WHATSAPP_CONNECTOR_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-connector-v1";
 import { WHATSAPP_EVERY_MESSAGE_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-every-message-v1";
+import { WHATSAPP_FAILURE_NOTICES_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-failure-notices-v1";
 import { WHATSAPP_READ_ONLY_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-read-only-v1";
 import { WHATSAPP_STATUS_REACTIONS_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-status-reactions-v1";
 import { WHATSAPP_WORKING_MESSAGE_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-working-message-v1";
@@ -406,6 +405,7 @@ import {
   messagingConnectorOverview,
   messagingConnectorReconnect,
   messagingConnectorSetEnabled,
+  messagingStatusMessages,
   onePasswordConnectorRequest,
   passwordManagerRequest,
   previewAgentTemplate,
@@ -472,6 +472,7 @@ import {
   whatsappConnectorCancelLink,
   whatsappConnectorDisconnect,
   whatsappConnectorEveryMessage,
+  whatsappConnectorFailureNotices,
   whatsappConnectorGroups,
   whatsappConnectorLinkState,
   whatsappConnectorOverview,
@@ -479,6 +480,7 @@ import {
   whatsappConnectorReconnect,
   whatsappConnectorRemoveSender,
   whatsappConnectorSetEnabled,
+  whatsappConnectorSetFailureNotices,
   whatsappConnectorSetGroupEveryMessage,
   whatsappConnectorSetOwnNumber,
   whatsappConnectorSetSenderReadOnly,
@@ -807,8 +809,10 @@ type HostRequestActions = Pick<
   | "removeWhatsAppSender"
   | "answerWhatsAppRequest"
   | "setWhatsAppOwnNumber"
+  | "statusMessages"
   | "setWhatsAppWorkingMessage"
   | "setWhatsAppStatusReactions"
+  | "setWhatsAppFailureNotices"
   | "setWhatsAppSenderReadOnly"
   | "setWhatsAppGroupEveryMessage"
   | "loadServerUpdate"
@@ -1438,19 +1442,12 @@ export function createHostRequestActions({
             has(serverId, WHATSAPP_EVERY_MESSAGE_CAPABILITY)
               ? whatsappConnectorEveryMessage(api)
               : Effect.succeed(null),
+            has(serverId, WHATSAPP_FAILURE_NOTICES_CAPABILITY)
+              ? whatsappConnectorFailureNotices(api)
+              : Effect.succeed(null),
           ],
           { concurrency: "unbounded" },
-        ).pipe(
-          Effect.map(([overview, workingMessages, statusReactions, readOnly, everyMessage]) =>
-            withWhatsAppEveryMessage(
-              withWhatsAppReadOnly(
-                withWhatsAppStatusReactions(withWhatsAppWorkingMessages(overview, workingMessages), statusReactions),
-                readOnly,
-              ),
-              everyMessage,
-            ),
-          ),
-        ),
+        ).pipe(Effect.map((settings) => withWhatsAppSettings(...settings))),
       );
     },
     startWhatsAppLink: async (input, serverId) =>
@@ -1475,6 +1472,10 @@ export function createHostRequestActions({
       runTeamRequest(whatsappConnectorAnswerRequest(whatsappAdmin(serverId), input)),
     setWhatsAppOwnNumber: async (input, serverId) =>
       runTeamRequest(whatsappConnectorSetOwnNumber(whatsappAdmin(serverId), input)),
+    statusMessages: async (input, serverId) =>
+      has(serverId, MESSAGING_STATUS_CAPABILITY)
+        ? runTeamRequest(messagingStatusMessages(teamApi(serverId), input))
+        : null,
     setWhatsAppWorkingMessage: async (input, serverId) =>
       runTeamRequest(
         whatsappConnectorSetWorkingMessage(
@@ -1486,6 +1487,13 @@ export function createHostRequestActions({
       runTeamRequest(
         whatsappConnectorSetStatusReactions(
           capabilityApi(serverId, WHATSAPP_STATUS_REACTIONS_CAPABILITY, "mobile.server.connectors.unsupported"),
+          input,
+        ),
+      ),
+    setWhatsAppFailureNotices: async (input, serverId) =>
+      runTeamRequest(
+        whatsappConnectorSetFailureNotices(
+          capabilityApi(serverId, WHATSAPP_FAILURE_NOTICES_CAPABILITY, "mobile.server.connectors.unsupported"),
           input,
         ),
       ),

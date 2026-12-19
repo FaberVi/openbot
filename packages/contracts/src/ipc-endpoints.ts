@@ -568,12 +568,15 @@ import type {
   HostSetDiscordAccessInput,
   HostSetMessagingEnabledInput,
   MessagingOverview,
+  MessagingStatusInput,
+  MessagingStatusSettings,
   MessagingWorkspaceInput,
   RemoveWhatsAppSenderInput,
   SetDiscordAccessInput,
   SetMessagingEnabledInput,
   SetSlackEnabledInput,
   SetTelegramEnabledInput,
+  SetWhatsAppFailureNoticesInput,
   SetWhatsAppGroupEveryMessageInput,
   SetWhatsAppOwnNumberInput,
   SetWhatsAppSenderReadOnlyInput,
@@ -1407,11 +1410,18 @@ export const IPC_ENDPOINTS = {
     removeWhatsAppSender: request<RemoveWhatsAppSenderInput, void>()("messaging:remove-whatsapp-sender"),
     answerWhatsAppRequest: request<AnswerWhatsAppRequestInput, void>()("messaging:answer-whatsapp-request"),
     setWhatsAppOwnNumber: request<SetWhatsAppOwnNumberInput, void>()("messaging:set-whatsapp-own-number"),
+    statusMessages: request<MessagingStatusInput, MessagingStatusSettings | null>()("messaging:status-messages"),
+    hostStatusMessages: scopedRequest<MessagingStatusInput, MessagingStatusSettings | null, "required">()(
+      "messaging:host-status-messages",
+    ),
     setWhatsAppWorkingMessage: request<SetWhatsAppWorkingMessageInput, void>()(
       "messaging:set-whatsapp-working-message",
     ),
     setWhatsAppStatusReactions: request<SetWhatsAppStatusReactionsInput, void>()(
       "messaging:set-whatsapp-status-reactions",
+    ),
+    setWhatsAppFailureNotices: request<SetWhatsAppFailureNoticesInput, void>()(
+      "messaging:set-whatsapp-failure-notices",
     ),
     setWhatsAppSenderReadOnly: request<SetWhatsAppSenderReadOnlyInput, void>()(
       "messaging:set-whatsapp-sender-read-only",
@@ -1477,6 +1487,9 @@ export const IPC_ENDPOINTS = {
     ),
     hostSetWhatsAppStatusReactions: scopedRequest<SetWhatsAppStatusReactionsInput, void, "required">()(
       "messaging:host-set-whatsapp-status-reactions",
+    ),
+    hostSetWhatsAppFailureNotices: scopedRequest<SetWhatsAppFailureNoticesInput, void, "required">()(
+      "messaging:host-set-whatsapp-failure-notices",
     ),
     hostSetWhatsAppSenderReadOnly: scopedRequest<SetWhatsAppSenderReadOnlyInput, void, "required">()(
       "messaging:host-set-whatsapp-sender-read-only",

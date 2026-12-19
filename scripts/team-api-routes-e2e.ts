@@ -58,6 +58,7 @@ import {
   DEFAULT_AGENT_DEFAULTS,
   DEFAULT_MCP_SERVER_ACCESS,
   DEFAULT_VOICE_SETTINGS,
+  DEFAULT_WHATSAPP_FAILURE_NOTICES,
   dashboardPageEvent,
   dashboardPageEventItemType,
   dashboardPageLinkId,
@@ -68,6 +69,7 @@ import {
   decodeHostProviderAccounts,
   decodeHostProviderAccountUsage,
   decodeHostWhatsAppAgentOverview,
+  decodeHostWhatsAppFailureNotices,
   decodeHostWhatsAppLinkState,
   decodeHostWhatsAppOverview,
   decodeInstalledSkills,
@@ -87,6 +89,7 @@ import {
   isWhatsAppEveryMessageList,
   isWhatsAppReadOnlyList,
   isWhatsAppStatusReactionsList,
+  decodeMessagingStatusSettings,
   isWhatsAppWorkingMessageList,
   type LibraryFolderAction,
   LOCAL_VOICE_MODEL_IDS,
@@ -135,6 +138,7 @@ import {
   withoutWorkflowBuilder,
   withWhatsAppEveryMessage,
   withWhatsAppReadOnly,
+  withWhatsAppSettings,
   withWhatsAppStatusReactions,
   withWhatsAppWorkingMessages,
   DISCONNECTED_GITHUB_CONNECTOR,
@@ -841,6 +845,11 @@ import {
   WHATSAPP_EVERY_MESSAGE_ROUTES,
 } from "@openbot/contracts/team-protocol/whatsapp-every-message-v1";
 import {
+  WHATSAPP_FAILURE_NOTICES_CAPABILITY,
+  WHATSAPP_FAILURE_NOTICES_CODECS,
+  WHATSAPP_FAILURE_NOTICES_ROUTES,
+} from "@openbot/contracts/team-protocol/whatsapp-failure-notices-v1";
+import {
   WHATSAPP_READ_ONLY_CAPABILITY,
   WHATSAPP_READ_ONLY_CODECS,
   WHATSAPP_READ_ONLY_ROUTES,
@@ -850,6 +859,11 @@ import {
   WHATSAPP_STATUS_REACTIONS_CODECS,
   WHATSAPP_STATUS_REACTIONS_ROUTES,
 } from "@openbot/contracts/team-protocol/whatsapp-status-reactions-v1";
+import {
+  MESSAGING_STATUS_CAPABILITY,
+  MESSAGING_STATUS_CODECS,
+  MESSAGING_STATUS_ROUTE,
+} from "@openbot/contracts/team-protocol/messaging-status-v1";
 import {
   WHATSAPP_WORKING_MESSAGE_CAPABILITY,
   WHATSAPP_WORKING_MESSAGE_CODECS,
@@ -3253,6 +3267,7 @@ const protonPassDriver: PasswordManagerDriver = {
 const passwordManagers = new PasswordManagersService([protonPassDriver]);
 const WHATSAPP_NUMBER = "48600100200";
 const whatsappAccount: WhatsAppAccount = {
+  failureNotices: DEFAULT_WHATSAPP_FAILURE_NOTICES,
   workspaceId: WHATSAPP_NUMBER,
   ownNumber: true,
   workingMessage: true,
@@ -3357,6 +3372,20 @@ const whatsappMessaging: TeamApiConnectors["messaging"] = {
       record("whatsapp.setOwnNumber", workspaceId, ownNumber);
       whatsappAccount.ownNumber = ownNumber;
     }),
+  statusMessages: (input) =>
+    Effect.sync(() => {
+      record("messaging.statusMessages", input);
+      const defaults = {
+        working: "Working",
+        queued: "",
+        busy: "",
+        delegated: "",
+        stopped: "",
+        failed: "",
+        noAnswer: "",
+      };
+      return { texts: { ...defaults, working: "", ...input.texts }, defaults };
+    }),
   setWhatsAppWorkingMessage: (workspaceId, workingMessage) =>
     Effect.sync(() => {
       record("whatsapp.setWorkingMessage", workspaceId, workingMessage);
@@ -3366,6 +3395,14 @@ const whatsappMessaging: TeamApiConnectors["messaging"] = {
     Effect.sync(() => {
       record("whatsapp.setStatusReactions", workspaceId, statusReactions);
       whatsappAccount.statusReactions = statusReactions;
+    }),
+  setWhatsAppFailureNotices: (workspaceId, failureNotices) =>
+    Effect.sync(() => {
+      record("whatsapp.setFailureNotices", workspaceId);
+      whatsappAccount.failureNotices = {
+        ...(whatsappAccount.failureNotices ?? DEFAULT_WHATSAPP_FAILURE_NOTICES),
+        ...failureNotices,
+      };
     }),
   setWhatsAppSenderReadOnly: (workspaceId, senderId, readOnly) =>
     Effect.sync(() => {
@@ -18804,6 +18841,39 @@ try {
   }
 
   {
+    const scope = { protocol: TEAM_PROTOCOL_V10, capabilities: [MESSAGING_STATUS_CAPABILITY] };
+    const json = { platform: "whatsapp", workspaceId: WHATSAPP_NUMBER };
+    const codec = MESSAGING_STATUS_CODECS.get(MESSAGING_STATUS_ROUTE);
+    assert(codec);
+    const older = await call("POST", MESSAGING_STATUS_ROUTE, { token: adaToken, json, protocol: TEAM_PROTOCOL_V9 });
+    const member = await call("POST", MESSAGING_STATUS_ROUTE, { token: bobToken, json, ...scope });
+    const read = await call("POST", MESSAGING_STATUS_ROUTE, { token: adaToken, json, ...scope });
+    const { texts } = decodeMessagingStatusSettings(codec.response(read.status, read.body));
+    const change = { ...json, texts: { working: "Já estou vendo isso…" } };
+    const denied = await call("POST", MESSAGING_STATUS_ROUTE, { token: bobToken, json: change, ...scope });
+    const bad = await call("POST", MESSAGING_STATUS_ROUTE, {
+      token: adaToken,
+      json: { ...json, texts: { ...texts, working: "x".repeat(241) } },
+      ...scope,
+    });
+    const saved = await call("POST", MESSAGING_STATUS_ROUTE, {
+      token: adaToken,
+      json: codec.request(change),
+      ...scope,
+    });
+    check(
+      "Only an admin with messaging-status-v1 can read and change status messages",
+      older.status === 400 &&
+        member.status === 403 &&
+        denied.status === 403 &&
+        bad.status === 400 &&
+        texts.working === "" &&
+        decodeMessagingStatusSettings(codec.response(saved.status, saved.body)).texts.working === change.texts.working,
+      [summary(older), summary(member), summary(bad), summary(saved)],
+    );
+  }
+
+  {
     const v9 = { capabilities: [WHATSAPP_WORKING_MESSAGE_CAPABILITY], protocol: TEAM_PROTOCOL_V9 };
     const settingCalls = () => calls.filter((entry) => entry.method === "whatsapp.setWorkingMessage");
     const asClient = (reply: Reply): WhatsAppWorkingMessageList => {
@@ -18974,6 +19044,74 @@ try {
         whatsappAccount.statusReactions === true &&
         asClient(restored).numbers[0]?.statusReactions === true,
       [summary(on), summary(restored)],
+    );
+  }
+
+  {
+    const { list, update } = WHATSAPP_FAILURE_NOTICES_ROUTES;
+    const v10 = { capabilities: [WHATSAPP_FAILURE_NOTICES_CAPABILITY], protocol: TEAM_PROTOCOL_V10 };
+    const admin = { ...v10, token: adaToken };
+    const notices = { privateGroups: true, language: "pt" };
+    const input = { workspaceId: WHATSAPP_NUMBER, failureNotices: notices };
+    const listCodec = WHATSAPP_FAILURE_NOTICES_CODECS.get(list);
+    const updateCodec = WHATSAPP_FAILURE_NOTICES_CODECS.get(update);
+    const overviewCodec = WHATSAPP_CONNECTOR_CODECS.get(WHATSAPP_CONNECTOR_ROUTES.overview);
+    assert(listCodec && updateCodec && overviewCodec);
+    const read = async () => {
+      const reply = await call("POST", list, { ...admin, json: {} });
+      assert.equal(reply.status, 200);
+      return decodeHostWhatsAppFailureNotices(listCodec.response(reply.status, reply.body));
+    };
+    const compatibility = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V10 });
+    const older = await call("GET", TEAM_API_ROUTES.compatibility, { protocol: TEAM_PROTOCOL_V9 });
+    const unsupported = await call("POST", update, { ...admin, capabilities: [], json: input });
+    const memberList = await call("POST", list, { ...v10, token: bobToken, json: {} });
+    const memberUpdate = await call("POST", update, { ...v10, token: bobToken, json: input });
+    check(
+      "WhatsApp failure notices require protocol 10, the capability and an administrator",
+      JSON.stringify(compatibility.body).includes(WHATSAPP_FAILURE_NOTICES_CAPABILITY) &&
+        !JSON.stringify(older.body).includes(WHATSAPP_FAILURE_NOTICES_CAPABILITY) &&
+        errorIs(unsupported, 400, sourceText("error.team.connectorsUnsupported")) &&
+        errorIs(memberList, 403, sourceText("error.team.adminRequired")) &&
+        errorIs(memberUpdate, 403, sourceText("error.team.adminRequired")),
+    );
+    for (const invalid of [{ language: "unsupported" }, { privateGroups: "true" }]) {
+      const json = { ...input, failureNotices: { ...notices, ...invalid } };
+      assert.throws(() => updateCodec.request(json));
+      const refused = await call("POST", update, { ...admin, json });
+      assert.equal(refused.status, 400);
+    }
+    assert.deepEqual((await read()).numbers[0]?.failureNotices, DEFAULT_WHATSAPP_FAILURE_NOTICES);
+    assert.ok(!calls.some((entry) => entry.method === "whatsapp.setFailureNotices"));
+    const saved = await call("POST", update, { ...admin, json: updateCodec.request(input) });
+    const overview = await call("POST", WHATSAPP_CONNECTOR_ROUTES.overview, {
+      token: adaToken,
+      json: {},
+      capabilities: [WHATSAPP_CONNECTOR_CAPABILITY],
+      protocol: TEAM_PROTOCOL_V9,
+    });
+    assert.ok(!JSON.stringify(overview.body).includes("failureNotices"));
+    const plain = decodeHostWhatsAppOverview(overviewCodec.response(overview.status, overview.body));
+    const settings = await read();
+    const merged = withWhatsAppSettings(plain, null, null, null, null, settings);
+    assert.deepEqual(merged.accounts[0]?.failureNotices, notices);
+    const changeLanguage = await call("POST", update, {
+      ...admin,
+      json: updateCodec.request({ workspaceId: WHATSAPP_NUMBER, failureNotices: { language: "system" } }),
+    });
+    assert.equal(changeLanguage.status, 200);
+    assert.deepEqual((await read()).numbers[0]?.failureNotices, { ...notices, language: "system" });
+    const restored = await call("POST", update, {
+      ...admin,
+      json: { ...input, failureNotices: DEFAULT_WHATSAPP_FAILURE_NOTICES },
+    });
+    assert.deepEqual((await read()).numbers[0]?.failureNotices, DEFAULT_WHATSAPP_FAILURE_NOTICES);
+    check(
+      "An admin can change and reset WhatsApp failure notices. Older hosts keep the controls hidden.",
+      saved.status === 200 &&
+        restored.status === 200 &&
+        plain.accounts[0]?.failureNotices === undefined &&
+        withWhatsAppSettings(plain, null, null, null, null, null).accounts[0]?.failureNotices === undefined,
     );
   }
 
