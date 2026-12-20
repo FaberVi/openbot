@@ -207,9 +207,11 @@ earlier findings against the full current code. A rebuttal on an unchanged commi
 The first review, a review after a rebase or a merge of the base branch, and a review asked for with
 a `/norbiai full review` comment read the whole pull request. Use that comment when a change since
 the last review needs the whole pull request read again.
-The [benchmark](scripts/norbiai-review-bench.ts) reads the affected source files from each fix and
+The [benchmark](scripts/norbiai-review-bench.ts) copies the full tree of the first parent of each
 its first parent. It adds each version of the target file to the same set of related files.
-This keeps the defect in the review scope. Each run has a separate temporary repository
+fix, so the reviewer can read callers as it does in CI. The broken review adds the parent's target
+file as a new file, so the whole file is in scope. The fixed review gets the real fix as its
+change. A blocker after the fix is then a possible false alarm. Each run has a separate temporary repository
 with a neutral title and no original commit messages, prior findings or expected answers.
 
 Claude Code can only read: it gets the Read, Grep and Glob tools and the `git diff`, `git show`,
@@ -223,7 +225,9 @@ Claude Code can only read: it gets the Read, Grep and Glob tools and the `git di
 - Read `.openbot-build/norbiai-review-bench-*.json`. Only a complete live run gives a score.
   A match needs a blocker in the expected file and line range. Its text must match patterns for
   both the trigger and the failure. The PR title alone cannot give a match.
-  `missed` lists cases without a match. `blockedAfterFix` lists fixes with any blocker.
+  `failedReviews` lists reviews that did not complete, for example after the 15-minute limit. A
+  failed review counts as a miss or as a blocked fix. `missed` lists cases without a match.
+  `blockedAfterFix` lists fixes with any blocker.
   `repeatedAfterFix` lists fixes that still match the original issue. Check the recorded findings
   before you classify an alert as false. A different bug can remain, and the wording can vary.
 
